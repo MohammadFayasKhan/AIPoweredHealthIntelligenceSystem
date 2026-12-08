@@ -355,57 +355,47 @@ void pollHw227Pulse() {
   int raw = analogRead(PULSE_PIN);
   g_pulseRaw = raw;
 
-  // Reject rail-clamped finger-press/lift spikes so they never poison the beat threshold
+  // Reject rail-clamped finger-press/lift spikes
   if (raw < 30 || raw > 990) {
     return;
   }
 
-  static float smoothRaw = 512.0f;
-  static float winPeak   = 512.0f;
-  static float winTrough = 512.0f;
-  static unsigned long winStartMs = 0;
+  // Zero-centered bandpass EMA (removes ESP8266 Wi-Fi noise AND finger DC drift)
+  static bool  initDone = false;
+  static float fastEma  = 512.0f;
+  static float slowEma  = 512.0f;
+  static float acEnv    = 0.0f;
 
-  if (winStartMs == 0) {
-    smoothRaw  = (float)raw;
-    g_pulseDc  = (float)raw;
-    winPeak    = (float)raw;
-    winTrough  = (float)raw;
-    winStartMs = now;
+  if (!initDone) {
+    fastEma  = (float)raw;
+    slowEma  = (float)raw;
+    g_pulseDc = (float)raw;
+    initDone = true;
+    return;
   }
 
-  // Smooth out ESP8266 Wi-Fi ADC jitter while preserving systolic pulse peaks
-  smoothRaw = 0.60f * smoothRaw + 0.40f * (float)raw;
-  g_pulseDc = 0.92f * g_pulseDc + 0.08f * smoothRaw;
+  fastEma   = 0.35f * (float)raw + 0.65f * fastEma;  // ~10 Hz low-pass (preserves systolic peak)
+  slowEma   = 0.05f * (float)raw + 0.95f * slowEma;  // ~0.8 Hz DC tracker (eliminates finger drift)
+  g_pulseDc = slowEma;
 
-  if (smoothRaw > winPeak)   winPeak   = smoothRaw;
-  if (smoothRaw < winTrough) winTrough = smoothRaw;
+  float ac = fastEma - slowEma;
+  float absAc = fabsf(ac);
 
-  // Refresh the active envelope every 1.5s so touch spikes clear out immediately
-  if (now - winStartMs >= 1500UL) {
-    g_pulsePeak   = winPeak;
-    g_pulseTrough = winTrough;
-    g_pulseAmp    = g_pulsePeak - g_pulseTrough;
-    winPeak       = smoothRaw;
-    winTrough     = smoothRaw;
-    winStartMs    = now;
-  } else {
-    float liveAmp = winPeak - winTrough;
-    if (g_pulseAmp < PULSE_MIN_AMP && liveAmp >= PULSE_MIN_AMP) {
-      g_pulsePeak   = winPeak;
-      g_pulseTrough = winTrough;
-      g_pulseAmp    = liveAmp;
-    }
-  }
+  // Fast-tracking AC envelope (recovers from touch spikes in ~1.2s)
+  if (absAc > acEnv) acEnv = 0.30f * absAc + 0.70f * acEnv;
+  else               acEnv = 0.975f * acEnv;
 
+  g_pulseAmp = acEnv * 2.0f;
+
+  // Valid fingertip contact: DC in mid-rail band and real AC oscillation >= 2.5 counts
   bool signalInBand = (g_pulseDc >= PULSE_MIN_DC && g_pulseDc <= PULSE_MAX_DC &&
-                       g_pulseAmp >= PULSE_MIN_AMP && g_pulseAmp <= 450.0f);
+                       acEnv >= 2.5f && acEnv <= 260.0f);
 
   if (signalInBand) {
-    float mid = 0.5f * (g_pulsePeak + g_pulseTrough);
-    float upperThresh = mid + 0.18f * g_pulseAmp;
-    float lowerThresh = mid - 0.05f * g_pulseAmp;
+    float triggerThresh = fmaxf(2.0f, 0.38f * acEnv);
 
-    if (!g_pulseAboveThresh && smoothRaw > upperThresh) {
+    // Rising edge crosses positive systolic threshold
+    if (!g_pulseAboveThresh && ac > triggerThresh) {
       g_pulseAboveThresh = true;
       unsigned long delta = now - g_lastBeatMs;
 
@@ -430,7 +420,8 @@ void pollHw227Pulse() {
         }
       }
       g_lastBeatMs = now;
-    } else if (g_pulseAboveThresh && smoothRaw < lowerThresh) {
+    } else if (g_pulseAboveThresh && ac < 0.0f) {
+      // Re-arm immediately once wave crosses zero back down
       g_pulseAboveThresh = false;
     }
   }
