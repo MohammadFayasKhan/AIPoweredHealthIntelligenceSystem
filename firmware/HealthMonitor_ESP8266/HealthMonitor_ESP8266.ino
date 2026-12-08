@@ -82,11 +82,11 @@
 #define REG_RETRY_MS     15000UL // Retry /register every 15s if offline
 
 // ── HW-227 Signal Thresholds (10-bit ESP8266 ADC: 0..1023) ─────────────
-#define PULSE_MIN_DC        120.0f  // Below this = unplugged / open ground
-#define PULSE_MAX_DC        940.0f  // Above this = saturated / railed
-#define PULSE_MIN_AMP       8.0f    // Minimum peak-to-peak swing for valid finger pulse
-#define PULSE_REFRACTORY_MS 420UL   // Ignores dicrotic notch double-triggers (~143 BPM max)
-#define PULSE_TIMEOUT_MS    12000UL // Survive HTTPS TLS latency without clearing valid BPM
+#define PULSE_MIN_DC        10.0f   // Full 0..1023 range (HW-227 op-amp swings down to ~1 and up to ~900)
+#define PULSE_MAX_DC        1015.0f
+#define PULSE_MIN_AMP       6.0f    // Minimum AC swing for valid finger pulse
+#define PULSE_REFRACTORY_MS 380UL   // Ignores dicrotic notch double-triggers (~158 BPM max)
+#define PULSE_TIMEOUT_MS    15000UL // Survive HTTPS TLS latency without clearing valid BPM
 
 // ── Object Instances (Zero-Heap Static Instances for 0x27 & 0x3F LCDs) ─
 DHT dht(DHT_PIN, DHT_TYPE);
@@ -352,56 +352,46 @@ void pollHw227Pulse() {
   if (now - g_lastPulse < PULSE_SAMPLE_MS) return;
   g_lastPulse = now;
 
+  // Keep full 0..1023 ADC range: HW-227 LM358 swings from ~1 (trough) to ~900 (peak)
   int raw = analogRead(PULSE_PIN);
   g_pulseRaw = raw;
 
-  // Reject rail-clamped finger-press/lift spikes
-  if (raw < 30 || raw > 990) {
-    return;
-  }
-
-  // Zero-centered bandpass EMA (removes ESP8266 Wi-Fi noise AND finger DC drift)
   static bool  initDone = false;
   static float fastEma  = 512.0f;
   static float slowEma  = 512.0f;
   static float acEnv    = 0.0f;
 
   if (!initDone) {
-    fastEma  = (float)raw;
-    slowEma  = (float)raw;
+    fastEma   = (float)raw;
+    slowEma   = (float)raw;
     g_pulseDc = (float)raw;
-    initDone = true;
+    initDone  = true;
     return;
   }
 
-  fastEma   = 0.35f * (float)raw + 0.65f * fastEma;  // ~10 Hz low-pass (preserves systolic peak)
-  slowEma   = 0.05f * (float)raw + 0.95f * slowEma;  // ~0.8 Hz DC tracker (eliminates finger drift)
+  fastEma   = 0.45f * (float)raw + 0.55f * fastEma;  // Responsive low-pass
+  slowEma   = 0.05f * (float)raw + 0.95f * slowEma;  // Continuous DC baseline tracker
   g_pulseDc = slowEma;
 
-  float ac = fastEma - slowEma;
+  float ac    = fastEma - slowEma;
   float absAc = fabsf(ac);
 
-  // Fast-tracking AC envelope (recovers from touch spikes in ~1.2s)
-  if (absAc > acEnv) acEnv = 0.30f * absAc + 0.70f * acEnv;
-  else               acEnv = 0.975f * acEnv;
+  if (absAc > acEnv) acEnv = 0.25f * absAc + 0.75f * acEnv;
+  else               acEnv = 0.980f * acEnv;
 
   g_pulseAmp = acEnv * 2.0f;
 
-  // Valid fingertip contact: DC in mid-rail band and real AC oscillation >= 2.5 counts
-  bool signalInBand = (g_pulseDc >= PULSE_MIN_DC && g_pulseDc <= PULSE_MAX_DC &&
-                       acEnv >= 2.5f && acEnv <= 260.0f);
+  // Trigger on rising systolic peak whenever real AC wave >= 5 counts (supports both small and rail-to-rail swings)
+  if (acEnv >= 5.0f) {
+    float triggerThresh = fmaxf(4.0f, 0.25f * acEnv);
 
-  if (signalInBand) {
-    float triggerThresh = fmaxf(2.0f, 0.38f * acEnv);
-
-    // Rising edge crosses positive systolic threshold
     if (!g_pulseAboveThresh && ac > triggerThresh) {
       g_pulseAboveThresh = true;
       unsigned long delta = now - g_lastBeatMs;
 
-      if (g_lastBeatMs > 0 && delta >= PULSE_REFRACTORY_MS && delta <= 1500UL) {
+      if (g_lastBeatMs > 0 && delta >= PULSE_REFRACTORY_MS && delta <= 1600UL) {
         float bpm = 60000.0f / (float)delta;
-        if (bpm >= 45.0f && bpm <= 150.0f) {
+        if (bpm >= 45.0f && bpm <= 155.0f) {
           g_rates[g_rateSpot++] = (byte)roundf(bpm);
           g_rateSpot %= RATE_BUF_SIZE;
 
@@ -420,13 +410,13 @@ void pollHw227Pulse() {
         }
       }
       g_lastBeatMs = now;
-    } else if (g_pulseAboveThresh && ac < 0.0f) {
-      // Re-arm immediately once wave crosses zero back down
+    } else if (g_pulseAboveThresh && ac < -2.0f) {
       g_pulseAboveThresh = false;
     }
+  } else {
+    g_pulseAboveThresh = false;
   }
 
-  // Only clear BPM after PULSE_TIMEOUT_MS with no valid beat
   if (g_lastBeatMs > 0 && (now - g_lastBeatMs > PULSE_TIMEOUT_MS)) {
     g_fingerOn = false;
     g_beatAvg  = 0;
