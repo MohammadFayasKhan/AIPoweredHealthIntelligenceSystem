@@ -1,6 +1,6 @@
 /*
  * ═══════════════════════════════════════════════════════════════════════
- *   AI-Powered Health Monitoring Multimodal System - ESP8266 Firmware v3.1
+ *   AI Powered Health Intilligence System - ESP8266 Firmware v3.2 (Azure HTTPS)
  *   16x2 I2C LCD + HW-227 Heart Rate + GY-906 IR Temp + DHT11 Edition
  *   Target Board: NodeMCU 1.0 (ESP-12E Module / ESP8266)
  * ═══════════════════════════════════════════════════════════════════════
@@ -46,6 +46,7 @@
 #include <ESP8266WiFi.h>
 #include <LiquidCrystal_I2C.h>
 #include <WiFiClient.h>
+#include <WiFiClientSecureBearSSL.h>
 #include <Wire.h>
 #include <math.h>
 
@@ -94,6 +95,7 @@ LiquidCrystal_I2C lcd3F(0x3F, LCD_COLS, LCD_ROWS);
 LiquidCrystal_I2C* lcd = &lcd27;
 Adafruit_MLX90614 mlx = Adafruit_MLX90614();
 WiFiClient plainClient;
+BearSSL::WiFiClientSecure secureClient;
 
 // ── Dynamic Backend URL (supports hotspot auto-discovery on 172.20.10.x)
 String g_backendBaseUrl = String(BACKEND_BASE_URL);
@@ -176,6 +178,7 @@ void initI2cBusAndLcd();
 void initSensors();
 void showBoot();
 void connectWiFi();
+bool beginBackendHttp(HTTPClient &http, const String &url);
 void discoverLocalBackend();
 void registerDeviceWithBackend();
 void pollHw227Pulse();
@@ -198,7 +201,9 @@ void lcdStatus(String line0, String line1);
 void setup() {
   Serial.begin(115200);
   delay(200);
-  Serial.println(F("\n\n=== AI Health Monitoring Node - ESP8266 v3.1 (HW-227) ==="));
+  Serial.println(F("\n\n=== AI Powered Health Intilligence System - ESP8266 v3.2 ==="));
+  secureClient.setInsecure();
+  secureClient.setBufferSizes(1024, 512);
 
   // 1. I2C Bus & 16x2 LCD Initialization (AgriRover HW-61 pattern on D6/D7)
   initI2cBusAndLcd();
@@ -457,7 +462,19 @@ void readAmbientAndIrSensors() {
 // ══════════════════════════════════════════════════════════════════════
 //   LOCAL MAC SUBNET AUTO-DISCOVERY (For Mobile Hotspot 172.20.10.x)
 // ══════════════════════════════════════════════════════════════════════
+bool beginBackendHttp(HTTPClient &http, const String &url) {
+  if (url.startsWith("https://")) {
+    secureClient.setInsecure();
+    return http.begin(secureClient, url);
+  }
+  return http.begin(plainClient, url);
+}
+
 void discoverLocalBackend() {
+  // Never probe local hotspot IPs when configured for a cloud HTTPS backend (Azure)
+  if (g_backendBaseUrl.startsWith("https://")) {
+    return;
+  }
   unsigned long now = millis();
   if (g_lastDiscover > 0 && (now - g_lastDiscover < DISCOVER_RETRY_MS)) {
     return; // Never block HW-227 pulse sampling on every failed HTTP call
@@ -517,8 +534,8 @@ void registerDeviceWithBackend() {
 
   HTTPClient http;
   String url = g_backendBaseUrl + String(REGISTER_ENDPOINT);
-  if (!http.begin(plainClient, url)) return;
-  http.setTimeout(900);
+  if (!beginBackendHttp(http, url)) return;
+  http.setTimeout(url.startsWith("https://") ? 3500 : 900);
   http.addHeader("Content-Type", "application/json");
   if (strlen(IOT_DEVICE_TOKEN) > 0) {
     http.addHeader("Authorization", String("Bearer ") + IOT_DEVICE_TOKEN);
@@ -599,13 +616,13 @@ void sendToServer() {
 
   HTTPClient http;
   String url = g_backendBaseUrl + String(TELEMETRY_ENDPOINT);
-  if (!http.begin(plainClient, url)) {
+  if (!beginBackendHttp(http, url)) {
     g_serverOK = false;
     g_lastHttpCode = -1;
     return;
   }
 
-  http.setTimeout(900);
+  http.setTimeout(url.startsWith("https://") ? 3500 : 900);
   http.addHeader("Content-Type", "application/json");
   if (strlen(IOT_DEVICE_TOKEN) > 0) {
     http.addHeader("Authorization", String("Bearer ") + IOT_DEVICE_TOKEN);

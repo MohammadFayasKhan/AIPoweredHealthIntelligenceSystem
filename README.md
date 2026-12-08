@@ -10,14 +10,15 @@
 [![FAISS](https://img.shields.io/badge/Hybrid_RAG-BM25_+_FAISS_RRF-0f8a62?style=flat-square)](backend/app/rag/)
 [![PyTest](https://img.shields.io/badge/Backend_Tests-42_Passing-22c55e?style=flat-square&logo=pytest&logoColor=white)](tests/)
 [![Frontend](https://img.shields.io/badge/Frontend_Tests-14_Passing-22c55e?style=flat-square&logo=nodedotjs&logoColor=white)](frontend/test_frontend.js)
+[![Azure Deployed](https://img.shields.io/badge/Azure_Deployed-Central_India-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
 [![Render](https://img.shields.io/badge/Render-Blueprint_Ready-46E3B7?style=flat-square&logo=render&logoColor=black)](render.yaml)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
 <p align="center">
+  🌐 <b>Azure Deployed Link:</b> <a href="https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net">aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net</a> &nbsp;&bull;&nbsp;
   💻 <b>GitHub Repository:</b> <a href="https://github.com/MohammadFayasKhan/AIPoweredHealthIntilligenceSystem">AIPoweredHealthIntilligenceSystem</a> &nbsp;&bull;&nbsp;
-  📘 <b>Deployment Guide:</b> <a href="docs/DEPLOYMENT_AND_OPERATIONS.md">docs/DEPLOYMENT_AND_OPERATIONS.md</a> &nbsp;&bull;&nbsp;
-  🔌 <b>Hardware Wiring:</b> <a href="firmware/HARDWARE_WIRING.md">firmware/HARDWARE_WIRING.md</a>
+  📘 <b>Deployment Guide:</b> <a href="docs/DEPLOYMENT_AND_OPERATIONS.md">docs/DEPLOYMENT_AND_OPERATIONS.md</a>
 </p>
 
 </div>
@@ -34,6 +35,7 @@
 | **Clinical NLP Pipeline** | **BiLSTM-Attention & DistilBERT Intent Classifiers, Negation-Aware Clinical NER, Summarizer & Decoding Lab** |
 | **Conversational Voice Agent** | **Zero-Delay Sentence-Streaming TTS (Fish Audio `s3-pro` + Groq Orpheus Fallback) & Groq Whisper STT (VAD)** |
 | **Frontend Workspace** | **3-Tab Vanilla SPA (`Dashboard`, `NLP Chatbot`, `RAG`) with Fixed-Left / Scrollable-Right Light-Mode Layout** |
+| **Live Azure Deployment** | **[`https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net`](https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net)** |
 | **GitHub Repository** | **[`https://github.com/MohammadFayasKhan/AIPoweredHealthIntilligenceSystem`](https://github.com/MohammadFayasKhan/AIPoweredHealthIntilligenceSystem)** |
 | **Technical Documentation** | **[`docs/`](docs/)** |
 

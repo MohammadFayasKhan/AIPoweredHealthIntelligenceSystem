@@ -17,7 +17,15 @@
  *      benchmark cards, and PCA / t-SNE embedding map
  */
 
-const API_BASE = "";
+const DEFAULT_CLOUD_ORIGIN =
+  "https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net";
+const API_BASE =
+  typeof window !== "undefined" &&
+  window.location &&
+  window.location.protocol &&
+  window.location.protocol.startsWith("http")
+    ? ""
+    : DEFAULT_CLOUD_ORIGIN;
 
 const VIEW_ORDER = ["overview", "assistant", "knowledge"];
 const VALID_VIEWS = new Set(VIEW_ORDER);
@@ -1919,8 +1927,12 @@ async function refreshOverview() {
 
 function initLiveWebSocket() {
   if (typeof window === "undefined" || typeof WebSocket === "undefined") return;
-  const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-  const host = window.location.host || "localhost:8000";
+  const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+  const proto = window.location.protocol === "http:" ? "ws:" : "wss:";
+  const host =
+    isHttp && window.location.host
+      ? window.location.host
+      : "aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net";
   try {
     const ws = new WebSocket(`${proto}//${host}/api/v1/iot/live-ws`);
     AppState.ws = ws;
@@ -2860,7 +2872,7 @@ async function handleMicToggle() {
   }
 
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-    showToast("Microphone requires localhost or HTTPS in a modern browser.", "error");
+    showToast("Microphone requires an HTTPS connection in a modern browser.", "error");
     return;
   }
 

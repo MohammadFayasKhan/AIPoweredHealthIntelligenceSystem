@@ -36,8 +36,8 @@ class Settings(BaseSettings):
     PORT: int = 8000
     API_V1_PREFIX: str = "/api/v1"
     CORS_ORIGINS: str = (
-        "http://localhost:8000,http://127.0.0.1:8000,"
-        "http://localhost:3000,http://127.0.0.1:3000"
+        "https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net,"
+        "http://127.0.0.1:8000"
     )
 
     # Independent Groq Credentials & Models
@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     # Independent Fish Audio Credentials & Models (TTS-Only)
     FISH_BASE_URL: str = "https://api.fish.audio"
     FISH_API_KEY: str = ""
-    FISH_TTS_MODEL: str = "s3-pro-free"
+    FISH_TTS_MODEL: str = "s3-pro"
     FISH_TTS_REFERENCE_ID: str = "933563129e564b19a115bedd57b7406a"
     FISH_TTS_FORMAT: str = "mp3"
     FISH_TTS_TIMEOUT_SECONDS: float = 30.0

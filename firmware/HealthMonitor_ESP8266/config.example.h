@@ -7,9 +7,8 @@
 #define WIFI_SSID               "Fayas"
 #define WIFI_PASSWORD           "777888666"
 
-// FastAPI backend HTTP endpoint on your LAN / workstation
-// Replace 192.168.1.100 with your laptop/server LAN IP running `uvicorn` on port 8000
-#define BACKEND_BASE_URL        "http://172.20.10.3:8000"
+// FastAPI backend HTTPS endpoint (Azure App Service deployment)
+#define BACKEND_BASE_URL        "https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net"
 #define TELEMETRY_ENDPOINT      "/api/v1/iot/telemetry"
 #define REGISTER_ENDPOINT       "/api/v1/iot/register"
 
@@ -18,7 +17,7 @@
 
 // Device Identity
 #define DEVICE_ID               "esp8266-health-node-01"
-#define FIRMWARE_VERSION        "2.0.0-esp8266"
+#define FIRMWARE_VERSION        "3.2.0-esp8266-azure"
 
 // I2C 16x2 LCD Address (0x00 = auto-detect 0x27 or 0x3F at boot)
 #define LCD_I2C_ADDR            0x00
