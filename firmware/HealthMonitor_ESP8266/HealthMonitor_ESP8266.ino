@@ -74,7 +74,7 @@
 #define LCD_ROWS        2
 
 // ── Timing Intervals (ms) ──────────────────────────────────────────────
-#define SEND_INTERVAL    6000UL  // POST telemetry every 6s (gives HW-227 ~4.5s uninterrupted 100Hz PPG between HTTPS TLS posts)
+#define SEND_INTERVAL    5000UL  // Guaranteed 5s of uninterrupted 100Hz HW-227 PPG sampling AFTER each HTTPS POST completes
 #define SCREEN_INTERVAL  4000UL  // Rotate LCD carousel every 4 seconds
 #define SAMPLE_INTERVAL  2000UL  // Read DHT11 every 2 seconds
 #define MLX_INTERVAL     300UL   // Read GY-906 every 300 ms
@@ -254,13 +254,15 @@ void loop() {
   // 3. Periodic DHT11 & GY-906 reads
   readAmbientAndIrSensors();
 
-  // 4. POST telemetry to FastAPI every SEND_INTERVAL
+  // 4. POST telemetry to FastAPI after a full uninterrupted SEND_INTERVAL of 100 Hz PPG sampling
   if (now - g_lastSend >= SEND_INTERVAL || g_lastSend == 0) {
-    g_lastSend = now;
     printSensorsToSerial();
     if (WiFi.status() == WL_CONNECTED) {
       sendToServer();
     }
+    // CRITICAL: stamp g_lastSend AFTER sendToServer() returns so BearSSL HTTPS duration
+    // never starves the 100 Hz HW-227 pulse sampler on the next loop() iteration!
+    g_lastSend = millis();
   }
 
   // 5. Rotate 16x2 LCD screen carousel every SCREEN_INTERVAL
