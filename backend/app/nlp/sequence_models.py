@@ -131,16 +131,30 @@ class IntentClassifierService:
                 logger.info("Loaded BiLSTM+Attention checkpoint from %s", bilstm_path)
 
             bert_dir = self.models_dir / "distilbert_intent"
-            if bert_dir.exists() and (bert_dir / "config.json").exists():
-                from transformers import AutoModelForSequenceClassification, AutoTokenizer
+            has_bert_weights = (
+                (bert_dir / "model.safetensors").exists()
+                or (bert_dir / "pytorch_model.bin").exists()
+            )
+            if bert_dir.exists() and (bert_dir / "config.json").exists() and has_bert_weights:
+                try:
+                    from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-                self._bert_tok = AutoTokenizer.from_pretrained(str(bert_dir))
-                self._bert_model = AutoModelForSequenceClassification.from_pretrained(str(bert_dir))
-                self._bert_model.eval()
-                label_file = bert_dir / "labels.json"
-                if label_file.exists():
-                    self._bert_labels = json.loads(label_file.read_text(encoding="utf-8"))
-                logger.info("Loaded fine-tuned DistilBERT intent checkpoint from %s", bert_dir)
+                    self._bert_tok = AutoTokenizer.from_pretrained(str(bert_dir))
+                    self._bert_model = AutoModelForSequenceClassification.from_pretrained(str(bert_dir))
+                    self._bert_model.eval()
+                    label_file = bert_dir / "labels.json"
+                    if label_file.exists():
+                        self._bert_labels = json.loads(label_file.read_text(encoding="utf-8"))
+                    logger.info("Loaded fine-tuned DistilBERT intent checkpoint from %s", bert_dir)
+                except Exception as exc:
+                    self._bert_tok = None
+                    self._bert_model = None
+                    logger.warning("Skipping DistilBERT intent checkpoint (%s); continuing with BiLSTM.", exc)
+            elif bert_dir.exists():
+                logger.info(
+                    "DistilBERT weights not found in %s; using BiLSTM+Attention intent classifier.",
+                    bert_dir,
+                )
 
             return {
                 "bilstm_loaded": self._bilstm_model is not None,
