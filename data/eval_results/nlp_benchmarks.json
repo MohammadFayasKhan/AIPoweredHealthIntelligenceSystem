@@ -1,0 +1,537 @@
+{
+  "labels": [
+    "query_current_vitals",
+    "analyze_vital_trends",
+    "interpret_measurement",
+    "clinical_guideline_lookup",
+    "summarize_document",
+    "check_alerts_status",
+    "device_diagnostics",
+    "personalized_diagnosis_request",
+    "medical_emergency_escalation"
+  ],
+  "intent_classification": {
+    "bilstm_attention": {
+      "model": "BiLSTM-Attention (2-layer + Bahdanau)",
+      "vocab_size": 281,
+      "epochs_trained": 21,
+      "train_time_sec": 30.18,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "macro_f1_95_ci": [
+        1.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ],
+      "history": [
+        {
+          "epoch": 17,
+          "train_loss": 0.0004,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.0002,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.0003,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.0001,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.0001,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        }
+      ],
+      "checkpoint": "data/models/bilstm_attention.pt"
+    },
+    "distilbert": {
+      "model": "Fine-Tuned DistilBERT (top-2 layers + head)",
+      "device_used": "mps",
+      "trainable_params": 14773257,
+      "total_params": 66960393,
+      "epochs_trained": 6,
+      "train_time_sec": 38.65,
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "macro_f1_95_ci": [
+        1.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15
+        ]
+      ],
+      "per_class_f1": {
+        "query_current_vitals": 1.0,
+        "analyze_vital_trends": 1.0,
+        "interpret_measurement": 1.0,
+        "clinical_guideline_lookup": 1.0,
+        "summarize_document": 1.0,
+        "check_alerts_status": 1.0,
+        "device_diagnostics": 1.0,
+        "personalized_diagnosis_request": 1.0,
+        "medical_emergency_escalation": 1.0
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.0003,
+          "val_acc": 0.8547,
+          "val_macro_f1": 0.8472
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.0065,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2923,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.0979,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.0503,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.0319,
+          "val_acc": 1.0,
+          "val_macro_f1": 1.0
+        }
+      ],
+      "checkpoint": "data/models/distilbert_intent"
+    }
+  },
+  "embedding_retrieval_comparison_at_5": {
+    "bow_cosine": {
+      "precision_at_k": 0.3143,
+      "recall_at_k": 0.9524,
+      "mrr": 0.9643,
+      "ndcg_at_k": 0.916
+    },
+    "tfidf_cosine": {
+      "precision_at_k": 0.3143,
+      "recall_at_k": 0.9524,
+      "mrr": 0.9524,
+      "ndcg_at_k": 0.9127
+    },
+    "dense_minilm": {
+      "precision_at_k": 0.3286,
+      "recall_at_k": 0.9762,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9752
+    },
+    "hybrid_tfidf_dense_rrf": {
+      "precision_at_k": 0.4952,
+      "recall_at_k": 0.9524,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9607
+    }
+  },
+  "clinical_ner": {
+    "overall": {
+      "precision": 1.0,
+      "recall": 0.9677,
+      "f1": 0.9836
+    },
+    "by_label": {
+      "CONDITION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MEASUREMENT": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      "MEDICATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PROCEDURE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SYMPTOM": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "num_examples": 8
+  },
+  "summarization_rouge": {
+    "num_cases": 4,
+    "extractive_attention_mean": {
+      "rouge1": 0.4789,
+      "rouge2": 0.2089,
+      "rougeL": 0.4071
+    },
+    "flan_t5_small_mean": {
+      "rouge1": 0.2187,
+      "rouge2": 0.0974,
+      "rougeL": 0.2016
+    },
+    "samples": [
+      {
+        "id": "sum_01",
+        "title": "Pulse Oximetry & Hypoxemia Triage",
+        "extractive": "Pulse oximetry estimates arterial hemoglobin oxygen saturation non-invasively using red light at 660 nm and infrared light at 880 nm. Readings at or below 94% require verifying probe contact, warmth of the finger, and minimizing motion. Readings persistently at or below 90% indicate clinically significant hypoxemia needing urgent evaluation and oxygen therapy.",
+        "seq2seq": "Pulse oximetry is a non-invasive measurement of arterial hemoglobin oxygen saturation. Read at or below 90%.",
+        "rouge": {
+          "extractive_attention": {
+            "rouge1": 0.5161,
+            "rouge2": 0.1758,
+            "rougeL": 0.3871
+          },
+          "seq2seq_transformer": {
+            "rouge1": 0.4211,
+            "rouge2": 0.2545,
+            "rougeL": 0.386
+          }
+        }
+      },
+      {
+        "id": "sum_02",
+        "title": "Non-Contact IR Skin Thermometry Limitations",
+        "extractive": "Non-contact infrared sensors such as the MLX90614ESF measure thermal radiation from the outer skin surface at a distance of 1 to 3 centimeters. Because peripheral skin exchanges heat with ambient air, skin surface readings commonly range from 32.0 C to 35.5 C and sit lower than internal core body temperature around 36.5 C to 37.5 C. Consumer sensors must separate ambient DHT11 room temperature from skin surface temperature and never present IR skin values as calibrated core fever.",
+        "seq2seq": "Infrared sensors can measure thermal radiation from the outer skin surface at a distance of 1 to 3 centimeters.",
+        "rouge": {
+          "extractive_attention": {
+            "rouge1": 0.4839,
+            "rouge2": 0.2623,
+            "rougeL": 0.4194
+          },
+          "seq2seq_transformer": {
+            "rouge1": 0.1667,
+            "rouge2": 0.0345,
+            "rougeL": 0.1333
+          }
+        }
+      },
+      {
+        "id": "sum_03",
+        "title": "Adult Hypertension Lifestyle & Referral Overview",
+        "extractive": "Standard treatment guidelines define adult hypertension when repeated systolic blood pressure measurements reach 140 mmHg or higher or diastolic pressure reaches 90 mmHg or higher. Initial management emphasizes sodium reduction, regular aerobic physical activity, weight control, and tobacco cessation. Pharmacological therapy and cardiovascular risk assessment are guided by a physician based on age, comorbidities, and target organ evaluation.",
+        "seq2seq": "Recognize that hypertension is a symptom of systolic blood pressure.",
+        "rouge": {
+          "extractive_attention": {
+            "rouge1": 0.3908,
+            "rouge2": 0.1412,
+            "rougeL": 0.3218
+          },
+          "seq2seq_transformer": {
+            "rouge1": 0.1538,
+            "rouge2": 0.0541,
+            "rougeL": 0.1538
+          }
+        }
+      },
+      {
+        "id": "sum_04",
+        "title": "Dengue Fever Warning Signs Monitoring",
+        "extractive": "Clinical management of dengue fever stresses early recognition of warning signs during the defervescence phase. Warning signs include persistent vomiting, severe abdominal pain, mucosal bleeding, lethargy, restlessness, and rising hematocrit accompanied by rapid platelet decline. Patients displaying warning signs require prompt inpatient monitoring and careful fluid balance.",
+        "seq2seq": "Recognize warning signs during the defervescence phase. Be aware of warning signs.",
+        "rouge": {
+          "extractive_attention": {
+            "rouge1": 0.525,
+            "rouge2": 0.2564,
+            "rougeL": 0.5
+          },
+          "seq2seq_transformer": {
+            "rouge1": 0.1333,
+            "rouge2": 0.0465,
+            "rougeL": 0.1333
+          }
+        }
+      }
+    ]
+  },
+  "causal_lm_decoding": {
+    "model": "distilbert/distilgpt2",
+    "prompt": "In resting adults, normal pulse oximetry SpO2 is",
+    "max_new_tokens": 40,
+    "strategies": [
+      {
+        "strategy": "greedy",
+        "params": {
+          "do_sample": false
+        },
+        "generated_text": "used to measure the rate of heart rate, heart rate, and heart rate. The pulse oximetry is used to measure the rate of heart rate, heart rate, and heart rate. The pulse",
+        "latency_ms": 1814.85,
+        "distinct_1": 0.3438,
+        "distinct_2": 0.4839,
+        "repetition_rate": 0.5161,
+        "context_overlap": 0.0
+      },
+      {
+        "strategy": "beam_search",
+        "params": {
+          "do_sample": false,
+          "num_beams": 4,
+          "early_stopping": true
+        },
+        "generated_text": "used to measure pulse oximetry. The pulse oximetry is used to measure pulse oximetry. The pulse oximetry is used to measure pulse oximetry. The pulse oxim",
+        "latency_ms": 1102.58,
+        "distinct_1": 0.3077,
+        "distinct_2": 0.36,
+        "repetition_rate": 0.64,
+        "context_overlap": 0.0
+      },
+      {
+        "strategy": "top_k",
+        "params": {
+          "do_sample": true,
+          "top_k": 40,
+          "temperature": 0.8
+        },
+        "generated_text": "used to investigate a specific activity in the heart, heart, and blood vessels. In addition to the active role of the plexus (L) for the resting heart, normal pulse oximetry",
+        "latency_ms": 851.41,
+        "distinct_1": 0.7667,
+        "distinct_2": 1.0,
+        "repetition_rate": 0.0,
+        "context_overlap": 0.1111
+      },
+      {
+        "strategy": "nucleus_top_p",
+        "params": {
+          "do_sample": true,
+          "top_p": 0.9,
+          "top_k": 0,
+          "temperature": 0.8
+        },
+        "generated_text": "used to investigate a specific activity in the heart, heart, and blood vessels. In addition to the active roles of the \u03b1-loprimic acid and its \u03b2-loprimic acid",
+        "latency_ms": 1104.68,
+        "distinct_1": 0.7037,
+        "distinct_2": 0.9615,
+        "repetition_rate": 0.0385,
+        "context_overlap": 0.0
+      }
+    ],
+    "engineering_note": "Small ungrounded causal LMs (distilgpt2) demonstrate decoding trade-offs (greedy repetition vs nucleus diversity) and can hallucinate clinical numbers without RAG grounding."
+  }
+}

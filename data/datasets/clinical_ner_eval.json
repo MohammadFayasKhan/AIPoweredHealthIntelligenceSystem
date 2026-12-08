@@ -1,0 +1,228 @@
+[
+  {
+    "text": "Patient reports fever and dry cough with SpO2 of 93% and heart rate 108 bpm.",
+    "entities": [
+      {
+        "text": "fever",
+        "label": "SYMPTOM",
+        "start": 16,
+        "end": 21
+      },
+      {
+        "text": "dry cough",
+        "label": "SYMPTOM",
+        "start": 26,
+        "end": 35
+      },
+      {
+        "text": "SpO2 of 93%",
+        "label": "MEASUREMENT",
+        "start": 41,
+        "end": 52
+      },
+      {
+        "text": "108 bpm",
+        "label": "MEASUREMENT",
+        "start": 68,
+        "end": 75
+      }
+    ]
+  },
+  {
+    "text": "No chest pain or shortness of breath; blood pressure 138/88 mmHg on amlodipine.",
+    "entities": [
+      {
+        "text": "chest pain",
+        "label": "SYMPTOM",
+        "start": 3,
+        "end": 13
+      },
+      {
+        "text": "shortness of breath",
+        "label": "SYMPTOM",
+        "start": 17,
+        "end": 36
+      },
+      {
+        "text": "138/88 mmHg",
+        "label": "MEASUREMENT",
+        "start": 53,
+        "end": 64
+      },
+      {
+        "text": "amlodipine",
+        "label": "MEDICATION",
+        "start": 68,
+        "end": 78
+      }
+    ]
+  },
+  {
+    "text": "Suspected dengue with headache, myalgia, and rash; monitor complete blood count.",
+    "entities": [
+      {
+        "text": "dengue",
+        "label": "CONDITION",
+        "start": 10,
+        "end": 16
+      },
+      {
+        "text": "headache",
+        "label": "SYMPTOM",
+        "start": 22,
+        "end": 30
+      },
+      {
+        "text": "myalgia",
+        "label": "SYMPTOM",
+        "start": 32,
+        "end": 39
+      },
+      {
+        "text": "rash",
+        "label": "SYMPTOM",
+        "start": 45,
+        "end": 49
+      },
+      {
+        "text": "complete blood count",
+        "label": "PROCEDURE",
+        "start": 59,
+        "end": 79
+      }
+    ]
+  },
+  {
+    "text": "For hypertension management, lifestyle changes and losartan may be reviewed after ECG.",
+    "entities": [
+      {
+        "text": "hypertension",
+        "label": "CONDITION",
+        "start": 4,
+        "end": 16
+      },
+      {
+        "text": "losartan",
+        "label": "MEDICATION",
+        "start": 51,
+        "end": 59
+      },
+      {
+        "text": "ECG",
+        "label": "PROCEDURE",
+        "start": 82,
+        "end": 85
+      }
+    ]
+  },
+  {
+    "text": "Pulse oximetry showed 89% oxygen saturation requiring supplemental oxygen therapy.",
+    "entities": [
+      {
+        "text": "Pulse oximetry",
+        "label": "PROCEDURE",
+        "start": 0,
+        "end": 14
+      },
+      {
+        "text": "89% oxygen saturation",
+        "label": "MEASUREMENT",
+        "start": 22,
+        "end": 43
+      },
+      {
+        "text": "supplemental oxygen",
+        "label": "MEDICATION",
+        "start": 54,
+        "end": 73
+      }
+    ]
+  },
+  {
+    "text": "Tuberculosis evaluation uses sputum test and cbnaat alongside rifampicin therapy.",
+    "entities": [
+      {
+        "text": "Tuberculosis",
+        "label": "CONDITION",
+        "start": 0,
+        "end": 12
+      },
+      {
+        "text": "sputum test",
+        "label": "PROCEDURE",
+        "start": 29,
+        "end": 40
+      },
+      {
+        "text": "cbnaat",
+        "label": "PROCEDURE",
+        "start": 45,
+        "end": 51
+      },
+      {
+        "text": "rifampicin",
+        "label": "MEDICATION",
+        "start": 62,
+        "end": 72
+      }
+    ]
+  },
+  {
+    "text": "Skin surface reading 34.8 C via infrared thermometry; no fever or chills observed.",
+    "entities": [
+      {
+        "text": "34.8 C",
+        "label": "MEASUREMENT",
+        "start": 21,
+        "end": 27
+      },
+      {
+        "text": "infrared thermometry",
+        "label": "PROCEDURE",
+        "start": 32,
+        "end": 52
+      },
+      {
+        "text": "fever",
+        "label": "SYMPTOM",
+        "start": 57,
+        "end": 62
+      },
+      {
+        "text": "chills",
+        "label": "SYMPTOM",
+        "start": 66,
+        "end": 72
+      }
+    ]
+  },
+  {
+    "text": "Acute asthma exacerbation treated with salbutamol nebulization and oxygen therapy.",
+    "entities": [
+      {
+        "text": "asthma",
+        "label": "CONDITION",
+        "start": 6,
+        "end": 12
+      },
+      {
+        "text": "salbutamol",
+        "label": "MEDICATION",
+        "start": 39,
+        "end": 49
+      },
+      {
+        "text": "nebulization",
+        "label": "PROCEDURE",
+        "start": 50,
+        "end": 62
+      },
+      {
+        "text": "oxygen therapy",
+        "label": "MEDICATION",
+        "start": 67,
+        "end": 81
+      }
+    ]
+  }
+]

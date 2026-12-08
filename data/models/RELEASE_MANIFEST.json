@@ -1,0 +1,19 @@
+{
+  "release_version": "1.0.0",
+  "artifacts": [
+    {
+      "name": "bilstm_attention_intent_classifier",
+      "path": "data/models/bilstm_attention.pt",
+      "sha256": "55800c2a4bf2e7366bdbe2085c8fcdcf316a9046dd64866f056c3046b9fbd89a",
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0
+    },
+    {
+      "name": "distilbert_intent_classifier",
+      "path": "data/models/distilbert_intent/",
+      "sha256": "80480f46b3339ff99c3ad5a784b9835ce708e0c170b16ccc5f9195657cd86503",
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0
+    }
+  ]
+}

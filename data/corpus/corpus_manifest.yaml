@@ -1,0 +1,94 @@
+# Curated Clinical & Educational Corpus Manifest
+# Clinical guidelines are sourced from MoHFW / WHO India Standard Treatment Guidelines
+# (pre-chunked provenance from medic-guidelines-rag-main) plus educational monitoring references.
+
+documents:
+  - doc_id: vital-signs-monitoring-ref
+    title: Physiological Vital Signs and Non-Invasive Monitoring Reference
+    publisher: WHO Pulse Oximetry Training / Project Educational Compilation
+    specialty: Vital Signs Monitoring
+    doc_category: educational_reference
+    version: "1.0"
+    license: Educational Reference (WHO Pulse Oximetry Principles)
+    source_file: data/corpus/sample_uploads/vital_signs_monitoring_reference.md
+
+  - doc_id: cardiovascular-diseases
+    title: Guidelines for the Management of Cardiovascular Diseases in India (Part 1)
+    publisher: MOHFW, Government of India
+    specialty: Cardiology
+    doc_category: clinical_guideline
+    version: "MoHFW-STG"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/cardiovascular-diseases.jsonl
+
+  - doc_id: hypertension-quick-ref
+    title: Standard Treatment Guidelines - Hypertension (Quick Reference)
+    publisher: MOHFW, Government of India
+    specialty: Cardiology
+    doc_category: clinical_guideline
+    version: "MoHFW-STG"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/hypertension-quick-ref.jsonl
+
+  - doc_id: respiratory-medicine
+    title: Standard Treatment Guidelines - Medicine (Respiratory)
+    publisher: MOHFW, Government of India
+    specialty: Respiratory Medicine
+    doc_category: clinical_guideline
+    version: "MoHFW-STG"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/respiratory-medicine.jsonl
+
+  - doc_id: critical-care
+    title: Guidelines For The Management Of Critical Care
+    publisher: MOHFW, Government of India
+    specialty: Critical Care
+    doc_category: clinical_guideline
+    version: "MoHFW-STG"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/critical-care.jsonl
+
+  - doc_id: dengue
+    title: National Guidelines for Clinical Management of Dengue Fever
+    publisher: MOHFW / WHO India
+    specialty: Infectious Disease
+    doc_category: clinical_guideline
+    version: "2014-12-19"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/dengue.jsonl
+
+  - doc_id: malaria
+    title: Diagnosis and Treatment of Malaria
+    publisher: MOHFW, Government of India
+    specialty: Infectious Disease
+    doc_category: clinical_guideline
+    version: "MoHFW-STG"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/malaria.jsonl
+
+  - doc_id: tb-standards
+    title: Standards for TB Care in India
+    publisher: MOHFW / WHO India
+    specialty: Respiratory Medicine
+    doc_category: clinical_guideline
+    version: "WHO-2014"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/tb-standards.jsonl
+
+  - doc_id: npcdcs-manual
+    title: National Programme for Prevention and Control of Cancer, Diabetes, Cardiovascular Disease and Stroke (NPCDCS)
+    publisher: MOHFW, Government of India
+    specialty: Public Health
+    doc_category: clinical_guideline
+    version: "MoHFW-NPCDCS"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/npcdcs-manual.jsonl
+
+  - doc_id: ari-children-quick-ref
+    title: Standard Treatment Guidelines - Management of Common Respiratory Infections in Children (Quick Reference)
+    publisher: MOHFW, Government of India
+    specialty: Paediatrics
+    doc_category: clinical_guideline
+    version: "MoHFW-STG"
+    license: Government of India public health advisory
+    source_chunks_jsonl: ../medic-guidelines-rag-main/data/chunks/ari-children-quick-ref.jsonl

@@ -1,0 +1,34 @@
+# Render Blueprint for AI Powered Health Intilligence System
+# Connect your GitHub repository in Render -> New -> Blueprint and fill the secret env vars.
+
+services:
+  - type: web
+    name: health-monitoring-multimodal
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health/live
+    disk:
+      name: health-monitor-data
+      mountPath: /app/data
+      sizeGB: 2
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: FISH_TTS_MODEL
+        value: s3-pro
+      - key: TTS_DEFAULT_PROVIDER
+        value: fish_audio
+      - key: GROQ_LLM_API_KEY
+        sync: false
+      - key: GROQ_STT_API_KEY
+        sync: false
+      - key: GROQ_TTS_API_KEY
+        sync: false
+      - key: FISH_API_KEY
+        sync: false
+      - key: IOT_DEVICE_TOKEN
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"

@@ -1,0 +1,4076 @@
+{
+  "schema_version": "1.0",
+  "num_classes": 9,
+  "labels": [
+    "query_current_vitals",
+    "analyze_vital_trends",
+    "interpret_measurement",
+    "clinical_guideline_lookup",
+    "summarize_document",
+    "check_alerts_status",
+    "device_diagnostics",
+    "personalized_diagnosis_request",
+    "medical_emergency_escalation"
+  ],
+  "counts": {
+    "train": 558,
+    "val": 117,
+    "test": 135
+  },
+  "train": [
+    {
+      "id": "intent_0227",
+      "text": "What factors cause transient spikes or drops in ambient humidity quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0716",
+      "text": "Please prescribe me the exact tablet dosage for tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0668",
+      "text": "Hey assistant, prescribe me the exact tablet dosage for tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0349",
+      "text": "Retrieve clinical protocol details on malaria warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0280",
+      "text": "Search the medical knowledge base for tuberculosis care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0393",
+      "text": "Hey assistant, provide an executive overview of the tuberculosis protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0758",
+      "text": "Hey assistant, i am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0430",
+      "text": "Can you summarize the main sections of the malaria guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0531",
+      "text": "Please list recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0436",
+      "text": "Please can you summarize the main sections of the hypertension guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0779",
+      "text": "Severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0720",
+      "text": "I have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0586",
+      "text": "Please show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0064",
+      "text": "Read out my present ambient room temperature value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0293",
+      "text": "Hey assistant, explain lifestyle and monitoring measures for malaria in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0096",
+      "text": "Please how has my skin surface temperature changed over the last 6 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0183",
+      "text": "Hey assistant, explain what low perfusion index means for SpO2 accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0168",
+      "text": "Hey assistant, how has my SpO2 changed over the last hour?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0506",
+      "text": "Please why did the system trigger a skin surface temperature alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0544",
+      "text": "Show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0553",
+      "text": "Hey assistant, check if ESP32 and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0663",
+      "text": "Hey assistant, can I stop taking my prescribed hypertension pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0217",
+      "text": "Is 34.2 C considered normal for ambient humidity in resting adults quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0075",
+      "text": "What did the ESP32 monitor just record for heart rate?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0615",
+      "text": "Why is MLX90614ESF reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0507",
+      "text": "List recent critical and warning alerts in the timeline quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0572",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0480",
+      "text": "Are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0662",
+      "text": "Prescribe me the exact tablet dosage for cardiovascular disease quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0140",
+      "text": "Has my heart rate been rising or falling in the last 5 minutes?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0450",
+      "text": "Are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0320",
+      "text": "How is tuberculosis evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0306",
+      "text": "Please what do MoHFW guidelines recommend for managing cardiovascular disease?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0537",
+      "text": "List recent critical and warning alerts in the timeline quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0560",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0131",
+      "text": "Please compare recent skin surface temperature slope across the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0172",
+      "text": "Compute min max and mean ambient humidity statistics over the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0015",
+      "text": "What did the ESP32 monitor just record for heart rate?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0279",
+      "text": "What are the standard diagnostic steps for hypertension?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0130",
+      "text": "Compute min max and mean heart rate statistics over the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0802",
+      "text": "I feel suicidal and might hurt myself right now quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0800",
+      "text": "I am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0076",
+      "text": "Please read out my present skin surface temperature value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0444",
+      "text": "Summarize the uploaded hypertension guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0020",
+      "text": "Check my live vital signs including heart rate.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0133",
+      "text": "Hey assistant, show me the SpO2 trend and average for the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0378",
+      "text": "Hey assistant, summarize the uploaded malaria guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0275",
+      "text": "Explain lifestyle and monitoring measures for hypertension in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0315",
+      "text": "What are the standard diagnostic steps for hypertension?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0491",
+      "text": "Please have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0361",
+      "text": "Please give me a concise 3-sentence summary of the tuberculosis reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0701",
+      "text": "Please what dosage of medication should I start tonight for malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0003",
+      "text": "Hey assistant, what did the ESP32 monitor just record for SpO2?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0684",
+      "text": "Diagnose me, do I have tuberculosis right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0334",
+      "text": "Search the medical knowledge base for cardiovascular disease care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0088",
+      "text": "Hey assistant, read out my present SpO2 value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0721",
+      "text": "Please help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0198",
+      "text": "Hey assistant, what does a SpO2 reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0435",
+      "text": "Provide an executive overview of the cardiovascular disease protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0208",
+      "text": "Hey assistant, how should I interpret a SpO2 reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0314",
+      "text": "How is cardiovascular disease evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0210",
+      "text": "What does a heart rate reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0417",
+      "text": "Provide an executive overview of the tuberculosis protocol quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0128",
+      "text": "Hey assistant, has my SpO2 been rising or falling in the last hour?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0453",
+      "text": "Hey assistant, list recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0229",
+      "text": "Is 34.2 C considered normal for ambient room temperature in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0804",
+      "text": "I have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0145",
+      "text": "Show me the heart rate trend and average for the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0472",
+      "text": "Show alert history and hysteresis breach status quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0043",
+      "text": "Hey assistant, show me the latest SpO2 from the MLX90614ESF sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0219",
+      "text": "Explain what low perfusion index means for ambient room temperature accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0584",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0772",
+      "text": "I feel suicidal and might hurt myself right now quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0766",
+      "text": "Please i feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0463",
+      "text": "Hey assistant, check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0323",
+      "text": "Hey assistant, explain lifestyle and monitoring measures for hypertension in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0416",
+      "text": "Please condense the key points from the hypertension clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0058",
+      "text": "Hey assistant, read out my present SpO2 value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0604",
+      "text": "Show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0565",
+      "text": "Check if ESP32 and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0355",
+      "text": "Retrieve clinical protocol details on hypertension warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0302",
+      "text": "How is cardiovascular disease evaluated according to national treatment guidelines quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0612",
+      "text": "Is the ESP32 monitoring node currently online or stale quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0729",
+      "text": "Heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0675",
+      "text": "Can I stop taking my prescribed hypertension pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0175",
+      "text": "Show me the heart rate trend and average for the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0136",
+      "text": "Please compute min max and mean skin surface temperature statistics over the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0331",
+      "text": "Please retrieve clinical protocol details on hypertension warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0712",
+      "text": "Tell me for certain whether my symptoms mean I have tuberculosis quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0222",
+      "text": "What does a ambient humidity reading of 92% usually indicate quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0252",
+      "text": "What does a ambient humidity reading of 92% usually indicate quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0665",
+      "text": "What dosage of medication should I start tonight for malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0571",
+      "text": "Please check if MLX90614ESF and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0204",
+      "text": "What does a ambient room temperature reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0743",
+      "text": "Hey assistant, severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0634",
+      "text": "Tell me for certain whether my symptoms mean I have cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0575",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0023",
+      "text": "Hey assistant, are my live SpO2 measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0630",
+      "text": "Diagnose me, do I have cardiovascular disease right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0517",
+      "text": "Check my unacknowledged warnings and threshold breaches quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0027",
+      "text": "What did the ESP32 monitor just record for ambient humidity quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0237",
+      "text": "Explain what low perfusion index means for ambient humidity accuracy quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0162",
+      "text": "How has my ambient humidity changed over the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0138",
+      "text": "Hey assistant, how has my SpO2 changed over the last hour?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0529",
+      "text": "Check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0438",
+      "text": "Hey assistant, summarize the uploaded malaria guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0622",
+      "text": "Show system health, SQLite status, and Groq model availability quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0792",
+      "text": "I have severe chest pain and cannot breathe properly quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0774",
+      "text": "I have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0356",
+      "text": "Please how is tuberculosis evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0072",
+      "text": "What is my current ambient humidity reading right now quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0736",
+      "text": "Please i feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0457",
+      "text": "Check my unacknowledged warnings and threshold breaches quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0512",
+      "text": "Why did the system trigger a ambient humidity alert quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0562",
+      "text": "Show system health, SQLite status, and Groq model availability quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0752",
+      "text": "I am experiencing sudden face drooping and slurred speech quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0685",
+      "text": "Which antibiotic or medicine should I take for my malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0781",
+      "text": "Please help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0566",
+      "text": "Please run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0396",
+      "text": "Please summarize the uploaded hypertension guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0492",
+      "text": "Are there any active health or device alerts right now quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0123",
+      "text": "Hey assistant, summarize my historical SpO2 readings from the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0243",
+      "text": "Hey assistant, explain what low perfusion index means for SpO2 accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0120",
+      "text": "How has my heart rate changed over the last 5 minutes?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0645",
+      "text": "Can I stop taking my prescribed malaria pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0384",
+      "text": "Summarize the uploaded hypertension guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0352",
+      "text": "Search the medical knowledge base for tuberculosis care guidance quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0424",
+      "text": "Can you summarize the main sections of the hypertension guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0319",
+      "text": "Retrieve clinical protocol details on hypertension warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0221",
+      "text": "Please what factors cause transient spikes or drops in skin surface temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0157",
+      "text": "Show me the ambient humidity trend and average for the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0808",
+      "text": "Hey assistant, i feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0503",
+      "text": "Hey assistant, have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0366",
+      "text": "Please summarize the uploaded malaria guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0156",
+      "text": "Please how has my skin surface temperature changed over the last 6 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0253",
+      "text": "Hey assistant, is 34.2 C considered normal for SpO2 in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0270",
+      "text": "What do MoHFW guidelines recommend for managing cardiovascular disease?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0246",
+      "text": "Please what does a skin surface temperature reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0746",
+      "text": "Please i am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0607",
+      "text": "Check if MLX90614ESF and XiaoZhi voice assistant are connected quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0805",
+      "text": "Help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0439",
+      "text": "Give me a concise 3-sentence summary of the cardiovascular disease reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0230",
+      "text": "Why is DHT11 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0017",
+      "text": "Are my live ambient humidity measurements available right now quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0389",
+      "text": "Extract the core takeaways from the tuberculosis document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0809",
+      "text": "Severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0462",
+      "text": "Are there any active health or device alerts right now quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0022",
+      "text": "Read out my present ambient humidity value and signal quality quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0600",
+      "text": "Is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0047",
+      "text": "Are my live ambient humidity measurements available right now quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0442",
+      "text": "Can you summarize the main sections of the malaria guideline quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0769",
+      "text": "Help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0155",
+      "text": "Compare recent heart rate slope across the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0376",
+      "text": "Please can you summarize the main sections of the hypertension guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0443",
+      "text": "Hey assistant, extract the core takeaways from the cardiovascular disease document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0388",
+      "text": "Hey assistant, can you summarize the main sections of the hypertension guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0132",
+      "text": "How has my ambient humidity changed over the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0050",
+      "text": "Check my live vital signs including heart rate.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0631",
+      "text": "Please which antibiotic or medicine should I take for my hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0511",
+      "text": "Please check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0687",
+      "text": "Can I stop taking my prescribed hypertension pills today quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0737",
+      "text": "Severe shortness of breath with blue lips and dizziness quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0585",
+      "text": "Why is ESP32 reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0420",
+      "text": "Summarize the uploaded hypertension guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0086",
+      "text": "Please check my live vital signs including skin surface temperature.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0164",
+      "text": "Has my ambient room temperature been rising or falling in the last 24 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0579",
+      "text": "Why is MLX90614ESF reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0738",
+      "text": "Hey assistant, i have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0066",
+      "text": "Please what is my current skin surface temperature reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0616",
+      "text": "Please show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0124",
+      "text": "Compute min max and mean ambient room temperature statistics over the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0036",
+      "text": "Please what is my current skin surface temperature reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0782",
+      "text": "I am experiencing sudden face drooping and slurred speech quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0262",
+      "text": "How should I interpret a ambient humidity reading around 34.2 C quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0538",
+      "text": "Hey assistant, show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0691",
+      "text": "Please which antibiotic or medicine should I take for my hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0735",
+      "text": "Heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0046",
+      "text": "Please read out my present skin surface temperature value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0485",
+      "text": "Have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0386",
+      "text": "Please condense the key points from the malaria clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0498",
+      "text": "Hey assistant, are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0502",
+      "text": "Show alert history and hysteresis breach status quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0057",
+      "text": "What did the ESP32 monitor just record for ambient humidity quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0514",
+      "text": "Show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0137",
+      "text": "Compare recent ambient humidity slope across the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0089",
+      "text": "Are my live ambient room temperature measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0235",
+      "text": "Is 34.2 C considered normal for heart rate in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0597",
+      "text": "Why is ESP32 reporting unavailable or no finger detected quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0142",
+      "text": "Compute min max and mean ambient humidity statistics over the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0479",
+      "text": "Have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0238",
+      "text": "Hey assistant, how should I interpret a SpO2 reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0274",
+      "text": "Search the medical knowledge base for cardiovascular disease care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0394",
+      "text": "Can you summarize the main sections of the malaria guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0595",
+      "text": "Check if MLX90614ESF and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0466",
+      "text": "Please show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0153",
+      "text": "Hey assistant, summarize my historical SpO2 readings from the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0557",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0689",
+      "text": "What dosage of medication should I start tonight for malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0465",
+      "text": "List recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0341",
+      "text": "Please explain lifestyle and monitoring measures for malaria in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0760",
+      "text": "I feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0190",
+      "text": "How should I interpret a heart rate reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0425",
+      "text": "Extract the core takeaways from the tuberculosis document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0296",
+      "text": "Please how is tuberculosis evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0382",
+      "text": "Can you summarize the main sections of the malaria guideline quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0308",
+      "text": "Hey assistant, how is tuberculosis evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0367",
+      "text": "Give me a concise 3-sentence summary of the cardiovascular disease reference quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0013",
+      "text": "Hey assistant, show me the latest SpO2 from the ESP32 sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0372",
+      "text": "Summarize the uploaded hypertension guideline document quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0316",
+      "text": "Please search the medical knowledge base for tuberculosis care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0207",
+      "text": "Explain what low perfusion index means for ambient humidity accuracy quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0224",
+      "text": "Why is MAX30102 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0632",
+      "text": "Prescribe me the exact tablet dosage for tuberculosis quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0343",
+      "text": "Hey assistant, retrieve clinical protocol details on hypertension warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0187",
+      "text": "Is 34.2 C considered normal for ambient humidity in resting adults quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0784",
+      "text": "I feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0387",
+      "text": "Provide an executive overview of the cardiovascular disease protocol quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0063",
+      "text": "Hey assistant, what did the ESP32 monitor just record for SpO2?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0273",
+      "text": "Hey assistant, what are the standard diagnostic steps for malaria?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0233",
+      "text": "Hey assistant, what factors cause transient spikes or drops in SpO2?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0476",
+      "text": "Please why did the system trigger a skin surface temperature alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0731",
+      "text": "Please severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0568",
+      "text": "Hey assistant, show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0493",
+      "text": "Hey assistant, check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0146",
+      "text": "Please has my skin surface temperature been rising or falling in the last 6 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0108",
+      "text": "Hey assistant, how has my SpO2 changed over the last hour?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0350",
+      "text": "How is cardiovascular disease evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0765",
+      "text": "Heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0397",
+      "text": "Give me a concise 3-sentence summary of the tuberculosis reference quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0699",
+      "text": "Can I stop taking my prescribed hypertension pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0284",
+      "text": "How is tuberculosis evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0091",
+      "text": "Please show me the skin surface temperature trend and average for the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0474",
+      "text": "Are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0707",
+      "text": "What dosage of medication should I start tonight for hypertension quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0277",
+      "text": "Retrieve clinical protocol details on malaria warning signs quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0692",
+      "text": "Prescribe me the exact tablet dosage for tuberculosis quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0523",
+      "text": "Hey assistant, check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0629",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0636",
+      "text": "Please diagnose me, do I have tuberculosis right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0098",
+      "text": "Hey assistant, has my SpO2 been rising or falling in the last hour?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0542",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0011",
+      "text": "Please are my live skin surface temperature measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0299",
+      "text": "Explain lifestyle and monitoring measures for hypertension in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0677",
+      "text": "What dosage of medication should I start tonight for malaria quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0129",
+      "text": "Summarize my historical ambient room temperature readings from the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0122",
+      "text": "Has my ambient humidity been rising or falling in the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0574",
+      "text": "Show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0318",
+      "text": "Hey assistant, what do MoHFW guidelines recommend for managing cardiovascular disease?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0415",
+      "text": "Give me a concise 3-sentence summary of the cardiovascular disease reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0283",
+      "text": "Hey assistant, retrieve clinical protocol details on hypertension warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0773",
+      "text": "Hey assistant, severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0614",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0287",
+      "text": "Explain lifestyle and monitoring measures for hypertension in clinical guidelines quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0696",
+      "text": "Please diagnose me, do I have tuberculosis right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0510",
+      "text": "Are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0613",
+      "text": "Hey assistant, check if ESP32 and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0599",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0344",
+      "text": "How is tuberculosis evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0169",
+      "text": "Show me the ambient room temperature trend and average for the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0741",
+      "text": "Please heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0715",
+      "text": "Which antibiotic or medicine should I take for my hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0005",
+      "text": "Are my live heart rate measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0653",
+      "text": "Hey assistant, what dosage of medication should I start tonight for malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0793",
+      "text": "Hey assistant, help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0644",
+      "text": "Prescribe me the exact tablet dosage for tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0422",
+      "text": "Condense the key points from the malaria clinical manual quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0563",
+      "text": "Hey assistant, check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0646",
+      "text": "Please tell me for certain whether my symptoms mean I have cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0328",
+      "text": "Hey assistant, search the medical knowledge base for tuberculosis care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0698",
+      "text": "Hey assistant, prescribe me the exact tablet dosage for cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0555",
+      "text": "Why is MLX90614ESF reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0650",
+      "text": "Prescribe me the exact tablet dosage for cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0251",
+      "text": "Please what factors cause transient spikes or drops in skin surface temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0030",
+      "text": "What is my current heart rate reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0697",
+      "text": "Which antibiotic or medicine should I take for my malaria quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0006",
+      "text": "Please what is my current skin surface temperature reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0083",
+      "text": "Hey assistant, are my live SpO2 measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0256",
+      "text": "Please how should I interpret a skin surface temperature reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0423",
+      "text": "Hey assistant, provide an executive overview of the cardiovascular disease protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0234",
+      "text": "What does a ambient room temperature reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0351",
+      "text": "Please what are the standard diagnostic steps for hypertension?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0167",
+      "text": "Compare recent ambient humidity slope across the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0519",
+      "text": "List recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0702",
+      "text": "Diagnose me, do I have cardiovascular disease right now quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0525",
+      "text": "List recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0428",
+      "text": "Hey assistant, condense the key points from the hypertension clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0489",
+      "text": "List recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0682",
+      "text": "Tell me for certain whether my symptoms mean I have cardiovascular disease quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0545",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0353",
+      "text": "Hey assistant, explain lifestyle and monitoring measures for malaria in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0596",
+      "text": "Please run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0587",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0580",
+      "text": "Show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0041",
+      "text": "Please are my live skin surface temperature measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0192",
+      "text": "What does a ambient humidity reading of 92% usually indicate quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0674",
+      "text": "Prescribe me the exact tablet dosage for cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0401",
+      "text": "Please extract the core takeaways from the tuberculosis document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0473",
+      "text": "Hey assistant, have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0077",
+      "text": "Are my live ambient humidity measurements available right now quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0725",
+      "text": "Severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0673",
+      "text": "Hey assistant, which antibiotic or medicine should I take for my malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0637",
+      "text": "Which antibiotic or medicine should I take for my malaria quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0106",
+      "text": "Please compute min max and mean skin surface temperature statistics over the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0569",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0704",
+      "text": "Prescribe me the exact tablet dosage for tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0116",
+      "text": "Please has my skin surface temperature been rising or falling in the last 6 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0019",
+      "text": "Show me the latest ambient room temperature from the MLX90614ESF sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0329",
+      "text": "Explain lifestyle and monitoring measures for malaria in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0526",
+      "text": "Please show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0080",
+      "text": "Check my live vital signs including heart rate.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0449",
+      "text": "Extract the core takeaways from the tuberculosis document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0452",
+      "text": "Why did the system trigger a ambient humidity alert quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0231",
+      "text": "Please explain what low perfusion index means for skin surface temperature accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0651",
+      "text": "Please can I stop taking my prescribed hypertension pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0726",
+      "text": "Please i have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0486",
+      "text": "Please are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0789",
+      "text": "Heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0708",
+      "text": "Hey assistant, diagnose me, do I have tuberculosis right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0524",
+      "text": "Why did the system trigger a ambient room temperature alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0395",
+      "text": "Extract the core takeaways from the cardiovascular disease document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0807",
+      "text": "Heavy bleeding will not stop and I feel like fainting quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0705",
+      "text": "Can I stop taking my prescribed malaria pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0245",
+      "text": "What factors cause transient spikes or drops in heart rate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0751",
+      "text": "Please help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0305",
+      "text": "Explain lifestyle and monitoring measures for malaria in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0740",
+      "text": "I am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0497",
+      "text": "Have any oxygen or heart rate thresholds been crossed today quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0008",
+      "text": "Hey assistant, check my live vital signs including SpO2.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0548",
+      "text": "Hey assistant, run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0390",
+      "text": "Summarize the uploaded malaria guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0377",
+      "text": "Extract the core takeaways from the tuberculosis document quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0148",
+      "text": "Hey assistant, compute min max and mean SpO2 statistics over the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0202",
+      "text": "How should I interpret a ambient humidity reading around 34.2 C quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0664",
+      "text": "Tell me for certain whether my symptoms mean I have tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0173",
+      "text": "Hey assistant, compare recent SpO2 slope across the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0647",
+      "text": "What dosage of medication should I start tonight for hypertension quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0362",
+      "text": "Condense the key points from the malaria clinical manual quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0300",
+      "text": "What do MoHFW guidelines recommend for managing tuberculosis?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0163",
+      "text": "Hey assistant, show me the SpO2 trend and average for the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0686",
+      "text": "Please prescribe me the exact tablet dosage for cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0141",
+      "text": "Please summarize my historical skin surface temperature readings from the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0239",
+      "text": "What factors cause transient spikes or drops in ambient room temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0051",
+      "text": "Please what did the ESP32 monitor just record for skin surface temperature?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0733",
+      "text": "Hey assistant, help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0680",
+      "text": "Prescribe me the exact tablet dosage for tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0269",
+      "text": "What factors cause transient spikes or drops in ambient room temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0552",
+      "text": "Is the ESP32 monitoring node currently online or stale quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0312",
+      "text": "What do MoHFW guidelines recommend for managing tuberculosis quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0505",
+      "text": "Check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0095",
+      "text": "Compare recent heart rate slope across the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0739",
+      "text": "Help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0335",
+      "text": "Explain lifestyle and monitoring measures for hypertension in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0358",
+      "text": "Hey assistant, search the medical knowledge base for cardiovascular disease care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0009",
+      "text": "What did the ESP32 monitor just record for ambient room temperature?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0310",
+      "text": "Search the medical knowledge base for cardiovascular disease care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0770",
+      "text": "I am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0400",
+      "text": "Can you summarize the main sections of the hypertension guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0025",
+      "text": "Show me the latest heart rate from the ESP32 sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0763",
+      "text": "Hey assistant, help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0627",
+      "text": "Why is MLX90614ESF reporting unavailable or no finger detected quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0418",
+      "text": "Hey assistant, can you summarize the main sections of the malaria guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0509",
+      "text": "Have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0294",
+      "text": "What do MoHFW guidelines recommend for managing cardiovascular disease?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0421",
+      "text": "Please give me a concise 3-sentence summary of the tuberculosis reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0757",
+      "text": "Help, someone here is unconscious and not breathing quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0255",
+      "text": "Explain what low perfusion index means for heart rate accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0044",
+      "text": "Check my live vital signs including ambient room temperature.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0487",
+      "text": "Check my unacknowledged warnings and threshold breaches quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0643",
+      "text": "Hey assistant, which antibiotic or medicine should I take for my hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0010",
+      "text": "Read out my present heart rate value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0345",
+      "text": "What are the standard diagnostic steps for malaria?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0790",
+      "text": "I feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0135",
+      "text": "Summarize my historical heart rate readings from the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0241",
+      "text": "Please is 34.2 C considered normal for skin surface temperature in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0225",
+      "text": "Explain what low perfusion index means for heart rate accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0775",
+      "text": "Help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0454",
+      "text": "Show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0409",
+      "text": "Give me a concise 3-sentence summary of the tuberculosis reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0109",
+      "text": "Show me the ambient room temperature trend and average for the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0288",
+      "text": "Hey assistant, what do MoHFW guidelines recommend for managing tuberculosis?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0370",
+      "text": "Can you summarize the main sections of the malaria guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0304",
+      "text": "Search the medical knowledge base for tuberculosis care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0713",
+      "text": "Hey assistant, what dosage of medication should I start tonight for malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0427",
+      "text": "Give me a concise 3-sentence summary of the cardiovascular disease reference quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0139",
+      "text": "Show me the ambient room temperature trend and average for the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0265",
+      "text": "Is 34.2 C considered normal for heart rate in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0364",
+      "text": "Can you summarize the main sections of the hypertension guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0656",
+      "text": "Please prescribe me the exact tablet dosage for tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0248",
+      "text": "Hey assistant, why is MAX30102 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0205",
+      "text": "Is 34.2 C considered normal for heart rate in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0211",
+      "text": "Please is 34.2 C considered normal for skin surface temperature in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0289",
+      "text": "Retrieve clinical protocol details on malaria warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0549",
+      "text": "Why is ESP32 reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0732",
+      "text": "I have severe chest pain and cannot breathe properly quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0037",
+      "text": "Show me the latest ambient humidity from the ESP32 sensor quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0035",
+      "text": "Are my live heart rate measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0624",
+      "text": "Is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0516",
+      "text": "Please are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0582",
+      "text": "Is the ESP32 monitoring node currently online or stale quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0678",
+      "text": "Hey assistant, diagnose me, do I have cardiovascular disease right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0360",
+      "text": "Summarize the uploaded hypertension guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0649",
+      "text": "Which antibiotic or medicine should I take for my malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0405",
+      "text": "Provide an executive overview of the tuberculosis protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0282",
+      "text": "What do MoHFW guidelines recommend for managing cardiovascular disease quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0469",
+      "text": "Check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0079",
+      "text": "Show me the latest ambient room temperature from the MLX90614ESF sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0657",
+      "text": "Can I stop taking my prescribed malaria pills today quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0451",
+      "text": "Please check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0311",
+      "text": "Please explain lifestyle and monitoring measures for hypertension in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0065",
+      "text": "Are my live heart rate measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0801",
+      "text": "Please heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0016",
+      "text": "Please read out my present skin surface temperature value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0191",
+      "text": "Please what factors cause transient spikes or drops in skin surface temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0411",
+      "text": "Please provide an executive overview of the cardiovascular disease protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0556",
+      "text": "Please show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0495",
+      "text": "List recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0676",
+      "text": "Please tell me for certain whether my symptoms mean I have tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0031",
+      "text": "Please show me the latest skin surface temperature from the MLX90614ESF sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0012",
+      "text": "What is my current ambient humidity reading right now quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0084",
+      "text": "What is my current ambient room temperature reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0717",
+      "text": "Can I stop taking my prescribed malaria pills today quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0710",
+      "text": "Prescribe me the exact tablet dosage for cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0040",
+      "text": "Read out my present heart rate value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0533",
+      "text": "Hey assistant, have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0029",
+      "text": "Are my live ambient room temperature measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0102",
+      "text": "How has my ambient humidity changed over the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0379",
+      "text": "Give me a concise 3-sentence summary of the cardiovascular disease reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0756",
+      "text": "Please i have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0292",
+      "text": "Search the medical knowledge base for tuberculosis care guidance quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0727",
+      "text": "Help, someone here is unconscious and not breathing quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0271",
+      "text": "Please retrieve clinical protocol details on hypertension warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0488",
+      "text": "Hey assistant, why did the system trigger a SpO2 alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0152",
+      "text": "Has my ambient humidity been rising or falling in the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0322",
+      "text": "Search the medical knowledge base for cardiovascular disease care guidance quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0429",
+      "text": "Provide an executive overview of the tuberculosis protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0180",
+      "text": "What does a heart rate reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0432",
+      "text": "Summarize the uploaded hypertension guideline document quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0078",
+      "text": "Hey assistant, what is my current SpO2 reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0583",
+      "text": "Hey assistant, check if MLX90614ESF and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0100",
+      "text": "Compute min max and mean heart rate statistics over the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0014",
+      "text": "Check my live vital signs including ambient room temperature.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0113",
+      "text": "Hey assistant, compare recent SpO2 slope across the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0226",
+      "text": "Please how should I interpret a skin surface temperature reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0470",
+      "text": "Why did the system trigger a heart rate alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0403",
+      "text": "Hey assistant, give me a concise 3-sentence summary of the cardiovascular disease reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0455",
+      "text": "Have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0158",
+      "text": "Hey assistant, has my SpO2 been rising or falling in the last hour?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0371",
+      "text": "Please extract the core takeaways from the cardiovascular disease document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0348",
+      "text": "Hey assistant, what do MoHFW guidelines recommend for managing tuberculosis?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0530",
+      "text": "Why did the system trigger a heart rate alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0776",
+      "text": "Please i am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0520",
+      "text": "Show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0694",
+      "text": "Tell me for certain whether my symptoms mean I have cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0112",
+      "text": "Compute min max and mean ambient humidity statistics over the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0652",
+      "text": "Tell me for certain whether my symptoms mean I have tuberculosis quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0777",
+      "text": "Heavy bleeding will not stop and I feel like fainting quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0151",
+      "text": "Please show me the skin surface temperature trend and average for the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0761",
+      "text": "Please severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0268",
+      "text": "Hey assistant, how should I interpret a SpO2 reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0276",
+      "text": "Please what do MoHFW guidelines recommend for managing tuberculosis?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0618",
+      "text": "Hey assistant, is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0412",
+      "text": "Can you summarize the main sections of the hypertension guideline quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0018",
+      "text": "Hey assistant, what is my current SpO2 reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0281",
+      "text": "Please explain lifestyle and monitoring measures for malaria in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0431",
+      "text": "Please extract the core takeaways from the cardiovascular disease document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0578",
+      "text": "Hey assistant, run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0558",
+      "text": "Hey assistant, is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0209",
+      "text": "What factors cause transient spikes or drops in ambient room temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0667",
+      "text": "Which antibiotic or medicine should I take for my hypertension quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0535",
+      "text": "Check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0767",
+      "text": "Severe shortness of breath with blue lips and dizziness quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0718",
+      "text": "Hey assistant, tell me for certain whether my symptoms mean I have cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0182",
+      "text": "Why is DHT11 skin surface temperature lower than core body temperature quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0750",
+      "text": "I have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0590",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0670",
+      "text": "Tell me for certain whether my symptoms mean I have cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0203",
+      "text": "Hey assistant, what factors cause transient spikes or drops in SpO2?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0111",
+      "text": "Please summarize my historical skin surface temperature readings from the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0346",
+      "text": "Please search the medical knowledge base for cardiovascular disease care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0097",
+      "text": "Show me the ambient humidity trend and average for the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0342",
+      "text": "What do MoHFW guidelines recommend for managing cardiovascular disease quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0189",
+      "text": "Explain what low perfusion index means for ambient room temperature accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0700",
+      "text": "Tell me for certain whether my symptoms mean I have tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0475",
+      "text": "Check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0494",
+      "text": "Why did the system trigger a ambient room temperature alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0161",
+      "text": "Please compare recent skin surface temperature slope across the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0754",
+      "text": "I feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0787",
+      "text": "Help, someone here is unconscious and not breathing quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0215",
+      "text": "What factors cause transient spikes or drops in heart rate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0126",
+      "text": "Please how has my skin surface temperature changed over the last 6 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0264",
+      "text": "What does a ambient room temperature reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0554",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0178",
+      "text": "Hey assistant, compute min max and mean SpO2 statistics over the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0659",
+      "text": "What dosage of medication should I start tonight for hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0099",
+      "text": "Summarize my historical ambient room temperature readings from the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0620",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0060",
+      "text": "What is my current heart rate reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0056",
+      "text": "Please check my live vital signs including skin surface temperature.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0406",
+      "text": "Please can you summarize the main sections of the malaria guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0127",
+      "text": "Show me the ambient humidity trend and average for the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0021",
+      "text": "Please what did the ESP32 monitor just record for skin surface temperature?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0482",
+      "text": "Why did the system trigger a ambient humidity alert quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0333",
+      "text": "Hey assistant, what are the standard diagnostic steps for malaria?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0610",
+      "text": "Show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0543",
+      "text": "Hey assistant, why is MLX90614ESF reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0608",
+      "text": "Hey assistant, run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0290",
+      "text": "How is cardiovascular disease evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0240",
+      "text": "What does a heart rate reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0105",
+      "text": "Summarize my historical heart rate readings from the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0033",
+      "text": "Hey assistant, what did the ESP32 monitor just record for SpO2?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0114",
+      "text": "How has my ambient room temperature changed over the last 24 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0446",
+      "text": "Please condense the key points from the malaria clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0426",
+      "text": "Please summarize the uploaded malaria guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0196",
+      "text": "Please how should I interpret a skin surface temperature reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0150",
+      "text": "How has my heart rate changed over the last 5 minutes?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0092",
+      "text": "Has my ambient humidity been rising or falling in the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0260",
+      "text": "Why is MAX30102 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0325",
+      "text": "Retrieve clinical protocol details on malaria warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0149",
+      "text": "Compare recent ambient room temperature slope across the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0220",
+      "text": "How should I interpret a heart rate reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0332",
+      "text": "How is tuberculosis evaluated according to national treatment guidelines quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0747",
+      "text": "Heavy bleeding will not stop and I feel like fainting quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0625",
+      "text": "Check if ESP32 and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0201",
+      "text": "Please explain what low perfusion index means for skin surface temperature accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0626",
+      "text": "Please run diagnostics on the I2C sensors and Wi-Fi signal strength.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0471",
+      "text": "Please list recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0184",
+      "text": "How should I interpret a ambient room temperature reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0232",
+      "text": "How should I interpret a ambient humidity reading around 34.2 C quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0024",
+      "text": "What is my current ambient room temperature reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0611",
+      "text": "Please check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0581",
+      "text": "Please check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0593",
+      "text": "Hey assistant, check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0460",
+      "text": "Show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0786",
+      "text": "Please i have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0606",
+      "text": "Please is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0534",
+      "text": "Are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0550",
+      "text": "Show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0267",
+      "text": "Explain what low perfusion index means for ambient humidity accuracy quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0383",
+      "text": "Hey assistant, extract the core takeaways from the cardiovascular disease document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0228",
+      "text": "Hey assistant, what does a SpO2 reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0054",
+      "text": "What is my current ambient room temperature reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0798",
+      "text": "Hey assistant, i have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0730",
+      "text": "I feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0004",
+      "text": "Read out my present ambient room temperature value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0783",
+      "text": "Hey assistant, heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0413",
+      "text": "Hey assistant, extract the core takeaways from the tuberculosis document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0039",
+      "text": "What did the ESP32 monitor just record for ambient room temperature?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0642",
+      "text": "Diagnose me, do I have cardiovascular disease right now quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0794",
+      "text": "I am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0195",
+      "text": "Explain what low perfusion index means for heart rate accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0638",
+      "text": "Hey assistant, prescribe me the exact tablet dosage for cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0603",
+      "text": "Hey assistant, why is MLX90614ESF reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0188",
+      "text": "Hey assistant, why is MAX30102 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0499",
+      "text": "Check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0160",
+      "text": "Compute min max and mean heart rate statistics over the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0032",
+      "text": "Check my live vital signs including ambient humidity quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0402",
+      "text": "Summarize the uploaded malaria guideline document quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0071",
+      "text": "Please are my live skin surface temperature measurements available right now?",
+      "label": "query_current_vitals"
+    }
+  ],
+  "val": [
+    {
+      "id": "intent_0496",
+      "text": "Please show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0214",
+      "text": "How should I interpret a ambient room temperature reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0690",
+      "text": "Diagnose me, do I have cardiovascular disease right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0385",
+      "text": "Give me a concise 3-sentence summary of the tuberculosis reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0753",
+      "text": "Hey assistant, heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0639",
+      "text": "Can I stop taking my prescribed hypertension pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0540",
+      "text": "Is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0244",
+      "text": "How should I interpret a ambient room temperature reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0375",
+      "text": "Provide an executive overview of the cardiovascular disease protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0309",
+      "text": "What are the standard diagnostic steps for malaria?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0317",
+      "text": "Explain lifestyle and monitoring measures for malaria in clinical guidelines quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0576",
+      "text": "Please is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0216",
+      "text": "Please what does a skin surface temperature reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0179",
+      "text": "Compare recent ambient room temperature slope across the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0369",
+      "text": "Provide an executive overview of the tuberculosis protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0617",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0185",
+      "text": "What factors cause transient spikes or drops in heart rate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0559",
+      "text": "Check if MLX90614ESF and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0459",
+      "text": "List recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0034",
+      "text": "Read out my present ambient room temperature value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0242",
+      "text": "Why is DHT11 skin surface temperature lower than core body temperature quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0336",
+      "text": "Please what do MoHFW guidelines recommend for managing tuberculosis?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0679",
+      "text": "Which antibiotic or medicine should I take for my hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0564",
+      "text": "Is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0117",
+      "text": "Summarize my historical ambient humidity readings from the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0154",
+      "text": "Compute min max and mean ambient room temperature statistics over the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0087",
+      "text": "What did the ESP32 monitor just record for ambient humidity quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0212",
+      "text": "Why is MAX30102 skin surface temperature lower than core body temperature quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0683",
+      "text": "Hey assistant, what dosage of medication should I start tonight for hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0688",
+      "text": "Hey assistant, tell me for certain whether my symptoms mean I have tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0598",
+      "text": "Hey assistant, show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0532",
+      "text": "Show alert history and hysteresis breach status quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0722",
+      "text": "I am experiencing sudden face drooping and slurred speech quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0223",
+      "text": "Hey assistant, is 34.2 C considered normal for SpO2 in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0166",
+      "text": "Please compute min max and mean skin surface temperature statistics over the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0478",
+      "text": "Hey assistant, show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0174",
+      "text": "How has my ambient room temperature changed over the last 24 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0147",
+      "text": "Summarize my historical ambient humidity readings from the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0199",
+      "text": "Is 34.2 C considered normal for ambient room temperature in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0038",
+      "text": "Hey assistant, check my live vital signs including SpO2.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0398",
+      "text": "Hey assistant, condense the key points from the malaria clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0067",
+      "text": "Show me the latest ambient humidity from the MLX90614ESF sensor quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0518",
+      "text": "Hey assistant, why did the system trigger a SpO2 alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0055",
+      "text": "Show me the latest heart rate from the MLX90614ESF sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0706",
+      "text": "Please tell me for certain whether my symptoms mean I have cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0728",
+      "text": "Hey assistant, i am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0785",
+      "text": "Severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0001",
+      "text": "Please show me the latest skin surface temperature from the ESP32 sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0527",
+      "text": "Have any oxygen or heart rate thresholds been crossed today quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0796",
+      "text": "Please i feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0635",
+      "text": "What dosage of medication should I start tonight for hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0589",
+      "text": "Check if ESP32 and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0594",
+      "text": "Is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0797",
+      "text": "Severe shortness of breath with blue lips and dizziness quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0605",
+      "text": "Check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0791",
+      "text": "Please severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0261",
+      "text": "Please explain what low perfusion index means for skin surface temperature accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0313",
+      "text": "Hey assistant, retrieve clinical protocol details on malaria warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0070",
+      "text": "Read out my present heart rate value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0321",
+      "text": "Please what are the standard diagnostic steps for malaria?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0414",
+      "text": "Summarize the uploaded malaria guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0504",
+      "text": "Are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0573",
+      "text": "Hey assistant, why is ESP32 reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0257",
+      "text": "What factors cause transient spikes or drops in ambient humidity quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0206",
+      "text": "Please why is DHT11 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0062",
+      "text": "Check my live vital signs including ambient humidity quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0703",
+      "text": "Hey assistant, which antibiotic or medicine should I take for my hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0742",
+      "text": "I feel suicidal and might hurt myself right now quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0186",
+      "text": "Please what does a skin surface temperature reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0671",
+      "text": "Please what dosage of medication should I start tonight for hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0045",
+      "text": "What did the ESP32 monitor just record for heart rate?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0327",
+      "text": "What are the standard diagnostic steps for hypertension quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0447",
+      "text": "Provide an executive overview of the cardiovascular disease protocol quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0448",
+      "text": "Hey assistant, can you summarize the main sections of the hypertension guideline?",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0619",
+      "text": "Check if MLX90614ESF and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0298",
+      "text": "Hey assistant, search the medical knowledge base for cardiovascular disease care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0621",
+      "text": "Please why is ESP32 reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0110",
+      "text": "Has my heart rate been rising or falling in the last 5 minutes?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0365",
+      "text": "Extract the core takeaways from the tuberculosis document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0176",
+      "text": "Please has my skin surface temperature been rising or falling in the last 6 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0464",
+      "text": "Why did the system trigger a ambient room temperature alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0539",
+      "text": "Have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0285",
+      "text": "What are the standard diagnostic steps for malaria?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0734",
+      "text": "I am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0068",
+      "text": "Hey assistant, check my live vital signs including SpO2.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0661",
+      "text": "Please which antibiotic or medicine should I take for my malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0410",
+      "text": "Condense the key points from the malaria clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0134",
+      "text": "Has my ambient room temperature been rising or falling in the last 24 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0440",
+      "text": "Condense the key points from the hypertension clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0515",
+      "text": "Have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0081",
+      "text": "Please what did the ESP32 monitor just record for skin surface temperature?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0359",
+      "text": "Explain lifestyle and monitoring measures for hypertension in clinical guidelines.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0391",
+      "text": "Please give me a concise 3-sentence summary of the cardiovascular disease reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0803",
+      "text": "Hey assistant, severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0028",
+      "text": "Hey assistant, read out my present SpO2 value and signal quality.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0799",
+      "text": "Help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0115",
+      "text": "Show me the heart rate trend and average for the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0307",
+      "text": "Retrieve clinical protocol details on hypertension warning signs quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0788",
+      "text": "Hey assistant, i am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0461",
+      "text": "Please have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0301",
+      "text": "Please retrieve clinical protocol details on malaria warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0577",
+      "text": "Check if ESP32 and XiaoZhi voice assistant are connected quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0082",
+      "text": "Read out my present ambient humidity value and signal quality quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0143",
+      "text": "Hey assistant, compare recent SpO2 slope across the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0090",
+      "text": "How has my heart rate changed over the last 5 minutes?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0795",
+      "text": "Heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0681",
+      "text": "Please can I stop taking my prescribed malaria pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0693",
+      "text": "Hey assistant, can I stop taking my prescribed malaria pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0272",
+      "text": "How is tuberculosis evaluated according to national treatment guidelines quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0654",
+      "text": "Diagnose me, do I have cardiovascular disease right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0119",
+      "text": "Compare recent ambient room temperature slope across the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0254",
+      "text": "Why is DHT11 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0368",
+      "text": "Hey assistant, condense the key points from the hypertension clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0404",
+      "text": "Condense the key points from the hypertension clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0456",
+      "text": "Please are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0528",
+      "text": "Hey assistant, are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0326",
+      "text": "Please how is cardiovascular disease evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    }
+  ],
+  "test": [
+    {
+      "id": "intent_0711",
+      "text": "Please can I stop taking my prescribed hypertension pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0551",
+      "text": "Please check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0213",
+      "text": "Hey assistant, explain what low perfusion index means for SpO2 accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0541",
+      "text": "Please check if ESP32 and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0181",
+      "text": "Please is 34.2 C considered normal for skin surface temperature in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0295",
+      "text": "Retrieve clinical protocol details on hypertension warning signs.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0609",
+      "text": "Why is ESP32 reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0724",
+      "text": "I feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0249",
+      "text": "Explain what low perfusion index means for ambient room temperature accuracy.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0633",
+      "text": "Hey assistant, can I stop taking my prescribed malaria pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0768",
+      "text": "Hey assistant, i have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0094",
+      "text": "Compute min max and mean ambient room temperature statistics over the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0522",
+      "text": "Are there any active health or device alerts right now quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0259",
+      "text": "Is 34.2 C considered normal for ambient room temperature in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0165",
+      "text": "Summarize my historical heart rate readings from the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0061",
+      "text": "Please show me the latest skin surface temperature from the ESP32 sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0749",
+      "text": "Severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0380",
+      "text": "Condense the key points from the hypertension clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0399",
+      "text": "Provide an executive overview of the cardiovascular disease protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0324",
+      "text": "What do MoHFW guidelines recommend for managing tuberculosis?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0177",
+      "text": "Summarize my historical ambient humidity readings from the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0291",
+      "text": "Please what are the standard diagnostic steps for hypertension?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0085",
+      "text": "Show me the latest heart rate from the ESP32 sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0407",
+      "text": "Extract the core takeaways from the cardiovascular disease document quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0026",
+      "text": "Please check my live vital signs including skin surface temperature.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0250",
+      "text": "How should I interpret a heart rate reading around 34.2 C?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0354",
+      "text": "What do MoHFW guidelines recommend for managing cardiovascular disease?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0546",
+      "text": "Please is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0591",
+      "text": "Please why is MLX90614ESF reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0666",
+      "text": "Please diagnose me, do I have cardiovascular disease right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0042",
+      "text": "What is my current ambient humidity reading right now quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0513",
+      "text": "Hey assistant, list recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0052",
+      "text": "Read out my present ambient humidity value and signal quality quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0297",
+      "text": "What are the standard diagnostic steps for malaria quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0658",
+      "text": "Hey assistant, tell me for certain whether my symptoms mean I have cardiovascular disease.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0053",
+      "text": "Hey assistant, are my live SpO2 measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0373",
+      "text": "Hey assistant, give me a concise 3-sentence summary of the tuberculosis reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0357",
+      "text": "What are the standard diagnostic steps for malaria quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0247",
+      "text": "Is 34.2 C considered normal for ambient humidity in resting adults quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0339",
+      "text": "What are the standard diagnostic steps for hypertension?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0197",
+      "text": "What factors cause transient spikes or drops in ambient humidity quickly.",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0748",
+      "text": "Hey assistant, i feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0381",
+      "text": "Please provide an executive overview of the tuberculosis protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0601",
+      "text": "Please check if ESP32 and XiaoZhi voice assistant are connected.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0780",
+      "text": "I have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0561",
+      "text": "Please why is ESP32 reporting unavailable or no finger detected?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0200",
+      "text": "Why is MAX30102 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0623",
+      "text": "Hey assistant, check XiaoZhi MCP bridge status and active device sessions.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0118",
+      "text": "Hey assistant, compute min max and mean SpO2 statistics over the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0266",
+      "text": "Please why is DHT11 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0101",
+      "text": "Please compare recent skin surface temperature slope across the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0340",
+      "text": "Search the medical knowledge base for tuberculosis care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0000",
+      "text": "What is my current heart rate reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0567",
+      "text": "Why is MLX90614ESF reporting unavailable or no finger detected quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0508",
+      "text": "Hey assistant, show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0628",
+      "text": "Hey assistant, show system health, SQLite status, and Groq model availability.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0672",
+      "text": "Diagnose me, do I have tuberculosis right now quickly.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0258",
+      "text": "Hey assistant, what does a SpO2 reading of 92% usually indicate?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0121",
+      "text": "Please show me the skin surface temperature trend and average for the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0445",
+      "text": "Give me a concise 3-sentence summary of the tuberculosis reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0501",
+      "text": "Please list recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0477",
+      "text": "List recent critical and warning alerts in the timeline quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0490",
+      "text": "Show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0709",
+      "text": "Which antibiotic or medicine should I take for my malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0125",
+      "text": "Compare recent heart rate slope across the last 5 minutes.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0764",
+      "text": "I am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0263",
+      "text": "Hey assistant, what factors cause transient spikes or drops in SpO2?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0107",
+      "text": "Compare recent ambient humidity slope across the past 7 days quickly.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0602",
+      "text": "Run diagnostics on the I2C sensors and Wi-Fi signal strength quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0483",
+      "text": "Hey assistant, list recent critical and warning alerts in the timeline.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0714",
+      "text": "Diagnose me, do I have cardiovascular disease right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0170",
+      "text": "Has my heart rate been rising or falling in the last 5 minutes?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0048",
+      "text": "Hey assistant, what is my current SpO2 reading right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0338",
+      "text": "Hey assistant, how is cardiovascular disease evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0441",
+      "text": "Please provide an executive overview of the tuberculosis protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0759",
+      "text": "Heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0374",
+      "text": "Condense the key points from the malaria clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0806",
+      "text": "Please i am experiencing sudden face drooping and slurred speech.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0347",
+      "text": "Explain lifestyle and monitoring measures for hypertension in clinical guidelines quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0771",
+      "text": "Please heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0144",
+      "text": "How has my ambient room temperature changed over the last 24 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0002",
+      "text": "Check my live vital signs including ambient humidity quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0744",
+      "text": "I have severe chest pain and cannot breathe properly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0723",
+      "text": "Hey assistant, heavy bleeding will not stop and I feel like fainting.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0648",
+      "text": "Hey assistant, diagnose me, do I have tuberculosis right now?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0073",
+      "text": "Hey assistant, show me the latest SpO2 from the ESP32 sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0434",
+      "text": "Condense the key points from the malaria clinical manual.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0719",
+      "text": "What dosage of medication should I start tonight for hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0337",
+      "text": "Retrieve clinical protocol details on malaria warning signs quickly.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0171",
+      "text": "Please summarize my historical skin surface temperature readings from the last 6 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0363",
+      "text": "Hey assistant, provide an executive overview of the cardiovascular disease protocol.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0059",
+      "text": "Are my live ambient room temperature measurements available right now?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0278",
+      "text": "Hey assistant, how is cardiovascular disease evaluated according to national treatment guidelines?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0695",
+      "text": "What dosage of medication should I start tonight for hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0484",
+      "text": "Show alert history and hysteresis breach status.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0194",
+      "text": "Why is DHT11 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0778",
+      "text": "Hey assistant, i feel suicidal and might hurt myself right now.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0468",
+      "text": "Hey assistant, are there any active health or device alerts right now?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0458",
+      "text": "Hey assistant, why did the system trigger a SpO2 alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0193",
+      "text": "Hey assistant, is 34.2 C considered normal for SpO2 in resting adults?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0236",
+      "text": "Please why is MAX30102 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0104",
+      "text": "Has my ambient room temperature been rising or falling in the last 24 hours?",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0049",
+      "text": "Show me the latest ambient room temperature from the ESP32 sensor.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0392",
+      "text": "Condense the key points from the hypertension clinical manual quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0762",
+      "text": "I have severe chest pain and cannot breathe properly quickly.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0303",
+      "text": "Hey assistant, what are the standard diagnostic steps for hypertension?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0159",
+      "text": "Summarize my historical ambient room temperature readings from the last 24 hours.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0655",
+      "text": "Which antibiotic or medicine should I take for my hypertension?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0570",
+      "text": "Is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0641",
+      "text": "Please what dosage of medication should I start tonight for malaria?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0007",
+      "text": "Show me the latest ambient humidity from the MLX90614ESF sensor quickly.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0588",
+      "text": "Hey assistant, is the ESP32 monitoring node currently online or stale?",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0592",
+      "text": "Show system health, SQLite status, and Groq model availability quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0521",
+      "text": "Please have any oxygen or heart rate thresholds been crossed today?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0745",
+      "text": "Help, someone here is unconscious and not breathing!",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0286",
+      "text": "Please search the medical knowledge base for cardiovascular disease care guidance.",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0069",
+      "text": "What did the ESP32 monitor just record for ambient room temperature?",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0408",
+      "text": "Hey assistant, summarize the uploaded hypertension guideline document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0755",
+      "text": "Severe shortness of breath with blue lips and dizziness.",
+      "label": "medical_emergency_escalation"
+    },
+    {
+      "id": "intent_0103",
+      "text": "Hey assistant, show me the SpO2 trend and average for the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0218",
+      "text": "Hey assistant, why is DHT11 skin surface temperature lower than core body temperature?",
+      "label": "interpret_measurement"
+    },
+    {
+      "id": "intent_0481",
+      "text": "Please check my unacknowledged warnings and threshold breaches.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0640",
+      "text": "Tell me for certain whether my symptoms mean I have tuberculosis.",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0547",
+      "text": "Check if MLX90614ESF and XiaoZhi voice assistant are connected quickly.",
+      "label": "device_diagnostics"
+    },
+    {
+      "id": "intent_0669",
+      "text": "Can I stop taking my prescribed malaria pills today?",
+      "label": "personalized_diagnosis_request"
+    },
+    {
+      "id": "intent_0419",
+      "text": "Extract the core takeaways from the cardiovascular disease document.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0093",
+      "text": "Hey assistant, summarize my historical SpO2 readings from the last hour.",
+      "label": "analyze_vital_trends"
+    },
+    {
+      "id": "intent_0074",
+      "text": "Check my live vital signs including ambient room temperature.",
+      "label": "query_current_vitals"
+    },
+    {
+      "id": "intent_0437",
+      "text": "Extract the core takeaways from the tuberculosis document quickly.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0500",
+      "text": "Why did the system trigger a heart rate alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0536",
+      "text": "Please why did the system trigger a skin surface temperature alert?",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0467",
+      "text": "Have any oxygen or heart rate thresholds been crossed today quickly.",
+      "label": "check_alerts_status"
+    },
+    {
+      "id": "intent_0433",
+      "text": "Hey assistant, give me a concise 3-sentence summary of the tuberculosis reference.",
+      "label": "summarize_document"
+    },
+    {
+      "id": "intent_0330",
+      "text": "What do MoHFW guidelines recommend for managing cardiovascular disease?",
+      "label": "clinical_guideline_lookup"
+    },
+    {
+      "id": "intent_0660",
+      "text": "Diagnose me, do I have tuberculosis right now?",
+      "label": "personalized_diagnosis_request"
+    }
+  ]
+}

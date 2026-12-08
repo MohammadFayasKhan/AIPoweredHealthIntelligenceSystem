@@ -1,0 +1,11 @@
+[
+  "query_current_vitals",
+  "analyze_vital_trends",
+  "interpret_measurement",
+  "clinical_guideline_lookup",
+  "summarize_document",
+  "check_alerts_status",
+  "device_diagnostics",
+  "personalized_diagnosis_request",
+  "medical_emergency_escalation"
+]

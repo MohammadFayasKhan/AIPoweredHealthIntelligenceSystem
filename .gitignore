@@ -1,0 +1,33 @@
+# Python & virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets & local hardware config
+.env
+.env.local
+firmware/**/config.h
+firmware/**/node_config.h
+
+# Runtime databases, backups, and large binary artifacts
+data/sqlite/*.db
+data/sqlite/*.db-wal
+data/sqlite/*.db-shm
+data/sqlite/backups/*.db
+data/faiss/*.index
+data/models/**/*.safetensors
+*.safetensors
+*.log
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>AI Powered Health Intilligence System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css?v=20261208_final_v4" />
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Skip to main content</a>
+
+  <!-- Global Top Indeterminate Progress Bar -->
+  <div id="global-top-progress" class="top-progress-bar hidden" role="progressbar" aria-label="Loading">
+    <div class="top-progress-fill"></div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY TOP HEADER (AgriRover Layout in Crisp Light Mode)
+       ===================================================================== -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      <div>
+        <h1 class="header-title">AI Powered Health Intilligence System</h1>
+        <p class="header-sub">HW-227 + GY-906 + DHT11 &rarr; FastAPI &amp; Hybrid RAG &rarr; Live Health Insights</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <nav class="mode-switcher" aria-label="Primary Workspace">
+        <button type="button" class="mode-btn nav-tab active" data-view="overview" aria-current="page">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="mode-btn nav-tab" data-view="assistant" aria-current="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>NLP Chatbot</span>
+        </button>
+        <button type="button" class="mode-btn nav-tab" data-view="knowledge" aria-current="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>RAG</span>
+        </button>
+      </nav>
+
+      <button type="button" id="btn-bg-tasks" class="server-badge hidden" aria-expanded="false" data-tooltip="Background indexing jobs">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span id="bg-tasks-pill-label">Indexing</span>
+      </button>
+
+      <div class="server-badge" id="badge-backend-wrap">
+        <span class="badge-dot" id="backendDot"></span>
+        <span id="badge-backend">Backend: Connecting...</span>
+      </div>
+
+      <div class="server-badge" id="badge-iot-wrap">
+        <span class="badge-dot" id="iotHeaderDot"></span>
+        <span id="badge-iot">ESP8266: Waiting</span>
+      </div>
+
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true" data-tooltip="Light mode">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span>Light</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false" data-tooltip="Dark mode">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       LIVE IOT FEED BAR (AgriRover Real-Time Sensor Strip)
+       ===================================================================== -->
+  <div class="iot-feed-bar" id="iotFeedBar">
+    <span class="iot-dot" id="iotDot"></span>
+    <span id="iotStatusText">Waiting for ESP8266 NodeMCU telemetry stream...</span>
+    <div class="iot-live-values" id="iotLiveValues">
+      <span class="iot-chip" id="chipWrapHr">HR <strong id="iotChipHr">--</strong> BPM</span>
+      <span class="iot-chip" id="chipWrapSkin">Skin IR <strong id="iotChipSkin">--</strong> &deg;C</span>
+      <span class="iot-chip" id="chipWrapRoom">Room <strong id="iotChipRoom">--</strong> &deg;C</span>
+      <span class="iot-chip" id="chipWrapHum">Humidity <strong id="iotChipHum">--</strong> %</span>
+      <span class="iot-chip" id="chipWrapAlerts">Alerts <strong id="iotChipAlerts">0</strong></span>
+    </div>
+    <span class="iot-ago" id="iotAgo">--</span>
+    <button type="button" class="iot-refresh-btn" id="btn-refresh-vitals" data-tooltip="Refresh live telemetry">
+      Refresh
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       MAIN 3-PAGE WORKSPACE
+       ===================================================================== -->
+  <main id="main-workspace" class="workspace-shell">
+
+    <!-- ===================================================================
+         VIEW 1: DASHBOARD (#view-overview) - AgriRover Split Grid
+         =================================================================== -->
+    <section id="view-overview" class="view-panel active" aria-labelledby="heading-overview">
+      <div class="main-grid" id="dashboardGrid">
+
+        <!-- LEFT COLUMN: 2x2 Live Sensor Cards + Manual Controls -->
+        <aside class="panel sensor-panel" id="leftPanel">
+          <div class="panel-header">
+            <span class="panel-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path>
+              </svg>
+            </span>
+            <h2 class="panel-title" id="heading-overview">Sensor Telemetry</h2>
+            <span class="panel-badge" id="obs-freshness-pill">NO_DATA</span>
+          </div>
+
+          <div id="mode-banner" class="mode-banner banner-warn">
+            Waiting for ESP8266 stream or manual measurement entry.
+          </div>
+
+          <!-- 2x2 AgriRover Sensor Cards -->
+          <div class="sensor-grid">
+            <!-- Card 1: Heart Rate (HW-227) -->
+            <div class="sensor-card" id="card-hr">
+              <div class="sensor-top">
+                <span class="sensor-label">Heart Rate</span>
+                <span class="pill pill-neutral" id="hr-quality-badge">--</span>
+              </div>
+              <div class="sensor-value-display">
+                <span id="val-hr">--</span><span class="sensor-unit">BPM</span>
+              </div>
+              <input type="range" id="slider-hr" class="sensor-slider" min="40" max="180" step="1" value="74" aria-label="Manual Heart Rate BPM" />
+              <div class="range-ticks"><span>40</span><span>110</span><span>180</span></div>
+              <p class="sensor-hint" id="meta-hr">HW-227 Optical Pulse (A0)</p>
+            </div>
+
+            <!-- Card 2: Skin Surface IR (GY-906) -->
+            <div class="sensor-card" id="card-skin">
+              <div class="sensor-top">
+                <span class="sensor-label">Skin Surface IR</span>
+                <span class="pill pill-neutral" id="skin-source-badge">GY-906</span>
+              </div>
+              <div class="sensor-value-display">
+                <span id="val-skin-temp">--</span><span class="sensor-unit">&deg;C</span>
+              </div>
+              <input type="range" id="slider-skin" class="sensor-slider" min="20" max="42" step="0.1" value="33.4" aria-label="Manual Skin Surface IR Celsius" />
+              <div class="range-ticks"><span>20&deg;</span><span>33&deg;</span><span>42&deg;</span></div>
+              <p class="sensor-hint" id="meta-skin">MLX90614 Non-Contact IR</p>
+            </div>
+
+            <!-- Card 3: Room Temperature (DHT11) -->
+            <div class="sensor-card" id="card-amb-t">
+              <div class="sensor-top">
+                <span class="sensor-label">Room Temp</span>
+                <span class="pill pill-neutral" id="amb-t-badge">DHT11</span>
+              </div>
+              <div class="sensor-value-display">
+                <span id="val-amb-temp">--</span><span class="sensor-unit">&deg;C</span>
+              </div>
+              <input type="range" id="slider-amb-t" class="sensor-slider" min="10" max="45" step="0.5" value="24.5" aria-label="Manual Room Temperature Celsius" />
+              <div class="range-ticks"><span>10&deg;</span><span>25&deg;</span><span>45&deg;</span></div>
+              <p class="sensor-hint">Ambient Thermal Context</p>
+            </div>
+
+            <!-- Card 4: Room Humidity (DHT11) -->
+            <div class="sensor-card" id="card-amb-h">
+              <div class="sensor-top">
+                <span class="sensor-label">Room Humidity</span>
+                <span class="pill pill-neutral" id="amb-h-badge">DHT11</span>
+              </div>
+              <div class="sensor-value-display">
+                <span id="val-amb-hum">--</span><span class="sensor-unit">%</span>
+              </div>
+              <input type="range" id="slider-amb-h" class="sensor-slider" min="15" max="95" step="1" value="52" aria-label="Manual Room Humidity Percent" />
+              <div class="range-ticks"><span>15%</span><span>55%</span><span>95%</span></div>
+              <p class="sensor-hint">Ambient Relative Humidity</p>
+            </div>
+          </div>
+
+          <div class="manual-action-stack">
+            <div class="slider-preview-bar" id="sliderPreviewBar">
+              <span>Slider Preset: <strong id="sliderPreviewText">74 BPM &middot; 33.4&deg;C Skin &middot; 24.5&deg;C &middot; 52% RH</strong></span>
+            </div>
+            <div class="manual-cta-row">
+              <button type="button" class="predict-btn" id="btn-log-slider-reading">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span>Log Slider Reading</span>
+              </button>
+              <button type="button" class="btn btn-surface" id="btn-open-manual-dialog" data-tooltip="Open exact numeric entry form">
+                + Form
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Test Scenarios (AgriRover Preset Bar) -->
+          <div class="presets-row">
+            <span class="presets-label">Quick Presets:</span>
+            <button type="button" class="preset-btn" data-preset="normal">Resting Normal</button>
+            <button type="button" class="preset-btn" data-preset="active">Post-Exercise</button>
+            <button type="button" class="preset-btn" data-preset="warm">Warm Room</button>
+            <button type="button" class="preset-btn" data-preset="cool">Cool Skin</button>
+          </div>
+
+          <div class="sensor-footer-meta">
+            <div class="sensor-footer-row">
+              <span id="obs-timestamp-label">No verified reading recorded yet</span>
+            </div>
+            <div class="completeness-track" aria-hidden="true">
+              <div class="completeness-fill" id="completeness-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- DRAGGABLE PANEL RESIZER -->
+        <div class="panel-resizer" id="panelResizer" title="Drag to resize panels" aria-hidden="true"></div>
+
+        <!-- RIGHT COLUMN: AI Assessment + Active Health Alerts + Stats + History Chart -->
+        <div class="right-column" id="rightColumn">
+
+          <!-- 1. AI Health & Wellness Assessment Panel -->
+          <article class="panel assessment-panel">
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 16v-4"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+              </span>
+              <h3 class="panel-title">AI Health &amp; Wellness Assessment</h3>
+              <div class="panel-header-actions">
+                <button type="button" class="btn btn-sm btn-accent-soft" id="btn-ask-about-vitals">
+                  Ask NLP Chatbot &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="assessment-body">
+              <div class="signal-ring-box">
+                <div class="ring-wrap" aria-hidden="true">
+                  <svg class="ring-svg" viewBox="0 0 64 64">
+                    <circle class="ring-track" cx="32" cy="32" r="26"></circle>
+                    <circle class="ring-progress ok" id="signal-ring-circle" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="0"></circle>
+                  </svg>
+                  <span class="ring-center" id="val-quality-score">--</span>
+                </div>
+                <div class="signal-ring-meta">
+                  <strong id="val-quality-label">Waiting for Data</strong>
+                  <span>Signal Reliability</span>
+                </div>
+              </div>
+
+              <div class="assessment-copy">
+                <p class="assessment-headline" id="obs-summary-text">
+                  Waiting for live ESP8266 telemetry or manual health entry.
+                </p>
+                <div class="explain-grid">
+                  <div class="explain-chip">
+                    <strong>Pulse Context</strong>
+                    <span id="explain-hr">Waiting for optical pulse reading (HW-227).</span>
+                  </div>
+                  <div class="explain-chip">
+                    <strong>Skin Thermal Context</strong>
+                    <span id="explain-skin">Non-contact IR surface reading (GY-906); typically 2-4 &deg;C below core temperature.</span>
+                  </div>
+                  <div class="explain-chip">
+                    <strong>Room Microclimate</strong>
+                    <span id="explain-ambient">Ambient room temperature and relative humidity (DHT11).</span>
+                  </div>
+                </div>
+                <div class="wellness-suggestions-box" id="wellness-suggestions-box">
+                  <div class="wellness-suggestions-head">
+                    <strong>Recommended Wellness Actions</strong>
+                  </div>
+                  <ul class="wellness-suggestions-list" id="wellness-suggestions-list">
+                    <li>Log a reading or connect ESP8266 to receive personalized wellness guidance.</li>
+                  </ul>
+                </div>
+                <div class="notes-strip" id="context-notes-list"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Active Health Alerts Panel (Integrated into Main Dashboard) -->
+          <article class="panel alerts-panel">
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </span>
+              <h3 class="panel-title">Active Health Alerts</h3>
+              <span class="pill pill-ok" id="overview-alert-summary">0 active alerts</span>
+              <div class="panel-header-actions">
+                <div class="seg-group" role="group" aria-label="Alert filter">
+                  <button type="button" class="seg-btn active" data-alert-filter="unack">Active</button>
+                  <button type="button" class="seg-btn" data-alert-filter="all">All</button>
+                </div>
+                <button type="button" class="btn btn-sm btn-surface" id="btn-ack-all">Acknowledge All</button>
+                <button type="button" class="btn btn-sm btn-surface" id="btn-open-thresholds" data-tooltip="Configure physiological safety limits">Thresholds</button>
+              </div>
+            </div>
+            <div id="alerts-list" class="alerts-feed"></div>
+          </article>
+
+          <!-- 3. Derived Window Statistics Panel -->
+          <article class="panel">
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <h3 class="panel-title">Derived Window Metrics</h3>
+              <span class="panel-badge">Rolling Mean, Range &amp; Slope</span>
+            </div>
+            <div id="analytics-grid" class="derived-grid"></div>
+          </article>
+
+          <!-- 4. Telemetry History Chart & Recent Observations -->
+          <article class="panel chart-panel">
+            <div class="panel-header chart-header-wrap">
+              <div class="chart-title-group">
+                <span class="panel-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="panel-title">Telemetry Trends</h3>
+                  <p class="chart-sub" id="chart-source-caption">Loading window observations...</p>
+                </div>
+              </div>
+
+              <div class="chart-controls">
+                <div class="seg-group" role="group" aria-label="Telemetry series">
+                  <button type="button" class="seg-btn active" data-series="vitals">Heart Rate</button>
+                  <button type="button" class="seg-btn" data-series="thermal">Temp &amp; Humidity</button>
+                </div>
+                <div class="seg-group" role="group" aria-label="History window">
+                  <button type="button" class="seg-btn" data-window="5m">5m</button>
+                  <button type="button" class="seg-btn active" data-window="1h">1h</button>
+                  <button type="button" class="seg-btn" data-window="6h">6h</button>
+                  <button type="button" class="seg-btn" data-window="24h">24h</button>
+                  <button type="button" class="seg-btn" data-window="7d">7d</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-canvas-wrap">
+              <canvas id="vitals-chart" aria-label="Health telemetry history chart"></canvas>
+              <div id="vitals-chart-empty" class="chart-empty-overlay hidden">
+                <span>No readings recorded in this window yet.</span>
+              </div>
+            </div>
+
+            <details class="clean-disclosure recent-log-disclosure">
+              <summary>Recent Recorded Observations</summary>
+              <div id="recent-obs-list" class="recent-obs-list"></div>
+            </details>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: NLP CHATBOT (#view-assistant) - Exact OneeLpuAgent Design
+         =================================================================== -->
+    <section id="view-assistant" class="view-panel" hidden aria-labelledby="heading-assistant">
+      <div class="onee-page-wrap">
+        <div class="onee-chat-shell">
+
+          <!-- Clean OneeLpuAgent Header (No Voice Config Panel) -->
+          <div class="onee-topbar">
+            <div class="onee-topbar-left">
+              <div class="onee-brand-avatar" aria-hidden="true">
+                <span class="onee-brand-dot"></span>
+              </div>
+              <div>
+                <h2 class="onee-title" id="heading-assistant">Health &amp; Medical RAG Assistant</h2>
+                <p class="onee-subtitle">Live sentence-streaming voice &middot; Clinical guidelines &amp; personal vitals</p>
+              </div>
+            </div>
+
+            <div class="onee-topbar-right">
+              <span id="voice-state-pill" class="pill pill-ok">Voice Ready</span>
+              <button type="button" id="btn-unlock-audio" class="btn btn-sm btn-accent-soft hidden">
+                Enable Audio
+              </button>
+              <button type="button" id="btn-toggle-drawer" class="btn btn-sm btn-surface" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>History</span>
+              </button>
+              <button type="button" id="btn-new-session" class="btn btn-sm btn-primary">
+                + New Chat
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide-Over Conversation History Drawer -->
+          <div id="conv-drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+          <aside id="conv-drawer" class="conv-drawer hidden" aria-label="Saved chat conversations">
+            <div class="conv-drawer-head">
+              <strong>Saved Conversations</strong>
+              <div class="conv-drawer-actions">
+                <button type="button" id="btn-drawer-new-chat" class="btn btn-xs btn-primary">+ New</button>
+                <button type="button" id="btn-clear-all-history" class="btn btn-xs btn-outline-danger">Clear All</button>
+                <button type="button" id="btn-close-drawer" class="icon-close-btn" aria-label="Close history">&times;</button>
+              </div>
+            </div>
+            <div id="sessions-list" class="sessions-list"></div>
+          </aside>
+
+          <!-- Scrollable Chat Message Feed -->
+          <div id="chat-messages" class="onee-messages-list" role="log" aria-live="polite"></div>
+
+          <!-- OneeLpuAgent Aesthetic Thinking Row (Before First Token) -->
+          <div id="chat-thinking-bar" class="onee-thinking-wrap hidden" aria-live="polite">
+            <div class="onee-thinking-row">
+              <div class="onee-thinking-avatar" aria-hidden="true">
+                <div class="onee-thinking-avatar-dot"></div>
+              </div>
+              <div class="onee-thinking-card">
+                <div class="onee-thinking-header">
+                  <span class="onee-thinking-label" id="thinking-phrase">Reviewing your vitals &amp; clinical guidelines...</span>
+                  <span class="onee-thinking-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                </div>
+                <div class="onee-shimmer-track" aria-hidden="true">
+                  <div class="onee-shimmer-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Jump to Latest Pill -->
+          <button type="button" id="btn-chat-jump-bottom" class="onee-jump-bottom hidden" aria-label="Scroll to latest message">
+            &darr; Latest
+          </button>
+
+          <!-- OneeLpuAgent Horizontal Suggestion Rail -->
+          <div class="onee-suggestion-section">
+            <div class="onee-suggestion-header">
+              <span class="onee-suggestion-title">SUGGESTED</span>
+            </div>
+            <div class="onee-rail-container">
+              <div id="rail-fade-left" class="onee-rail-fade left" aria-hidden="true"></div>
+              <button type="button" id="btn-rail-left" class="onee-rail-arrow left hidden" aria-label="Scroll suggestions left">&lsaquo;</button>
+              <div id="suggestion-rail" class="onee-suggestion-rail"></div>
+              <button type="button" id="btn-rail-right" class="onee-rail-arrow right hidden" aria-label="Scroll suggestions right">&rsaquo;</button>
+              <div id="rail-fade-right" class="onee-rail-fade right" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- OneeLpuAgent Pill Composer + Zero-CLS Floating Voice Overlay -->
+          <div class="onee-composer-wrapper">
+            <!-- Always-mounted floating overlay (zero layout shift when speaking/listening) -->
+            <div id="floating-voice-bar" class="onee-voice-bar" aria-live="polite">
+              <div class="onee-voice-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span id="voice-status" class="onee-voice-text">Voice Ready</span>
+              <button type="button" id="btn-cancel-voice" class="onee-voice-cancel hidden">Cancel</button>
+            </div>
+
+            <form id="chat-form" class="onee-composer">
+              <textarea
+                id="chat-input"
+                class="onee-textarea"
+                rows="1"
+                placeholder="Ask about your heart rate, temperature, health alerts, or medical guidelines..."
+                aria-label="Ask health assistant"
+              ></textarea>
+
+              <button
+                type="button"
+                id="btn-record-voice"
+                class="onee-mic-btn"
+                aria-label="Voice input"
+                data-tooltip="Speak with voice assistant (click while speaking to interrupt)"
+              >
+                <svg class="mic-icon-idle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                  <path d="M5 10a7 7 0 0 0 14 0"></path>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                </svg>
+                <svg class="mic-icon-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                </svg>
+                <svg class="mic-icon-speaking" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+              </button>
+
+              <button type="submit" id="btn-send-chat" class="onee-send-btn" aria-label="Send message">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+
+              <button type="button" id="btn-stop-stream" class="onee-stop-btn hidden" aria-label="Stop generating">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: RAG & CLINICAL NLP (#view-knowledge) - AgriRover Panels
+         =================================================================== -->
+    <section id="view-knowledge" class="view-panel" hidden aria-labelledby="heading-knowledge">
+      <div class="rag-layout">
+
+        <div class="rag-grid-top">
+          <!-- Panel 1: Hybrid RAG Passage Retrieval Inspector -->
+          <article class="panel">
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <h2 class="panel-title" id="heading-knowledge">Hybrid RAG Retrieval (BM25 + FAISS RRF)</h2>
+              <div class="panel-header-actions">
+                <button type="button" class="btn btn-sm btn-surface" id="btn-reindex-rag">Rebuild Index</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-open-upload-dialog">+ Upload Document</button>
+              </div>
+            </div>
+
+            <form id="rag-search-form" class="rag-search-bar" novalidate>
+              <input
+                type="search"
+                id="rag-search-input"
+                class="input-control"
+                placeholder="Search indexed WHO / AHA / clinical guidelines (e.g., resting tachycardia, ambient heat stress)..."
+                aria-label="Search RAG knowledge base"
+              />
+              <button type="submit" id="btn-rag-search" class="btn btn-primary">Search Passages</button>
+            </form>
+            <p id="rag-search-error" class="field-error hidden" role="alert"></p>
+
+            <div id="rag-search-results" class="rag-results-list">
+              <div class="record-row">
+                <span class="muted-sm">Enter a medical or physiological topic above to inspect hybrid dense + lexical RRF retrieval chunks and reranker scores.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel 2: Indexed Clinical Corpus Table -->
+          <article class="panel">
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </span>
+              <h3 class="panel-title">Indexed Reference Corpus</h3>
+              <span class="panel-badge" id="doc-count-badge">0 docs &middot; 0 vectors</span>
+            </div>
+
+            <div class="table-scroll-region" tabindex="0" role="region" aria-label="Indexed clinical documents">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Document Title</th>
+                    <th scope="col">Publisher</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Specialty</th>
+                    <th scope="col">Chunks</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="documents-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="rag-grid-bottom">
+          <!-- Panel 3: Clinical NLP & Sequence Model Evaluation Lab -->
+          <article class="panel">
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <h3 class="panel-title">Clinical NLP &amp; Model Inspector</h3>
+              <span class="panel-badge">BiLSTM &middot; DistilBERT &middot; NER</span>
+            </div>
+
+            <label for="nlp-input-text" class="field-label">Clinical Query / Symptom Utterance</label>
+            <textarea id="nlp-input-text" class="input-control nlp-textarea" rows="2">My resting heart rate rose to 114 BPM with warm room temperature at 31 C, no chest pain or dizziness.</textarea>
+
+            <div class="nlp-actions-row">
+              <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-preprocess">Preprocess &amp; TF-IDF</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-nlp-classify">Intent Classifiers</button>
+              <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-ner">Clinical NER</button>
+              <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-attention">Self-Attention</button>
+              <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-summarize">Summarizer</button>
+              <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-decode">Decoding Lab</button>
+            </div>
+
+            <div id="nlp-output" class="nlp-output-box">
+              <span class="muted-sm">Select an NLP pipeline stage above to inspect tokenization, negation-aware clinical NER, BiLSTM vs. DistilBERT intent probabilities, or transformer self-attention weights.</span>
+            </div>
+          </article>
+
+          <!-- Panel 4: Benchmarks & PCA / t-SNE Semantic Embedding Map -->
+          <article class="panel">
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </span>
+              <h3 class="panel-title">RAG &amp; NLP Evaluation Metrics</h3>
+              <div class="panel-header-actions">
+                <div class="seg-group" role="group" aria-label="Embedding projection">
+                  <button type="button" class="seg-btn active" data-proj="pca">PCA</button>
+                  <button type="button" class="seg-btn" data-proj="tsne">t-SNE</button>
+                </div>
+                <button type="button" class="btn btn-sm btn-surface" id="btn-load-benchmarks">Refresh</button>
+              </div>
+            </div>
+
+            <div id="benchmarks-container" class="benchmarks-wrap"></div>
+
+            <div class="proj-chart-wrap">
+              <canvas id="embedding-proj-chart" aria-label="2D semantic chunk embedding projection"></canvas>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       BACKGROUND TASKS DOCK, FLOATING TOOLTIP & TOAST NOTIFICATIONS
+       ===================================================================== -->
+  <aside id="bg-tasks-dock" class="bg-tasks-dock hidden" aria-label="Background jobs">
+    <div class="bg-tasks-head">
+      <strong>Background Indexing</strong>
+      <button type="button" id="btn-close-bg-dock" class="icon-close-btn" aria-label="Close background jobs">&times;</button>
+    </div>
+    <div id="bg-tasks-list" class="bg-tasks-list"></div>
+  </aside>
+
+  <div id="floating-tooltip" class="floating-tooltip hidden" role="tooltip" aria-hidden="true"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       NATIVE MODAL DIALOGS (Modern Web Guidance Standard)
+       ===================================================================== -->
+
+  <!-- 1. Detailed Manual Measurement Dialog -->
+  <dialog id="manual-dialog" class="app-dialog" aria-labelledby="manual-dialog-title">
+    <form id="manual-form" class="dialog-card" novalidate>
+      <div class="dialog-head">
+        <h3 id="manual-dialog-title">Log Manual Health Measurement</h3>
+        <button type="button" id="btn-close-manual" class="icon-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="form-grid-2">
+          <div>
+            <label for="manual-hr" class="field-label">Heart Rate (BPM)</label>
+            <input type="number" id="manual-hr" class="input-control" min="25" max="240" step="1" placeholder="e.g. 74" />
+          </div>
+          <div>
+            <label for="manual-skin" class="field-label">Skin Surface IR (&deg;C)</label>
+            <input type="number" id="manual-skin" class="input-control" min="15" max="45" step="0.1" placeholder="e.g. 33.4" />
+          </div>
+          <div>
+            <label for="manual-amb-t" class="field-label">Room Temperature (&deg;C)</label>
+            <input type="number" id="manual-amb-t" class="input-control" min="-10" max="60" step="0.1" placeholder="e.g. 24.5" />
+          </div>
+          <div>
+            <label for="manual-amb-h" class="field-label">Room Humidity (% RH)</label>
+            <input type="number" id="manual-amb-h" class="input-control" min="0" max="100" step="1" placeholder="e.g. 52" />
+          </div>
+        </div>
+        <div>
+          <label for="manual-notes" class="field-label">Observation Notes (Optional)</label>
+          <input type="text" id="manual-notes" class="input-control" maxlength="240" placeholder="e.g. Resting seated measurement" />
+        </div>
+        <p id="manual-form-error" class="field-error hidden" role="alert"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" id="btn-cancel-manual" class="btn btn-surface">Cancel</button>
+        <button type="submit" id="btn-submit-manual" class="btn btn-primary">Save Measurement</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 2. Upload Clinical Reference Document Dialog -->
+  <dialog id="upload-dialog" class="app-dialog" aria-labelledby="upload-dialog-title">
+    <form id="upload-form" class="dialog-card" novalidate>
+      <div class="dialog-head">
+        <h3 id="upload-dialog-title">Upload Document to Hybrid RAG</h3>
+        <button type="button" id="btn-close-upload" class="icon-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div>
+          <label for="upload-file" class="field-label">Reference File (PDF, Markdown, or TXT)</label>
+          <input type="file" id="upload-file" class="input-control" accept=".pdf,.md,.txt" required />
+        </div>
+        <div>
+          <label for="upload-title" class="field-label">Document Title (Optional)</label>
+          <input type="text" id="upload-title" class="input-control" placeholder="Defaults to filename if omitted" />
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="upload-publisher" class="field-label">Publisher / Source</label>
+            <input type="text" id="upload-publisher" class="input-control" value="WHO / Clinical Reference" required />
+          </div>
+          <div>
+            <label for="upload-specialty" class="field-label">Clinical Specialty</label>
+            <input type="text" id="upload-specialty" class="input-control" value="General Medicine" required />
+          </div>
+        </div>
+        <div>
+          <label for="upload-category" class="field-label">Document Category</label>
+          <select id="upload-category" class="input-control">
+            <option value="clinical_guideline" selected>Clinical Guideline</option>
+            <option value="reference_manual">Reference Protocol</option>
+            <option value="patient_education">Wellness &amp; Education</option>
+          </select>
+        </div>
+
+        <div id="upload-progress-box" class="upload-progress-box hidden">
+          <div class="bg-task-row">
+            <strong id="upload-stage-label">Preparing upload...</strong>
+            <span id="upload-pct-badge" class="pill pill-caution">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="upload-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span id="upload-detail-label" class="muted-sm">Waiting...</span>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" id="btn-upload-background" class="btn btn-surface hidden">Run in Background</button>
+        <button type="button" id="btn-cancel-upload" class="btn btn-surface">Cancel</button>
+        <button type="submit" id="btn-submit-upload" class="btn btn-primary">Upload &amp; Index</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 3. Physiological Alert Thresholds Dialog -->
+  <dialog id="thresh-dialog" class="app-dialog dialog-wide" aria-labelledby="thresh-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 id="thresh-dialog-title">Physiological Alert Thresholds</h3>
+        <button type="button" id="btn-close-thresh" class="icon-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="table-scroll-region" tabindex="0" role="region" aria-label="Alert threshold rules">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Low (Warn / Crit)</th>
+                <th scope="col">High (Warn / Crit)</th>
+                <th scope="col">Hysteresis</th>
+                <th scope="col">Edit</th>
+              </tr>
+            </thead>
+            <tbody id="thresholds-tbody"></tbody>
+          </table>
+        </div>
+
+        <form id="thresh-form" class="thresh-edit-box hidden" novalidate>
+          <input type="hidden" id="thresh-metric-key" />
+          <div class="thresh-edit-head">
+            <strong id="thresh-metric-label">Edit Metric Threshold</strong>
+            <label class="switch-row">
+              <input type="checkbox" id="thresh-enabled" class="toggle-switch" role="switch" checked />
+              <span>Rule Enabled</span>
+            </label>
+          </div>
+          <div class="form-grid-4">
+            <div>
+              <label for="thresh-low-crit" class="field-label">Low Crit</label>
+              <input type="number" id="thresh-low-crit" class="input-control" step="0.1" />
+            </div>
+            <div>
+              <label for="thresh-low-warn" class="field-label">Low Warn</label>
+              <input type="number" id="thresh-low-warn" class="input-control" step="0.1" />
+            </div>
+            <div>
+              <label for="thresh-high-warn" class="field-label">High Warn</label>
+              <input type="number" id="thresh-high-warn" class="input-control" step="0.1" />
+            </div>
+            <div>
+              <label for="thresh-high-crit" class="field-label">High Crit</label>
+              <input type="number" id="thresh-high-crit" class="input-control" step="0.1" />
+            </div>
+          </div>
+          <div class="thresh-edit-foot">
+            <div>
+              <label for="thresh-hyst" class="field-label">Consecutive Samples (Hysteresis)</label>
+              <input type="number" id="thresh-hyst" class="input-control" min="1" max="20" step="1" value="2" />
+            </div>
+            <div class="thresh-edit-btns">
+              <button type="button" id="btn-cancel-thresh" class="btn btn-surface">Cancel Edit</button>
+              <button type="submit" id="btn-submit-thresh" class="btn btn-primary">Save Rule</button>
+            </div>
+          </div>
+          <p id="thresh-form-error" class="field-error hidden" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Accessible Confirm Action Dialog -->
+  <dialog id="confirm-dialog" class="app-dialog" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 id="confirm-dialog-title">Confirm Action</h3>
+        <button type="button" id="btn-close-confirm" class="icon-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p id="confirm-dialog-message" class="confirm-msg-text"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" id="btn-confirm-cancel" class="btn btn-surface">Cancel</button>
+        <button type="button" id="btn-confirm-proceed" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js?v=20261208_final_v4"></script>
+</body>
+</html>
