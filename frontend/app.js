@@ -1434,12 +1434,14 @@ function renderObservation(obs, analytics = AppState.latestAnalytics, flashChips
   document.getElementById("val-quality-score").textContent = `${qPct}%`;
   document.getElementById("val-quality-label").textContent = isManual
     ? "Manual Health Entry"
-    : q >= 0.7
-      ? "High Signal Reliability"
-      : q >= 0.4
-        ? "Moderate Signal"
-        : "Finger Detached";
-  updateSignalRing(qPct, q >= 0.7 || isManual ? "ok" : q >= 0.4 ? "warn" : "crit");
+    : q >= 0.9
+      ? "All Sensors Active"
+      : q >= 0.6
+        ? "IR & Ambient Live"
+        : q >= 0.3
+          ? "Partial Sensor Signal"
+          : "Waiting for Sensors";
+  updateSignalRing(qPct, q >= 0.6 || isManual ? "ok" : q >= 0.3 ? "warn" : "crit");
 
   const qBadge = document.getElementById("hr-quality-badge");
   const flags = obs.quality_flags || [];

@@ -74,7 +74,7 @@
 #define LCD_ROWS        2
 
 // ── Timing Intervals (ms) ──────────────────────────────────────────────
-#define SEND_INTERVAL    3000UL  // POST telemetry to FastAPI every 3 seconds
+#define SEND_INTERVAL    6000UL  // POST telemetry every 6s (gives HW-227 ~4.5s uninterrupted 100Hz PPG between HTTPS TLS posts)
 #define SCREEN_INTERVAL  4000UL  // Rotate LCD carousel every 4 seconds
 #define SAMPLE_INTERVAL  2000UL  // Read DHT11 every 2 seconds
 #define MLX_INTERVAL     300UL   // Read GY-906 every 300 ms
@@ -86,7 +86,7 @@
 #define PULSE_MAX_DC        940.0f  // Above this = saturated / railed
 #define PULSE_MIN_AMP       12.0f   // Minimum peak-to-peak swing for valid finger pulse
 #define PULSE_REFRACTORY_MS 420UL   // Ignores dicrotic notch double-triggers (~143 BPM max)
-#define PULSE_TIMEOUT_MS    4000UL  // Clear BPM only if no beat seen for 4.0s
+#define PULSE_TIMEOUT_MS    12000UL // Survive HTTPS TLS latency without clearing valid BPM
 
 // ── Object Instances (Zero-Heap Static Instances for 0x27 & 0x3F LCDs) ─
 DHT dht(DHT_PIN, DHT_TYPE);
@@ -393,7 +393,7 @@ void pollHw227Pulse() {
               cnt++;
             }
           }
-          if (cnt >= 2) {
+          if (cnt >= 1) {
             g_beatAvg = sum / cnt;
             g_lastValidBpm = g_beatAvg;
             g_fingerOn = true;
@@ -642,6 +642,8 @@ void sendToServer() {
     discoverLocalBackend();
   }
   http.end();
+  // Reset beat phase timer after blocking HTTPS POST so the TLS duration isn't counted as an IBI gap
+  g_pulseAboveThresh = false;
 }
 
 // ══════════════════════════════════════════════════════════════════════

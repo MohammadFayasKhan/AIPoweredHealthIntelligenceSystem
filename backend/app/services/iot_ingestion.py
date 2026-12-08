@@ -170,8 +170,17 @@ class IoTIngestionService:
         if not payload.finger_detected:
             hr_valid = None
             spo2_valid = None
-            signal_quality = 0.0
             quality_flags.append("no_finger_on_hw227" if uses_hw227 else "no_finger_on_max30102")
+            if uses_hw227:
+                # Score overall multi-sensor node reliability when GY-906 & DHT11 are streaming live
+                base_q = 0.0
+                if payload.skin_surface_temp_c is not None:
+                    base_q += 0.35
+                if payload.ambient_temp_c is not None and payload.ambient_humidity_pct is not None:
+                    base_q += 0.35
+                signal_quality = base_q
+            else:
+                signal_quality = 0.0
         elif uses_hw227:
             if hr_valid is None:
                 missing_sensors.append("HW227")
