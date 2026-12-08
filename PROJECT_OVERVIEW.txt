@@ -1,0 +1,258 @@
+================================================================================
+              AI POWERED HEALTH INTILLIGENCE SYSTEM
+           Complete, Simple & Presentation-Ready Project Overview
+================================================================================
+
+Live Azure Deployment:
+  https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net
+
+GitHub Repository:
+  https://github.com/MohammadFayasKhan/AIPoweredHealthIntelligenceSystem
+
+
+--------------------------------------------------------------------------------
+1. WHAT IS THIS PROJECT? (30-SECOND ELEVATOR PITCH)
+--------------------------------------------------------------------------------
+The AI Powered Health Intilligence System is an end-to-end multimodal health
+monitoring and clinical AI assistant platform. It connects real physical health
+and room-environment sensors (NodeMCU ESP8266) directly to a cloud FastAPI
+backend, a Hybrid Medical RAG (Retrieval-Augmented Generation) engine, Clinical
+NLP models, and a zero-delay live voice chatbot.
+
+Instead of just showing raw sensor numbers, the system:
+  1. Measures live Heart Rate, Skin Surface IR Temperature, Room Temperature,
+     and Room Humidity.
+  2. Explains every reading and every alert in plain, actionable language.
+  3. Answers health questions using verified clinical guidelines with inline
+     citations ([C1], [C2]) and speaks back live while generating its answer.
+
+
+--------------------------------------------------------------------------------
+2. HOW EVERYTHING CONNECTS (SIMPLE SYSTEM FLOW)
+--------------------------------------------------------------------------------
+
+  [ Physical Sensors on NodeMCU ESP8266 ]
+    - HW-227 Pulse Sensor (Heart Rate BPM)
+    - GY-906 MLX90614 (Non-Contact Skin Surface IR Temp)
+    - DHT11 (Room Temperature & Humidity)
+    - 16x2 I2C LCD (Live 5-Screen Readout on Hardware)
+                     |
+                     |  HTTPS POST (BearSSL TLS to Azure Cloud)
+                     v
+  [ FastAPI Cloud Backend + SQLite + WebSockets ]
+    - Rolling Median & EMA Signal Filtering
+    - Hysteresis-Protected Physiological Alert Engine
+    - Real-Time WebSocket Push (/api/v1/iot/live-ws)
+                     |
+       +-------------+-------------+
+       |                           |
+       v                           v
+  [ Hybrid Medical RAG ]     [ Clinical NLP Pipeline ]
+  - BM25 Lexical Search      - BiLSTM-Attention & DistilBERT Intent
+  - FAISS Dense Vectors      - Negation-Aware Clinical NER
+  - RRF Reranking & [C1]     - Self-Attention, Summarizer & PCA/t-SNE
+       |                           |
+       +-------------+-------------+
+                     |
+                     v
+  [ Zero-Delay Live Voice & Health RAG Chatbot ]
+    - Groq LLM (SSE Token Streaming)
+    - Fish Audio s3-pro TTS (+ Groq Orpheus Fallback)
+    - Groq Whisper STT (Microphone + Voice Activity Detection)
+                     |
+                     v
+  [ 3-Tab Web Dashboard: Dashboard | NLP Chatbot | RAG ]
+
+
+--------------------------------------------------------------------------------
+3. CORE PILLAR 1: IOT HARDWARE & EDGE FIRMWARE
+--------------------------------------------------------------------------------
+Hardware Board: NodeMCU ESP8266 (ESP-12E, 3.3V Wi-Fi Microcontroller)
+
+Connected Modules & Dedicated Pins:
+  - HW-227 Optical Pulse Sensor  -> A0 (Analog 100 Hz adaptive PPG beat detector)
+  - GY-906 (MLX90614) IR Temp    -> D2 (SDA), D1 (SCL) at 50 kHz SMBus (0x5A)
+  - 16x2 I2C LCD (JHD 162A)      -> D6 (SDA), D7 (SCL) auto-detect 0x27 / 0x3F
+  - DHT11 Room Temp & Humidity   -> D5 (GPIO 14)
+
+Key Hardware Engineering Features:
+  - Isolated Software-I2C Buses: LCD and GY-906 run on separate pin pairs so a
+    slow display never blocks or freezes sensor reads.
+  - Cloud HTTPS Direct Streaming: Uses BearSSL TLS on ESP8266 to post directly
+    to Azure App Service over HTTPS from any Wi-Fi or mobile hotspot.
+  - Non-Blocking Loop: Wi-Fi reconnects and HTTP timeouts never freeze the
+    100 Hz pulse sampler or the 5-screen flicker-free LCD carousel.
+  - Last-Held Persistence: When a user lifts their finger off the pulse sensor,
+    the last valid heart rate is held cleanly instead of dropping to "--".
+
+
+--------------------------------------------------------------------------------
+4. CORE PILLAR 2: 3-TAB WEB DASHBOARD & EXPLAINABLE ALERTS
+--------------------------------------------------------------------------------
+The web UI is a clean, zero-build-step Vanilla HTML/CSS/JS workspace with Light
+Mode default (plus Dark Mode toggle) and only 3 focused tabs:
+
+  TAB 1: DASHBOARD
+  - Top Live IoT Feed Bar: Shows live ESP8266 connection status, flashing vital
+    chips (HR, Skin IR, Room Temp, Humidity, Alerts), and packet freshness.
+  - Fixed Left Sensor Panel: 2x2 live vital cards, interactive manual sliders,
+    quick presets (Resting Normal, Post-Exercise, Warm Room, Cool Skin), and
+    a draggable column resizer.
+  - Independently Scrollable Right Intelligence Pane:
+      * AI Health & Wellness Assessment: Signal reliability ring gauge, plain-
+        language explanation of each vital, and live Recommended Wellness Actions.
+      * Active Health Alerts (Full-Width Explainable List): Filters out hardware
+        noise and shows ONLY physiological alerts with:
+          - Severity badge (CRITICAL / WARNING)
+          - "Why it triggered" plain-language explanation
+          - Actionable "Suggested Actions" checklist
+          - 1-click "Ask Chatbot" button + Acknowledge controls + Threshold editor
+      * Derived Window Metrics: Rolling mean, min/max, and slope across 5m to 7d.
+      * Telemetry Trends Chart: Gap-aware Chart.js line plots + Recent Observations.
+
+  TAB 2: NLP CHATBOT (LIVE VOICE AGENT)
+  - Clean conversational interface with zero clutter (no complex voice toolbars).
+  - Streams answers smoothly word-by-word with formatted Markdown, tables, and
+    clickable [C1] clinical citation cards.
+  - Slide-over conversation history drawer backed by SQLite.
+
+  TAB 3: RAG & CLINICAL NLP LAB
+  - Live Hybrid RAG passage search inspector (shows Dense, BM25, and Rerank scores).
+  - Upload new PDF, Markdown, or TXT medical guidelines with progress tracking.
+  - Interactive Clinical NLP model inspector + Evaluation Benchmarks + PCA/t-SNE.
+
+
+--------------------------------------------------------------------------------
+5. CORE PILLAR 3: HYBRID MEDICAL RAG (RETRIEVAL-AUGMENTED GENERATION)
+--------------------------------------------------------------------------------
+Why Hybrid RAG?
+  Medical queries contain both exact clinical terms (e.g., "tachycardia", "100 BPM")
+  and natural descriptions (e.g., "heart beating fast in a hot room").
+  - BM25 catches exact medical terms and numeric thresholds.
+  - FAISS Dense Vectors (sentence-transformers/all-MiniLM-L6-v2) capture semantic
+    meaning even when wording differs.
+  - Reciprocal Rank Fusion (RRF) merges both rankings so the most relevant
+    guideline passages rise to the top.
+
+Ground-Truth Citations:
+  - Every retrieved chunk tracks its source document title, section path, and
+    page numbers, displayed as clickable [C1], [C2] badges in chat answers.
+  - Users can upload custom clinical PDFs/TXT/MD files and rebuild the index
+    directly from the RAG tab.
+
+
+--------------------------------------------------------------------------------
+6. CORE PILLAR 4: CLINICAL NLP & MODEL EVALUATION PIPELINE
+--------------------------------------------------------------------------------
+Built directly into the backend and inspectable live on the RAG tab:
+
+  1. Text Preprocessing & TF-IDF:
+     Tokenization, stemming, lemmatization, TF-IDF term weighting, and clinical
+     negation preservation (e.g., keeping "no chest pain" intact).
+  2. Intent Classification (BiLSTM + Attention & DistilBERT):
+     Classifies user queries into clinical intents (vitals check, symptom triage,
+     guideline lookup, alert review, etc.) with probability breakdowns.
+     Gracefully runs on BiLSTM+Attention in lightweight cloud containers.
+  3. Negation-Aware Clinical NER:
+     Extracts symptoms, vital metrics, values, and environmental factors while
+     flagging negated mentions (e.g., "chest pain (NEGATED)").
+  4. Transformer Self-Attention Inspector:
+     Visualizes WordPiece/BPE tokenization and layer/head self-attention weights.
+  5. Summarization & Decoding Lab:
+     Compares extractive attention vs. Seq2Seq summarization and greedy/beam/
+     top-p decoding strategies with ROUGE and Distinct-2 metrics.
+  6. Semantic Embedding Map:
+     Interactive 2D PCA and t-SNE scatter plot of indexed clinical corpus chunks.
+
+
+--------------------------------------------------------------------------------
+7. CORE PILLAR 5: ZERO-DELAY LIVE VOICE ASSISTANT
+--------------------------------------------------------------------------------
+Designed for natural, human-like two-way voice conversation:
+
+  - Zero-Delay Sentence-Streaming Speech:
+    Instead of waiting 5-8 seconds for the full LLM response to finish before
+    speaking, the frontend splits incoming SSE tokens into clean sentences and
+    dispatches Sentence 1 to Fish Audio (s3-pro) immediately while Sentence 2+
+    are still generating and prefetching in parallel.
+  - Natural Speech Cleaning:
+    Automatically strips Markdown tables, [C1] tags, and symbols, and expands
+    units ("74 BPM" -> "74 beats per minute", "24 C" -> "24 degrees Celsius").
+  - Automatic Provider Fallback:
+    Primary Fish Audio s3-pro automatically falls back to Groq Orpheus TTS if
+    the primary endpoint is slow or unavailable.
+  - Hands-Free Microphone + Instant Barge-In:
+    Clicking the mic while the assistant is speaking immediately interrupts TTS
+    and starts listening via Groq Whisper (whisper-large-v3-turbo) with Voice
+    Activity Detection (VAD) auto-stop and automatic submission.
+  - Pure Health Focus:
+    Strict system prompt + guardrails keep the chatbot 100% focused on health,
+    wellness, and medical guidelines (zero hardware/wiring debugging noise).
+
+
+--------------------------------------------------------------------------------
+8. KEY PROS / ADVANTAGES (GREAT FOR PRESENTATION SLIDES)
+--------------------------------------------------------------------------------
+  [+] Truly Multimodal: Unifies physical IoT sensors + text + voice + RAG docs.
+  [+] Real Hardware, Not Mock Data: Streams live NodeMCU ESP8266 telemetry over
+      HTTPS to Azure with real-time WebSocket updates on the dashboard.
+  [+] Explainable AI (XAI): Every alert explains WHY it triggered and WHAT to do
+      next, and every chatbot answer cites verified guideline passages [C1].
+  [+] Ultra-Low-Latency Voice: Starts speaking Sentence 1 mid-stream instead of
+      waiting for the entire response to finish.
+  [+] Resilient & Honest Engineering: Preserves Last-Held valid readings, uses
+      rolling median + EMA filtering, isolates I2C buses, and never fabricates
+      missing metrics (e.g., removed SpO2 cleanly when using HR-only HW-227).
+  [+] Zero-Build Lightweight Frontend: Pure HTML5/CSS3/ES6 with modern light/dark
+      adaptive tokens, fixed-left/scrollable-right layout, and fast load times.
+  [+] Production-Tested & Cloud-Ready: 56 automated tests (42 PyTest backend +
+      14 Node.js frontend), Dockerized, and deployed live on Azure App Service.
+
+
+--------------------------------------------------------------------------------
+9. HONEST LIMITATIONS & SAFETY GUARDRAILS
+--------------------------------------------------------------------------------
+  - Informational Wellness Tool: Consumer sensors (HW-227, GY-906, DHT11) are
+    for wellness tracking and education, not medical diagnosis.
+  - Non-Core Skin Temperature: GY-906 measures peripheral skin surface IR temp
+    (typically 2-4 C below core body temperature); high alerts advise confirming
+    with a standard oral/tympanic clinical thermometer.
+  - Safety Escalation: Critical symptoms (chest pain, shortness of breath,
+    fainting) trigger clear urgent-care guidance rather than speculative advice.
+
+
+--------------------------------------------------------------------------------
+10. TECHNOLOGY STACK AT A GLANCE
+--------------------------------------------------------------------------------
+  Hardware:    NodeMCU ESP8266, HW-227, GY-906 (MLX90614), DHT11, 16x2 I2C LCD
+  Backend:     Python 3.11, FastAPI, Uvicorn, WebSockets, SQLite (WAL)
+  RAG & NLP:   FAISS, BM25, Sentence-Transformers, PyTorch (BiLSTM), Transformers
+  LLM & Voice: Groq LLM (Qwen), Groq Whisper STT, Fish Audio s3-pro + Groq TTS
+  Frontend:    Vanilla HTML5, CSS3 (light-dark), ES6 JavaScript, Chart.js
+  DevOps:      Docker, GitHub Actions CI/CD, Azure App Service (Central India)
+  Testing:     PyTest (42 passing) + Node.js Test Runner (14 passing)
+
+
+--------------------------------------------------------------------------------
+11. 2-MINUTE LIVE DEMO SCRIPT (HOW TO PRESENT IT)
+--------------------------------------------------------------------------------
+  Step 1 (Dashboard - 30s):
+    Show the live Azure dashboard, point out the top IoT feed bar, fixed left
+    2x2 sensor panel, and show either live ESP8266 readings or click a Quick
+    Preset (e.g., "Post-Exercise" -> "Log Slider Reading") to demonstrate
+    instant wellness analysis and trend updates.
+
+  Step 2 (Explainable Alerts - 25s):
+    Scroll the right pane to Active Health Alerts. Show how the alert explains
+    "Why it triggered" + "Suggested Actions", then click "Ask Chatbot ->".
+
+  Step 3 (Zero-Delay Voice RAG Chatbot - 35s):
+    Watch the chatbot stream the grounded health answer with [C1] citations
+    while immediately speaking Sentence 1 aloud. Tap the microphone mid-sentence
+    to demonstrate instant barge-in and ask a follow-up voice question.
+
+  Step 4 (RAG & Clinical NLP Lab - 30s):
+    Switch to the RAG tab, run a Hybrid Search to show BM25 + FAISS RRF scores,
+    and click "Intent Classifiers" + "Clinical NER" to show live negation-aware
+    entity extraction and the PCA/t-SNE semantic map.
+================================================================================
