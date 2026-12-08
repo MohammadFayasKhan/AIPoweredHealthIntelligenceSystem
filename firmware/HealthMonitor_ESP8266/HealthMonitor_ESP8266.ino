@@ -84,7 +84,7 @@
 // ── HW-227 Signal Thresholds (10-bit ESP8266 ADC: 0..1023) ─────────────
 #define PULSE_MIN_DC        120.0f  // Below this = unplugged / open ground
 #define PULSE_MAX_DC        940.0f  // Above this = saturated / railed
-#define PULSE_MIN_AMP       12.0f   // Minimum peak-to-peak swing for valid finger pulse
+#define PULSE_MIN_AMP       8.0f    // Minimum peak-to-peak swing for valid finger pulse
 #define PULSE_REFRACTORY_MS 420UL   // Ignores dicrotic notch double-triggers (~143 BPM max)
 #define PULSE_TIMEOUT_MS    12000UL // Survive HTTPS TLS latency without clearing valid BPM
 
@@ -352,37 +352,66 @@ void pollHw227Pulse() {
   if (now - g_lastPulse < PULSE_SAMPLE_MS) return;
   g_lastPulse = now;
 
-  // 3-sample smoothing reduces ESP8266 Wi-Fi ADC noise
-  static float smoothRaw = 512.0f;
   int raw = analogRead(PULSE_PIN);
   g_pulseRaw = raw;
-  smoothRaw = 0.65f * smoothRaw + 0.35f * (float)raw;
 
-  // Exponential DC baseline + slowly decaying peak/trough envelope
-  g_pulseDc = 0.94f * g_pulseDc + 0.06f * smoothRaw;
-  if (smoothRaw > g_pulsePeak)   g_pulsePeak   = smoothRaw;
-  else                           g_pulsePeak   = 0.990f * g_pulsePeak + 0.010f * g_pulseDc;
+  // Reject rail-clamped finger-press/lift spikes so they never poison the beat threshold
+  if (raw < 30 || raw > 990) {
+    return;
+  }
 
-  if (smoothRaw < g_pulseTrough) g_pulseTrough = smoothRaw;
-  else                           g_pulseTrough = 0.990f * g_pulseTrough + 0.010f * g_pulseDc;
+  static float smoothRaw = 512.0f;
+  static float winPeak   = 512.0f;
+  static float winTrough = 512.0f;
+  static unsigned long winStartMs = 0;
 
-  g_pulseAmp = g_pulsePeak - g_pulseTrough;
+  if (winStartMs == 0) {
+    smoothRaw  = (float)raw;
+    g_pulseDc  = (float)raw;
+    winPeak    = (float)raw;
+    winTrough  = (float)raw;
+    winStartMs = now;
+  }
+
+  // Smooth out ESP8266 Wi-Fi ADC jitter while preserving systolic pulse peaks
+  smoothRaw = 0.60f * smoothRaw + 0.40f * (float)raw;
+  g_pulseDc = 0.92f * g_pulseDc + 0.08f * smoothRaw;
+
+  if (smoothRaw > winPeak)   winPeak   = smoothRaw;
+  if (smoothRaw < winTrough) winTrough = smoothRaw;
+
+  // Refresh the active envelope every 1.5s so touch spikes clear out immediately
+  if (now - winStartMs >= 1500UL) {
+    g_pulsePeak   = winPeak;
+    g_pulseTrough = winTrough;
+    g_pulseAmp    = g_pulsePeak - g_pulseTrough;
+    winPeak       = smoothRaw;
+    winTrough     = smoothRaw;
+    winStartMs    = now;
+  } else {
+    float liveAmp = winPeak - winTrough;
+    if (g_pulseAmp < PULSE_MIN_AMP && liveAmp >= PULSE_MIN_AMP) {
+      g_pulsePeak   = winPeak;
+      g_pulseTrough = winTrough;
+      g_pulseAmp    = liveAmp;
+    }
+  }
 
   bool signalInBand = (g_pulseDc >= PULSE_MIN_DC && g_pulseDc <= PULSE_MAX_DC &&
-                       g_pulseAmp >= PULSE_MIN_AMP && g_pulseAmp <= 750.0f);
+                       g_pulseAmp >= PULSE_MIN_AMP && g_pulseAmp <= 450.0f);
 
   if (signalInBand) {
-    float ac = smoothRaw - g_pulseDc;
-    float upperThresh = 0.28f * g_pulseAmp;
-    float lowerThresh = 0.05f * g_pulseAmp;
+    float mid = 0.5f * (g_pulsePeak + g_pulseTrough);
+    float upperThresh = mid + 0.18f * g_pulseAmp;
+    float lowerThresh = mid - 0.05f * g_pulseAmp;
 
-    if (!g_pulseAboveThresh && ac > upperThresh) {
+    if (!g_pulseAboveThresh && smoothRaw > upperThresh) {
       g_pulseAboveThresh = true;
       unsigned long delta = now - g_lastBeatMs;
 
-      if (g_lastBeatMs > 0 && delta >= PULSE_REFRACTORY_MS && delta <= 1600UL) {
+      if (g_lastBeatMs > 0 && delta >= PULSE_REFRACTORY_MS && delta <= 1500UL) {
         float bpm = 60000.0f / (float)delta;
-        if (bpm >= 45.0f && bpm <= 145.0f) {
+        if (bpm >= 45.0f && bpm <= 150.0f) {
           g_rates[g_rateSpot++] = (byte)roundf(bpm);
           g_rateSpot %= RATE_BUF_SIZE;
 
@@ -401,12 +430,12 @@ void pollHw227Pulse() {
         }
       }
       g_lastBeatMs = now;
-    } else if (g_pulseAboveThresh && ac < lowerThresh) {
+    } else if (g_pulseAboveThresh && smoothRaw < lowerThresh) {
       g_pulseAboveThresh = false;
     }
   }
 
-  // Only clear BPM after PULSE_TIMEOUT_MS with no valid beat (don't wipe on 1 noisy sample)
+  // Only clear BPM after PULSE_TIMEOUT_MS with no valid beat
   if (g_lastBeatMs > 0 && (now - g_lastBeatMs > PULSE_TIMEOUT_MS)) {
     g_fingerOn = false;
     g_beatAvg  = 0;
