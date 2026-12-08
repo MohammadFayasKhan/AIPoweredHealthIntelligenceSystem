@@ -143,10 +143,12 @@ unsigned long g_lastSend   = 0;
 unsigned long g_lastScreen = 0;
 unsigned long g_lastSample = 0;
 unsigned long g_lastMlx    = 0;
-unsigned long g_lastPulse   = 0;
-unsigned long g_lastRegTry  = 0;
-unsigned long g_lastWifiTry = 0;
-#define WIFI_RETRY_MS    15000UL // Non-blocking Wi-Fi retry every 15s in loop()
+unsigned long g_lastPulse    = 0;
+unsigned long g_lastRegTry   = 0;
+unsigned long g_lastWifiTry  = 0;
+unsigned long g_lastDiscover = 0;
+#define WIFI_RETRY_MS     15000UL // Non-blocking Wi-Fi retry every 15s in loop()
+#define DISCOVER_RETRY_MS 30000UL // Throttle subnet discovery so it never starves HW-227 100Hz PPG
 
 // ── Active Software-I2C Bus Tracker ────────────────────────────────────
 int8_t g_activeSda      = -1;
@@ -366,8 +368,8 @@ void pollHw227Pulse() {
 
   if (signalInBand) {
     float ac = smoothRaw - g_pulseDc;
-    float upperThresh = 0.42f * g_pulseAmp;
-    float lowerThresh = 0.08f * g_pulseAmp;
+    float upperThresh = 0.28f * g_pulseAmp;
+    float lowerThresh = 0.05f * g_pulseAmp;
 
     if (!g_pulseAboveThresh && ac > upperThresh) {
       g_pulseAboveThresh = true;
@@ -430,13 +432,23 @@ void readAmbientAndIrSensors() {
   if (g_mlxReady && (now - g_lastMlx >= MLX_INTERVAL || g_lastMlx == 0)) {
     g_lastMlx = now;
     selectI2cBus(MLX_SDA_PIN, MLX_SCL_PIN);
-    double objT = mlx.readObjectTempC();
-    double ambT = mlx.readAmbientTempC();
-    if (!isnan(objT) && objT > 15.0 && objT < 50.0) {
+    Wire.setClock(50000);   // MLX90614 SMBus is most stable at 50 kHz on ESP8266
+    delay(3);               // Allow SDA/SCL lines to settle after LCD bus switch
+
+    double objT = NAN;
+    double ambT = NAN;
+    for (int attempt = 0; attempt < 2; attempt++) {
+      objT = mlx.readObjectTempC();
+      ambT = mlx.readAmbientTempC();
+      if (!isnan(objT) && objT > 15.0 && objT < 45.0) break;
+      delay(4);
+    }
+
+    if (!isnan(objT) && objT > 15.0 && objT < 45.0) {
       g_skinTempC   = (float)objT;
       g_mlxAmbTempC = (!isnan(ambT) && ambT > -20.0 && ambT < 70.0) ? (float)ambT : NAN;
       g_mlxValid    = true;
-    } else {
+    } else if (isnan(g_skinTempC)) {
       g_mlxValid = false;
     }
   }
@@ -446,11 +458,17 @@ void readAmbientAndIrSensors() {
 //   LOCAL MAC SUBNET AUTO-DISCOVERY (For Mobile Hotspot 172.20.10.x)
 // ══════════════════════════════════════════════════════════════════════
 void discoverLocalBackend() {
+  unsigned long now = millis();
+  if (g_lastDiscover > 0 && (now - g_lastDiscover < DISCOVER_RETRY_MS)) {
+    return; // Never block HW-227 pulse sampling on every failed HTTP call
+  }
+  g_lastDiscover = now;
+
   IPAddress localIp = WiFi.localIP();
   if (localIp[0] == 172 && localIp[1] == 20 && localIp[2] == 10) {
     Serial.println(F("[DISCOVERY] Probing hotspot subnet for FastAPI on port 8000..."));
     WiFiClient probe;
-    probe.setTimeout(120);
+    probe.setTimeout(60);
     IPAddress candidate = localIp;
     for (int host = 2; host <= 14; host++) {
       candidate[3] = host;
@@ -461,6 +479,7 @@ void discoverLocalBackend() {
         Serial.printf("[DISCOVERY] Found FastAPI server at %s!\n", g_backendBaseUrl.c_str());
         return;
       }
+      pollHw227Pulse();
       yield();
     }
   }
@@ -499,7 +518,7 @@ void registerDeviceWithBackend() {
   HTTPClient http;
   String url = g_backendBaseUrl + String(REGISTER_ENDPOINT);
   if (!http.begin(plainClient, url)) return;
-  http.setTimeout(2000);
+  http.setTimeout(900);
   http.addHeader("Content-Type", "application/json");
   if (strlen(IOT_DEVICE_TOKEN) > 0) {
     http.addHeader("Authorization", String("Bearer ") + IOT_DEVICE_TOKEN);
@@ -586,7 +605,7 @@ void sendToServer() {
     return;
   }
 
-  http.setTimeout(2000);
+  http.setTimeout(900);
   http.addHeader("Content-Type", "application/json");
   if (strlen(IOT_DEVICE_TOKEN) > 0) {
     http.addHeader("Authorization", String("Bearer ") + IOT_DEVICE_TOKEN);
