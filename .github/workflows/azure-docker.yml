@@ -28,8 +28,12 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/mohammadfayaskhan/aipoweredhealthintilligencesystem:latest
+          tags: ghcr.io/mohammadfayaskhan/aipoweredhealthintelligencesystem:latest
 
       - name: Trigger Azure App Service webhook
-        if: ${{ secrets.AZURE_WEBHOOK_URL != '' }}
-        run: curl -f -X POST "${{ secrets.AZURE_WEBHOOK_URL }}"
+        env:
+          AZURE_WEBHOOK_URL: ${{ secrets.AZURE_WEBHOOK_URL }}
+        run: |
+          if [ -n "$AZURE_WEBHOOK_URL" ]; then
+            curl -f -X POST "$AZURE_WEBHOOK_URL"
+          fi
