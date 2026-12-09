@@ -80,6 +80,7 @@ class WorkflowPreferencesRequest(BaseModel):
     auto_enabled: Optional[bool] = None
     user_busy: Optional[bool] = None
     cooldown_seconds: Optional[float] = Field(default=None, ge=10.0, le=600.0)
+    client_timezone: Optional[str] = Field(default=None, max_length=64)
 
 
 @router.get("/status", response_model=VisionSubsystemStatus, dependencies=[Depends(_require_vision_enabled)])
@@ -272,6 +273,7 @@ def update_workflow_preferences(payload: WorkflowPreferencesRequest) -> Dict[str
         auto_enabled=payload.auto_enabled,
         user_busy=payload.user_busy,
         cooldown_seconds=payload.cooldown_seconds,
+        client_timezone=payload.client_timezone,
     )
 
 

@@ -19,6 +19,7 @@ import time
 import uuid
 from datetime import datetime
 from typing import Any, Dict, List, Optional, TypedDict
+from zoneinfo import ZoneInfo
 
 from backend.app.config import settings
 from backend.app.rag.retriever import hybrid_retriever
@@ -339,10 +340,31 @@ def recommendation_generation_agent(state: WellnessWorkflowState) -> WellnessWor
     )
     model_used = "deterministic_wellness_catalog"
 
+    tz_name = str(state.get("client_timezone") or "").strip()
+    local_part_of_day: Optional[str] = None
+    local_time_label: Optional[str] = None
+    if tz_name:
+        try:
+            now_local = datetime.now(ZoneInfo(tz_name))
+            h_loc = now_local.hour
+            local_part_of_day = (
+                "morning"
+                if 5 <= h_loc < 12
+                else "afternoon"
+                if 12 <= h_loc < 17
+                else "evening"
+                if 17 <= h_loc < 21
+                else "late evening / night"
+            )
+            local_time_label = now_local.strftime("%I:%M %p").lstrip("0")
+        except Exception:
+            pass
+
     if groq_llm_service.is_configured:
         try:
             prompt_ctx = {
-                "local_time": datetime.now().strftime("%H:%M"),
+                "time_of_day": local_part_of_day,
+                "user_local_time": local_time_label,
                 "estimated_expression": agg_expr,
                 "expression_confidence": state.get("expression_confidence"),
                 "drowsiness_state": drowsy,
@@ -358,8 +380,9 @@ def recommendation_generation_agent(state: WellnessWorkflowState) -> WellnessWor
                     "role": "system",
                     "content": (
                         "You are Onee, a warm workplace wellness companion. Return ONLY valid JSON with keys "
-                        "'reasoning_summary' (a friendly, natural 1-sentence check-in tailored to local_time and current cues, "
-                        "varying phrasing smoothly and never repeating recently_suggested_titles_to_avoid_repeating) and "
+                        "'reasoning_summary' (a friendly, natural 1-sentence check-in tailored to current cues and time_of_day if present - "
+                        "do NOT quote numeric clock timestamps like 4:57 PM or invent a time of day if time_of_day is null, "
+                        "and never repeat recently_suggested_titles_to_avoid_repeating) and "
                         "'suggestions' (list of 2 varied items with action_type from allowed_action_types, title, "
                         "concise conversational description, duration_minutes, evidence_basis). "
                         "Never claim to diagnose depression, stress, or medical conditions."
@@ -495,6 +518,7 @@ class WellnessMultiAgentService:
                 "user_busy": user_busy,
                 "include_rag_context": include_rag_context,
                 "preferred_action_type": preferred_action_type,
+                "client_timezone": self._client_timezone,
             }
         )
         items = [WellnessSuggestionItem(**r) for r in final_state.get("recommendations", [])]
@@ -570,6 +594,7 @@ class WellnessMultiAgentService:
     _auto_lock = threading.Lock()
     _auto_enabled: bool = True
     _user_busy: bool = False
+    _client_timezone: Optional[str] = None
     _min_window_obs: int = 3
     _cooldown_seconds: float = 45.0
     _last_run_monotonic: float = 0.0
@@ -594,6 +619,7 @@ class WellnessMultiAgentService:
         auto_enabled: Optional[bool] = None,
         user_busy: Optional[bool] = None,
         cooldown_seconds: Optional[float] = None,
+        client_timezone: Optional[str] = None,
     ) -> Dict[str, Any]:
         with self._auto_lock:
             if auto_enabled is not None:
@@ -602,6 +628,8 @@ class WellnessMultiAgentService:
                 self._user_busy = bool(user_busy)
             if cooldown_seconds is not None:
                 self._cooldown_seconds = max(10.0, min(600.0, float(cooldown_seconds)))
+            if client_timezone is not None and client_timezone.strip():
+                self._client_timezone = client_timezone.strip()[:64]
         return self.get_orchestration_status()
 
     def get_orchestration_status(self, session_id: str = "default-vision-session") -> Dict[str, Any]:

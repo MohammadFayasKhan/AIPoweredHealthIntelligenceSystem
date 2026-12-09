@@ -2086,6 +2086,16 @@
       wireEvents();
       setSourceMode("webcam");
       startEsp32StatusPoller();
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz) {
+          visionApi("/workflow/preferences", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ client_timezone: tz }),
+          }).catch(() => { });
+        }
+      } catch (_) { }
     }
     if (window.OneeCompanion && typeof window.OneeCompanion.init === "function") {
       window.OneeCompanion.init();
