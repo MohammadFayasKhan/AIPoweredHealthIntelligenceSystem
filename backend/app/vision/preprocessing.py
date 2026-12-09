@@ -16,6 +16,7 @@ Implements:
 from __future__ import annotations
 
 import io
+import logging
 import threading
 from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
@@ -25,6 +26,8 @@ from PIL import Image, ImageOps
 
 from backend.app.config import settings
 from backend.app.vision.schemas import QualityAssessment
+
+logger = logging.getLogger("health_monitor.vision.preprocessing")
 
 MAX_IMAGE_BYTES = 10 * 1024 * 1024  # 10 MB upload cap
 MAX_IMAGE_PIXELS = 16_000_000  # 16 MP decompression guard
@@ -62,14 +65,23 @@ def _get_mediapipe_landmarker():
             from mediapipe.tasks import python as mp_py  # type: ignore
             from mediapipe.tasks.python import vision as mp_vis  # type: ignore
 
+            try:
+                base_opts = mp_py.BaseOptions(
+                    model_asset_path=str(task_path),
+                    delegate=mp_py.BaseOptions.Delegate.CPU,
+                )
+            except Exception:
+                base_opts = mp_py.BaseOptions(model_asset_path=str(task_path))
+
             opts = mp_vis.FaceLandmarkerOptions(
-                base_options=mp_py.BaseOptions(model_asset_path=str(task_path)),
+                base_options=base_opts,
                 num_faces=3,
                 min_face_detection_confidence=0.45,
                 min_face_presence_confidence=0.45,
             )
             _mp_landmarker = mp_vis.FaceLandmarker.create_from_options(opts)
-        except Exception:
+        except Exception as exc:
+            logger.warning("MediaPipe FaceLandmarker init failed (using OpenCV Haar fallback): %s", exc)
             _mp_landmarker = None
         return _mp_landmarker
 

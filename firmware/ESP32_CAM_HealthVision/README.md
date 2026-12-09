@@ -16,6 +16,7 @@ Dedicated capture-only firmware for the **AI-Thinker ESP32-CAM (OV2640)** module
    - For privacy-first LAN inference: run `python scripts/vision/local_vision_gateway.py` on port `8765` and point `VISION_WS_PORT` to `8765`.
 2. In Arduino IDE -> **Tools**:
    - **Board**: `AI Thinker ESP32-CAM`
+   - **PSRAM**: `Enabled` (recommended for 640x480 VGA double-buffering; firmware falls back automatically if disabled)
    - **Partition Scheme**: `Huge APP (3MB No OTA/1MB SPIFFS)`
 3. Install required libraries via Library Manager:
    - `ArduinoWebsockets` (by Gil Maimon)

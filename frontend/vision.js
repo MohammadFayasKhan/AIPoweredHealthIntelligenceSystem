@@ -202,7 +202,7 @@
       ctx.fillText(detText, Math.max(4, bx) + 5, detY + 11);
     }
 
-    // 2. 6-point eye landmark contours when MediaPipe landmarks are present
+    // 2. 6-point eye landmark contours (MediaPipe) or eye-box regions (OpenCV Haar fallback)
     if (VisionState.overlayPrefs.eyes) {
       const drawEyeContour = (pts) => {
         if (!pts || pts.length < 4) return;
@@ -224,8 +224,31 @@
           ctx.fill();
         });
       };
-      drawEyeContour(ov.left_eye_points);
-      drawEyeContour(ov.right_eye_points);
+      const hasLandmarks =
+        Array.isArray(ov.left_eye_points) &&
+        ov.left_eye_points.length >= 4 &&
+        Array.isArray(ov.right_eye_points) &&
+        ov.right_eye_points.length >= 4;
+      if (hasLandmarks) {
+        drawEyeContour(ov.left_eye_points);
+        drawEyeContour(ov.right_eye_points);
+      } else if (Array.isArray(ov.eye_boxes) && ov.eye_boxes.length > 0) {
+        ctx.strokeStyle = "#38bdf8";
+        ctx.fillStyle = "#38bdf8";
+        ctx.lineWidth = 1.5;
+        ov.eye_boxes.forEach((eb) => {
+          if (!Array.isArray(eb) || eb.length < 4) return;
+          const [ex, ey, ew, eh] = eb;
+          const ebw = ew * scale;
+          const ebh = eh * scale;
+          const ebx = mirrored ? mapX(ex + ew) : mapX(ex);
+          const eby = mapY(ey);
+          ctx.strokeRect(ebx, eby, ebw, ebh);
+          ctx.beginPath();
+          ctx.arc(ebx + ebw / 2, eby + ebh / 2, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
     }
 
     // 3. Expression / confidence HUD pill above face box

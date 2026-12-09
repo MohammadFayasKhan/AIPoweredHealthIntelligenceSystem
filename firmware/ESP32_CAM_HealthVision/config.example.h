@@ -37,7 +37,7 @@
 
 // --- OV2640 Frame Size, Quality & Stream Rate ---
 #define PREVIEW_FRAME_SIZE      FRAMESIZE_VGA
-#define CAPTURE_FRAME_SIZE      FRAMESIZE_XGA
+#define CAPTURE_FRAME_SIZE      FRAMESIZE_VGA
 #define PREVIEW_JPEG_QUALITY    14    // 10-63 (lower = higher JPEG detail)
 #define CAPTURE_JPEG_QUALITY    10
 #define STREAM_FPS_TARGET       5     // Balanced preview cadence (~5 FPS)

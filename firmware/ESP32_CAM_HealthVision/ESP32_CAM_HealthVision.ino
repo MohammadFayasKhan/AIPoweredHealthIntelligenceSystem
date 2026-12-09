@@ -256,6 +256,25 @@ static void onWsEvent(WebsocketsEvent event, String data) {
 }
 
 static bool initCameraHardware() {
+  // Power-cycle OV2640 sensor cleanly before SCCB/DMA init
+  if (PWDN_GPIO_NUM >= 0) {
+    pinMode(PWDN_GPIO_NUM, OUTPUT);
+    digitalWrite(PWDN_GPIO_NUM, HIGH);
+    delay(20);
+    digitalWrite(PWDN_GPIO_NUM, LOW);
+    delay(20);
+  }
+
+  bool hasPsram = psramFound();
+  Serial.printf("[CAM] PSRAM=%s (free=%u B) Heap=%u B MaxAlloc=%u B\n",
+                hasPsram ? "YES" : "NO",
+                hasPsram ? (unsigned)ESP.getFreePsram() : 0U,
+                (unsigned)ESP.getFreeHeap(),
+                (unsigned)ESP.getMaxAllocHeap());
+  if (!hasPsram) {
+    Serial.println(F("[CAM] HINT: Enable Tools -> PSRAM: 'Enabled' in Arduino IDE for VGA double-buffering."));
+  }
+
   camera_config_t config;
   config.ledc_channel = LEDC_CHANNEL_0;
   config.ledc_timer = LEDC_TIMER_0;
@@ -275,30 +294,47 @@ static bool initCameraHardware() {
   config.pin_sccb_scl = SIOC_GPIO_NUM;
   config.pin_pwdn = PWDN_GPIO_NUM;
   config.pin_reset = RESET_GPIO_NUM;
-  config.xclk_freq_hz = 20000000;
   config.pixel_format = PIXFORMAT_JPEG;
 
-  if (psramFound()) {
-    g_previewFrameSize = PREVIEW_FRAME_SIZE;
-    config.frame_size = CAPTURE_FRAME_SIZE;
-    config.jpeg_quality = PREVIEW_JPEG_QUALITY;
-    config.fb_count = 2;
-    #if defined(CAMERA_GRAB_LATEST)
-      config.grab_mode = CAMERA_GRAB_LATEST;
-    #endif
-  } else {
-    g_previewFrameSize = FRAMESIZE_QVGA;
-    config.frame_size = FRAMESIZE_QVGA;
-    config.jpeg_quality = 16;
-    config.fb_count = 1;
-    #if defined(CAMERA_GRAB_WHEN_EMPTY)
-      config.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
-    #endif
-  }
+  struct CamAttempt {
+    framesize_t fs;
+    int fbCount;
+    int quality;
+    int xclkHz;
+    camera_fb_location_t loc;
+    const char* label;
+  };
+  const CamAttempt attempts[] = {
+    { hasPsram ? PREVIEW_FRAME_SIZE : FRAMESIZE_QVGA, hasPsram ? 2 : 1, PREVIEW_JPEG_QUALITY, 20000000, hasPsram ? CAMERA_FB_IN_PSRAM : CAMERA_FB_IN_DRAM, hasPsram ? "PSRAM VGAx2" : "DRAM QVGAx1" },
+    { FRAMESIZE_QVGA, 1, 16, 20000000, CAMERA_FB_IN_DRAM, "DRAM QVGAx1 fallback" },
+    { FRAMESIZE_HQVGA, 1, 16, 10000000, CAMERA_FB_IN_DRAM, "DRAM HQVGAx1 fallback" },
+    { FRAMESIZE_QQVGA, 1, 14, 10000000, CAMERA_FB_IN_DRAM, "DRAM QQVGAx1 fallback" },
+  };
 
-  esp_err_t err = esp_camera_init(&config);
+  esp_err_t err = ESP_FAIL;
+  for (size_t i = 0; i < sizeof(attempts) / sizeof(attempts[0]); i++) {
+    const CamAttempt& a = attempts[i];
+    if (i > 0) {
+      esp_camera_deinit();
+      delay(40);
+    }
+    config.xclk_freq_hz = a.xclkHz;
+    config.frame_size = a.fs;
+    config.jpeg_quality = a.quality;
+    config.fb_count = a.fbCount;
+    config.fb_location = a.loc;
+    #if defined(CAMERA_GRAB_LATEST) && defined(CAMERA_GRAB_WHEN_EMPTY)
+      config.grab_mode = (a.fbCount > 1) ? CAMERA_GRAB_LATEST : CAMERA_GRAB_WHEN_EMPTY;
+    #endif
+    err = esp_camera_init(&config);
+    if (err == ESP_OK) {
+      g_previewFrameSize = a.fs;
+      Serial.printf("[CAM] Initialized (%s)\n", a.label);
+      break;
+    }
+    Serial.printf("[CAM] Attempt '%s' failed: 0x%x\n", a.label, err);
+  }
   if (err != ESP_OK) {
-    Serial.printf("[CAM] Init failed: 0x%x\n", err);
     return false;
   }
 
