@@ -57,6 +57,8 @@
     pulseRafId: null,
     spokenRunIds: new Set(),
     lastProactiveSpokenAt: 0,
+    lastProactiveByAction: new Map(),
+    proactivePhraseSeq: 0,
     pendingAudioSentences: [],
   };
 
@@ -135,8 +137,39 @@
 
   function getTimeGreeting() {
     const h = new Date().getHours();
-    const part = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-    return `${part}! I am Onee, your wellness companion. How are you feeling right now, or would you like to try a quick breathing break?`;
+    let idx = 0;
+    try {
+      idx = Number(localStorage.getItem("onee_greet_seq") || "0");
+      localStorage.setItem("onee_greet_seq", String((idx + 1) % 100));
+    } catch (_) { }
+
+    let pool;
+    if (h >= 5 && h < 12) {
+      pool = [
+        "Good morning! I'm Onee. How are you feeling as you kick off the day?",
+        "Morning! Good to see you here. Want a quick wellness look or an easy stretch to start?",
+        "Hey there, good morning! How's your energy looking so far today?",
+      ];
+    } else if (h >= 12 && h < 17) {
+      pool = [
+        "Good afternoon! I'm Onee - how's your focus and energy holding up right now?",
+        "Hey, good afternoon! Need a brief eye break, a hydration check, or just someone to check in with?",
+        "Welcome back this afternoon! How are you feeling at your desk so far?",
+      ];
+    } else if (h >= 17 && h < 22) {
+      pool = [
+        "Good evening! I'm Onee. How are you holding up after today's stretch?",
+        "Hey, good evening! Want to glance at your current wellness cues or take a short breather?",
+        "Evening! Glad you checked in. Let me know how you're feeling or tap the mic anytime.",
+      ];
+    } else {
+      pool = [
+        "Hey, it's getting late tonight! How are your eyes and energy holding up right now?",
+        "Working late tonight? I'm Onee - we can take a quick calming break whenever you need one.",
+        "Hi there! Late hours can creep up on your eyes. Want a quick check-in or wind-down tip?",
+      ];
+    }
+    return pool[idx % pool.length];
   }
 
   function sanitizeAvatarDefinition(data) {
@@ -823,6 +856,53 @@
     }
   }
 
+  function buildNaturalProactiveCheckin(rec, item) {
+    const seq = CompanionState.proactivePhraseSeq++;
+    const h = new Date().getHours();
+    const drowsy = String(rec.drowsiness_state || "");
+    const title = item.title || "a short break";
+    const dur = item.duration_minutes ? `${item.duration_minutes} minutes` : "a couple minutes";
+
+    // If Groq LLM produced a warm natural summary (not the deterministic technical line), blend it cleanly
+    const rawSummary = String(rec.reasoning_summary || "").trim();
+    const isLlmNatural =
+      rec.model_used &&
+      rec.model_used !== "deterministic_wellness_catalog" &&
+      rawSummary.length > 20 &&
+      !/^Aggregated expression cue:/i.test(rawSummary);
+    if (isLlmNatural) {
+      return `${rawSummary} Would you like to try ${title}?`;
+    }
+
+    if (drowsy === "early_drowsiness" || drowsy === "sustained_drowsiness") {
+      const eyeOpeners = [
+        `Hey, I noticed your eyes could use a gentle pause. Want to try ${title} for ${dur}?`,
+        `Quick check-in: screen fatigue can build up quietly. Fancy taking ${dur} for ${title}?`,
+        `Your eyelids looked a bit heavy just now - want to rest your eyes with ${title}?`,
+      ];
+      return eyeOpeners[seq % eyeOpeners.length];
+    }
+
+    if (item.action_type === "breathing_exercise") {
+      const breathOpeners = [
+        h >= 21 || h < 5
+          ? `Checking in softly tonight - want to slow down with ${title} for ${dur}?`
+          : `Hey, want a calm reset together? ${title} only takes ${dur}.`,
+        `How about we pause for an easy pace reset? I can walk you through ${title} whenever you're ready.`,
+        `Taking a quiet moment can feel great - would ${title} help right now?`,
+      ];
+      return breathOpeners[seq % breathOpeners.length];
+    }
+
+    const generalOpeners = [
+      `Hey there! Ready for a quick posture and hydration pause with ${title}?`,
+      `Good moment to look away from the screen briefly - shall we try ${title} for ${dur}?`,
+      `Quick check-in: your shoulders and mind deserve a breather. Up for ${title}?`,
+      `How are you feeling right now? If you want a light reset, we could do ${title}.`,
+    ];
+    return generalOpeners[seq % generalOpeners.length];
+  }
+
   function handleProactiveRecommendation(rec) {
     if (!rec || !rec.workflow_run_id) return;
     if (CompanionState.spokenRunIds.has(rec.workflow_run_id)) return;
@@ -832,22 +912,35 @@
     const now = Date.now();
     if (now - CompanionState.lastProactiveSpokenAt < 90000) return;
 
-    const first = rec.recommendations[0];
-    const spoken = `You have been focused for a while. Would you like to try ${first.title}? ${first.description}`;
+    // Pick a non-repetitive suggestion when possible (cool down identical action types for 4 min)
+    const items = rec.recommendations || [];
+    const chosen =
+      items.find((it) => {
+        const key = it.action_type || it.title;
+        const lastAt = CompanionState.lastProactiveByAction.get(key) || 0;
+        return now - lastAt >= 240000;
+      }) || null;
+
     CompanionState.spokenRunIds.add(rec.workflow_run_id);
+    if (!chosen) return;
+
+    const chosenKey = chosen.action_type || chosen.title;
+    CompanionState.lastProactiveByAction.set(chosenKey, now);
     CompanionState.lastProactiveSpokenAt = now;
+
+    const spoken = buildNaturalProactiveCheckin(rec, chosen);
 
     appendCompanionMessage(
       "assistant",
       spoken,
-      "Optional wellness suggestion from automatic 6-agent review (user controlled)."
+      "Dynamic wellness check-in (say yes to start, or ask me anything)."
     );
     renderFollowupChips([
-      `Let's try ${first.title}`,
-      "Show me breathing steps",
+      `Let's try ${chosen.title}`,
+      "How do my current wellness cues look?",
       "Not right now",
     ]);
-    setCompanionState("suggestion", "Optional wellness suggestion", "bounce");
+    setCompanionState("suggestion", "Wellness check-in", "bounce");
 
     if (CompanionState.proactiveVoice && !CompanionState.quietMode) {
       enqueueSentenceSpeech(spoken);

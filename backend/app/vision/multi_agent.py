@@ -17,6 +17,7 @@ import json
 import threading
 import time
 import uuid
+from datetime import datetime
 from typing import Any, Dict, List, Optional, TypedDict
 
 from backend.app.config import settings
@@ -177,8 +178,47 @@ def interruption_check_agent(state: WellnessWorkflowState) -> WellnessWorkflowSt
     return {**state, "interruption_allowed": allowed, "interruption_reason": reason}
 
 
+def _extract_json_object(raw: str) -> Optional[Dict[str, Any]]:
+    text = (raw or "").strip()
+    if not text:
+        return None
+    if text.startswith("```"):
+        text = text.strip("`").strip()
+        if text.lower().startswith("json"):
+            text = text[4:].strip()
+    start = text.find("{")
+    end = text.rfind("}")
+    if start == -1 or end == -1 or end <= start:
+        return None
+    try:
+        obj = json.loads(text[start : end + 1])
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
+
+
+def _run_coro_sync(coro: Any) -> Any:
+    import asyncio
+    from concurrent.futures import ThreadPoolExecutor
+
+    try:
+        asyncio.get_running_loop()
+        in_loop = True
+    except RuntimeError:
+        in_loop = False
+
+    if not in_loop:
+        return asyncio.run(coro)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        return pool.submit(lambda: asyncio.run(coro)).result(timeout=20.0)
+
+
 def _curated_fallback_suggestions(
-    agg_expr: Optional[str], drowsy: str, posture: Optional[str], latest_chk: Optional[Dict[str, Any]]
+    agg_expr: Optional[str],
+    drowsy: str,
+    posture: Optional[str],
+    latest_chk: Optional[Dict[str, Any]],
+    recent_titles: Optional[List[str]] = None,
 ) -> List[Dict[str, Any]]:
     suggestions: List[WellnessSuggestionItem] = []
 
@@ -186,10 +226,9 @@ def _curated_fallback_suggestions(
         suggestions.append(
             WellnessSuggestionItem(
                 action_type="eye_rest_20_20_20",
-                title="Take a 20-20-20 Eye Rest & Short Walk",
+                title="20-20-20 Visual Rest Break",
                 description=(
-                    "Sustained eye closure cues were observed. Look at something 20 feet away "
-                    "for 20 seconds, hydrate, and step away from your screen briefly."
+                    "Give your eyes a brief rest - look 20 feet away for 20 seconds and blink slowly."
                 ),
                 duration_minutes=3,
                 evidence_basis="Sustained low EAR eye-closure cue (non-diagnostic alert).",
@@ -204,47 +243,48 @@ def _curated_fallback_suggestions(
                 action_type="breathing_exercise",
                 title="Guided 3-Minute Box Breathing",
                 description=(
-                    "Try 4-second inhale, 4-second hold, 4-second exhale, 4-second hold cycles "
-                    "to reset breathing pace and desk tension."
+                    "Take a few unhurried breaths to settle desk tension and steady your rhythm."
                 ),
                 duration_minutes=3,
                 evidence_basis="Self-reported tension or estimated visible facial cue.",
             )
         )
 
-    if posture in ("slouched_posture", "hand_near_face"):
+    if posture in ("slouched_posture", "hand_near_face") or len(suggestions) < 2:
         suggestions.append(
             WellnessSuggestionItem(
                 action_type="stretch_guide",
                 title="2-Minute Neck & Shoulder Release",
-                description="Roll your shoulders back gently and reset monitor height to eye level.",
+                description="Roll your shoulders back gently, unclench your jaw, and reset screen posture.",
                 duration_minutes=2,
-                evidence_basis=f"Supplementary posture cue ({posture}).",
+                evidence_basis=f"Supportive posture mobility reset ({posture or 'ergonomic check'}).",
             )
         )
 
-    if not suggestions:
-        suggestions.append(
-            WellnessSuggestionItem(
-                action_type="break_reminder",
-                title="Scheduled Micro-Break & Hydration Check",
-                description="Stand up for 2 minutes, stretch lightly, and sip water before continuing.",
-                duration_minutes=2,
-                evidence_basis="General workplace ergonomic wellness pacing.",
-            )
+    suggestions.append(
+        WellnessSuggestionItem(
+            action_type="break_reminder",
+            title="Scheduled Micro-Break & Hydration Check",
+            description="Stand up for 2 minutes, stretch lightly, and sip water before continuing.",
+            duration_minutes=2,
+            evidence_basis="General workplace ergonomic wellness pacing.",
         )
-    else:
-        suggestions.append(
-            WellnessSuggestionItem(
-                action_type="relaxation_timer",
-                title="5-Minute Quiet Recovery Timer",
-                description="Start a calm screen-away timer before resuming focused tasks.",
-                duration_minutes=5,
-                evidence_basis="Supportive recovery interval.",
-            )
+    )
+    suggestions.append(
+        WellnessSuggestionItem(
+            action_type="relaxation_timer",
+            title="5-Minute Quiet Recovery Timer",
+            description="Step away from the screen for a calm five-minute mental reset.",
+            duration_minutes=5,
+            evidence_basis="Supportive recovery interval.",
         )
+    )
 
-    return [s.model_dump() for s in suggestions[:3]]
+    recent_set = set(recent_titles or [])
+    fresh = [s for s in suggestions if s.title not in recent_set]
+    stale = [s for s in suggestions if s.title in recent_set]
+    ordered = fresh + stale
+    return [s.model_dump() for s in ordered[:3]]
 
 
 def recommendation_generation_agent(state: WellnessWorkflowState) -> WellnessWorkflowState:
@@ -282,7 +322,15 @@ def recommendation_generation_agent(state: WellnessWorkflowState) -> WellnessWor
                 }
             )
 
-    fallback = _curated_fallback_suggestions(agg_expr, drowsy, posture, latest_chk)
+    recent_recs = vision_repository.list_recommendations(limit=6)
+    recent_titles = [
+        r.recommendations[0].title
+        for r in recent_recs
+        if r.session_id == state["session_id"] and r.recommendations
+    ]
+    fallback = _curated_fallback_suggestions(
+        agg_expr, drowsy, posture, latest_chk, recent_titles=recent_titles
+    )
     reasoning = (
         f"Aggregated expression cue: {agg_expr or 'unavailable'}; "
         f"eye state: {drowsy}; self-report check-in: "
@@ -293,15 +341,15 @@ def recommendation_generation_agent(state: WellnessWorkflowState) -> WellnessWor
 
     if groq_llm_service.is_configured:
         try:
-            import asyncio
-
             prompt_ctx = {
+                "local_time": datetime.now().strftime("%H:%M"),
                 "estimated_expression": agg_expr,
                 "expression_confidence": state.get("expression_confidence"),
                 "drowsiness_state": drowsy,
                 "posture_cue": posture,
                 "recent_checkin": latest_chk,
                 "timestamp_aligned_vitals": state.get("sensor_context"),
+                "recently_suggested_titles_to_avoid_repeating": recent_titles,
                 "rag_guidelines": rag_citations,
                 "allowed_action_types": list(APPROVED_ACTION_TYPES),
             }
@@ -309,37 +357,30 @@ def recommendation_generation_agent(state: WellnessWorkflowState) -> WellnessWor
                 {
                     "role": "system",
                     "content": (
-                        "You are a workplace wellness assistant. Return ONLY valid JSON with keys "
-                        "'reasoning_summary' (string) and 'suggestions' (list of 2 items with "
-                        "action_type from allowed_action_types, title, description, duration_minutes, evidence_basis). "
-                        "Never claim to diagnose depression, stress, or medical conditions from facial expressions or HR alone."
+                        "You are Onee, a warm workplace wellness companion. Return ONLY valid JSON with keys "
+                        "'reasoning_summary' (a friendly, natural 1-sentence check-in tailored to local_time and current cues, "
+                        "varying phrasing smoothly and never repeating recently_suggested_titles_to_avoid_repeating) and "
+                        "'suggestions' (list of 2 varied items with action_type from allowed_action_types, title, "
+                        "concise conversational description, duration_minutes, evidence_basis). "
+                        "Never claim to diagnose depression, stress, or medical conditions."
                     ),
                 },
                 {"role": "user", "content": json.dumps(prompt_ctx)},
             ]
-            # Run safely whether inside an active loop or thread
-            try:
-                asyncio.get_running_loop()
-                in_loop = True
-            except RuntimeError:
-                in_loop = False
-
-            if not in_loop:
-                llm_res = asyncio.run(
-                    groq_llm_service.chat_completion(messages=messages, temperature=0.2, prefer_fast=True)
-                )
-                raw = (llm_res.get("content") or "").strip()
-                if raw.startswith("{"):
-                    parsed = json.loads(raw)
-                    parsed_items = [
-                        WellnessSuggestionItem(**item).model_dump()
-                        for item in parsed.get("suggestions", [])
-                        if item.get("action_type") in APPROVED_ACTION_TYPES
-                    ]
-                    if parsed_items:
-                        fallback = parsed_items[:3]
-                        reasoning = str(parsed.get("reasoning_summary") or reasoning)[:500]
-                        model_used = str(llm_res.get("model") or "groq_llm")
+            llm_res = _run_coro_sync(
+                groq_llm_service.chat_completion(messages=messages, temperature=0.65, prefer_fast=True)
+            )
+            parsed = _extract_json_object((llm_res or {}).get("content") or "")
+            if parsed:
+                parsed_items = [
+                    WellnessSuggestionItem(**item).model_dump()
+                    for item in parsed.get("suggestions", [])
+                    if isinstance(item, dict) and item.get("action_type") in APPROVED_ACTION_TYPES
+                ]
+                if parsed_items:
+                    fallback = parsed_items[:3]
+                    reasoning = str(parsed.get("reasoning_summary") or reasoning)[:500]
+                    model_used = str((llm_res or {}).get("model") or "groq_llm")
         except Exception:
             pass
 
