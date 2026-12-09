@@ -58,6 +58,14 @@ async def lifespan(app: FastAPI):
         ckpt_status,
     )
 
+    if settings.VISION_ENABLED:
+        try:
+            from backend.app.vision.repository import vision_repository
+
+            vision_repository.purge_expired()
+        except Exception as exc:
+            logger.warning("Vision subsystem lazy startup check warning: %s", exc)
+
     xiaozhi_cloud_bridge.start()
     try:
         yield

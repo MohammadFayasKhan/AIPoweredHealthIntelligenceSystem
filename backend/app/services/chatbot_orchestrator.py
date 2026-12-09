@@ -177,12 +177,12 @@ async def generate_speech_summary(
 
     summary_system = (
         "You convert a completed written healthcare monitoring response into ONE brief, "
-        "natural spoken voice summary for text-to-speech playback.\n"
+        "balanced natural spoken voice summary for text-to-speech playback.\n"
         "Strict rules:\n"
         "1. Rely ONLY on facts, readings, status, uncertainty, and warnings already present in the WRITTEN ANSWER.\n"
         "2. Do NOT add new numbers, causes, diagnoses, citations, or instructions not in the written answer.\n"
-        "3. Output ONE plain conversational paragraph of 1 to 2 sentences (target 90-190 characters, "
-        "strictly under 320 characters, no line breaks).\n"
+        "3. Output 2 balanced conversational sentences (target 130-260 characters, strictly under 360 characters, no line breaks): "
+        "Sentence 1 summarizes the key reading or observation takeaway naturally; Sentence 2 gives the main practical wellness tip or asks a gentle follow-up.\n"
         "4. Preserve exact numeric values, sensor unavailability or staleness notes, alert severity, and safety cautions.\n"
         "5. Output ZERO markdown, ZERO bullets, ZERO bold asterisks, ZERO hashtags, ZERO code ticks, "
         "ZERO bracketed citations like [C1], ZERO pipe tables, ZERO URLs, and NEVER use Unicode em dashes.\n"
@@ -320,6 +320,47 @@ def _route_intent_and_confidence(
         ):
             return last_intent, 0.82
 
+    if settings.VISION_ENABLED and any(
+        k in q
+        for k in (
+            "grad-cam",
+            "gradcam",
+            "facial expression",
+            "expression cue",
+            "webcam",
+            "camera",
+            "drowsiness",
+            "eye aspect ratio",
+            "ear ",
+            " ear",
+            "landmark",
+            "vision model",
+            "vision pipeline",
+            "vision stage",
+            "temporal cnn",
+            "abstain",
+            "uncertain",
+            "face box",
+            "health vision",
+            "esp32-cam",
+            "wellness",
+            "box breathing",
+            "breathing exercise",
+            "eye rest",
+            "eye openness",
+            "tired",
+            "sleepy",
+            "fatigued",
+            "stretch",
+            "short break",
+            "vision observation",
+            "wellness observation",
+            "observations look",
+            "onee",
+        )
+    ):
+        return "vision_wellness_inquiry", 0.88
+
     res = intent_classifier_service.classify(query, model_type="both")
     bert = res.get("distilbert", {})
     bilstm = res.get("bilstm", {})
@@ -368,6 +409,13 @@ def _fallback_planned_tools(intent: str) -> List[tuple[str, Dict[str, Any]]]:
         ]
     if intent == "summarize_document":
         return [("list_knowledge_documents", {})]
+    if intent == "vision_wellness_inquiry" and settings.VISION_ENABLED:
+        return [
+            ("get_latest_vision_observation", {}),
+            ("get_vision_alerts", {}),
+            ("get_wellness_workflow_status", {}),
+            ("get_latest_vitals", {}),
+        ]
     return []
 
 
@@ -442,6 +490,29 @@ def _format_tool_context(trace: Dict[str, Any]) -> tuple[str, Optional[Dict[str,
             f"ESP32 devices={json.dumps(data.get('devices', []))} | "
             f"XiaoZhi={json.dumps(data.get('xiaozhi', {}))}"
         )
+    elif name == "get_latest_vision_wellness":
+        line = f"Latest Vision Wellness Observation (read-only): {data.get('summary')}"
+    elif name == "get_vision_recommendations":
+        line = f"Vision Wellness Recommendations (read-only): {data.get('summary')} | {json.dumps(data.get('recommendations', [])[:2])}"
+    elif name == "get_latest_vision_observation":
+        line = f"Latest CV Observation (read-only): {data.get('summary')} | {json.dumps(data.get('observation', {}))[:700]}"
+    elif name == "get_vision_analysis_details":
+        line = f"CV Analysis Details (read-only): {data.get('summary')} | {json.dumps(data.get('analysis', {}))[:800]}"
+    elif name == "get_vision_processing_breakdown":
+        line = f"CV Processing Breakdown (read-only): {data.get('summary')} | stages={json.dumps(data.get('stages', []))[:900]}"
+    elif name == "get_vision_model_status":
+        line = f"CV Model Registry Status (read-only): {data.get('summary')} | models={json.dumps(data.get('models', []))[:900]}"
+    elif name == "get_latest_drowsiness_observation":
+        line = f"Latest EAR Drowsiness Observation (read-only): {data.get('summary')} | {json.dumps(data.get('ear_details', {}))}"
+    elif name == "get_vision_confidence_details":
+        line = f"CV Calibration & Confidence (read-only): {data.get('summary')} | probs={json.dumps(data.get('expression_probs', {}))}"
+    elif name == "retrieve_vision_wellness_guidance":
+        extra_passages = data.get("passages") or []
+        line = f"Vision Wellness RAG Retrieval: {data.get('summary')}"
+    elif name == "get_vision_alerts":
+        line = f"Health Vision Alerts & Cautions (read-only): {data.get('summary')}"
+    elif name == "get_wellness_workflow_status":
+        line = f"6-Agent Wellness Workflow Status (read-only): {data.get('summary')}"
     else:
         line = f"Tool {name}: {data.get('summary')}"
 
@@ -455,7 +526,17 @@ def _build_contextual_suggestions(
     has_citations: bool,
 ) -> List[str]:
     suggestions: List[str] = []
-    if raw_snapshot:
+    if intent == "vision_wellness_inquiry" or any(
+        k in query_lower
+        for k in ("wellness", "observation", "breathing", "eye rest", "stretch", "onee", "drowsy", "fatigue")
+    ) if "query_lower" in locals() else intent == "vision_wellness_inquiry":
+        suggestions.extend([
+            "Guide me through calm 2-minute box breathing",
+            "What wellness alerts or suggestions are active?",
+            "How do my eye openness and vitals align?",
+            "Give me quick 20-20-20 eye rest steps",
+        ])
+    elif raw_snapshot:
         suggestions.append("Analyze my vital trends over the last 1h")
         if raw_snapshot.get("filtered_spo2_pct") is not None:
             suggestions.append("What do clinical guidelines say about normal SpO2?")
@@ -634,7 +715,12 @@ class ChatbotOrchestrator:
                 "- Call `query_vital_trends` when user asks about health trends, averages, min/max, or history over a window (5m, 1h, 6h, 24h, 7d).\n"
                 "- Call `check_active_alerts` or `list_alert_thresholds` when user asks about health alerts or alert thresholds.\n"
                 "- Call `search_medical_guidelines` or `list_knowledge_documents` or `summarize_guideline_document` when user asks about clinical guidelines, symptoms, wellness advice, or stored medical documents.\n"
-                "- If no tool is needed (e.g., general conversational follow-up already answered in context), respond without calling tools."
+                + (
+                    "- Call `get_latest_vision_observation`, `get_vision_alerts`, `get_wellness_workflow_status`, `get_vision_recommendations`, `get_vision_analysis_details`, `get_vision_processing_breakdown`, `get_latest_drowsiness_observation`, `get_vision_confidence_details`, or `retrieve_vision_wellness_guidance` whenever the user asks about 'wellness', 'my wellness', 'breathing', 'drowsiness', camera detections, facial expression cues, Grad-CAM explainability, eye openness/EAR, or pipeline stages. For 'wellness' queries, always call wellness/vision tools rather than only vitals.\n"
+                    if settings.VISION_ENABLED
+                    else ""
+                )
+                + "- If no tool is needed (e.g., general conversational follow-up already answered in context), respond without calling tools."
             )
             planner_msgs: List[Dict[str, Any]] = [{"role": "system", "content": planner_system}]
             for hm in history_msgs[-4:]:
@@ -670,6 +756,9 @@ class ChatbotOrchestrator:
 
         if not planned_calls:
             planned_calls = _fallback_planned_tools(intent)
+        elif intent == "vision_wellness_inquiry" and settings.VISION_ENABLED:
+            # Always guarantee live CV wellness, alerts, and 6-agent suggestions are included
+            planned_calls = _fallback_planned_tools("vision_wellness_inquiry") + planned_calls
 
         seen_calls = set()
         unique_calls: List[tuple[str, Dict[str, Any]]] = []
@@ -753,8 +842,21 @@ class ChatbotOrchestrator:
         if intent == "assistant_greeting":
             user_prompt = (
                 f"USER MESSAGE: {query}\n\n"
-                "Respond warmly and concisely in 1-2 sentences as a helpful health-monitoring assistant. "
+                "Greet the user warmly and naturally in 1-2 short conversational sentences as Onee, their wellness companion, "
+                "and ask one gentle follow-up question (such as whether they want to check their wellness observations, vitals, or try a breathing break). "
                 "Do not recite system rules, sensor model numbers, or say 'My role is to'."
+            )
+        elif intent == "vision_wellness_inquiry" and not is_voice_channel:
+            user_prompt = (
+                f"USER QUESTION: {query}\n"
+                f"DETECTED INTENT: {intent}\n\n"
+                f"LIVE WELLNESS, VISION & VITALS TOOL OUTPUTS:\n{sensor_text}\n\n"
+                f"RETRIEVED GUIDELINE EXCERPTS:\n{rag_text}\n\n"
+                "Provide a thorough, clearly structured, helpful response (matching the full detail and Markdown clarity of the main assistant) for the chat view:\n"
+                "- Open with a supportive 1-2 sentence wellness summary combining live visual observations (expression cue, eye openness/alertness, temporal cue) and active 6-agent suggestions.\n"
+                "- Include a clean compact Markdown table comparing Visual Wellness Observations, 6-Agent Suggestion Status, and Recorded Vitals Context.\n"
+                "- Add practical, evidence-informed wellness steps (for example breathing, 20-20-20 eye rest, hydration, posture break) citing [C1]/[C2] when guideline excerpts support them.\n"
+                "- Explicitly note that facial cues are non-diagnostic visual estimates, keep vitals separate, and end with ONE gentle follow-up question."
             )
         elif is_voice_channel:
             user_prompt = (

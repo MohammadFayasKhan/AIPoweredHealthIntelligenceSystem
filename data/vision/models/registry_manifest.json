@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "project": "AI Powered Health Intilligence System - Health Vision",
+  "training_backend": "Kaggle Cloud GPU/CPU Notebooks (notebooks/vision/)",
+  "selection_notes": "YOLOv8n-cls achieved highest held-out FER-2013 Macro-F1 (0.6330); YOLO11n-cls achieved lowest post-calibration ECE (0.0133) and highest ROC-AUC OvR (0.9149); PaperGrayscaleCNN provides pure-PyTorch CPU/Docker fallback (1.29 MB).",
+  "models": [
+    {
+      "name": "fer_yolo11n_cls",
+      "architecture": "YOLO11n-cls",
+      "file": "yolo11n-cls.pt",
+      "meta_file": "yolo11n-cls.meta.json",
+      "sha256": "31256962c45d004b66abfac47561f952edc2ff37fbeb42bc49e69d67d1798643",
+      "dataset": "msambare/fer2013 (7 classes, deduplicated n=7092 test)",
+      "temperature": 1.2395,
+      "abstention_threshold": 0.40,
+      "top1_accuracy": 0.6589,
+      "balanced_accuracy": 0.6107,
+      "macro_f1": 0.6165,
+      "roc_auc_ovr": 0.9149,
+      "ece_after_cal": 0.0133,
+      "m1_cpu_ms_per_frame": 7.04
+    },
+    {
+      "name": "fer_yolov8n_cls",
+      "architecture": "YOLOv8n-cls",
+      "file": "yolov8n-cls.pt",
+      "meta_file": "yolov8n-cls.meta.json",
+      "sha256": "84c6b4bea10758cd324f19e60002e15aae7c1a6efe8e12a4211b6b6a6f7db2ad",
+      "dataset": "msambare/fer2013 (7 classes, deduplicated n=7092 test)",
+      "temperature": 1.367,
+      "abstention_threshold": 0.40,
+      "top1_accuracy": 0.6623,
+      "balanced_accuracy": 0.6293,
+      "macro_f1": 0.6330,
+      "roc_auc_ovr": 0.9146,
+      "ece_after_cal": 0.0141,
+      "m1_cpu_ms_per_frame": 6.16
+    },
+    {
+      "name": "fer_grayscale_cnn",
+      "architecture": "PaperGrayscaleCNN",
+      "file": "paper_grayscale_cnn.pt",
+      "meta_file": "paper_grayscale_cnn.meta.json",
+      "sha256": "b240914a93def5db1f17073adbd9b698b1c368e39770908166fdd59f499a93a2",
+      "dataset": "msambare/fer2013 (7 classes, n=7178 test)",
+      "temperature": 0.6184,
+      "abstention_threshold": 0.35,
+      "top1_accuracy": 0.4493,
+      "balanced_accuracy": 0.4245,
+      "macro_f1": 0.3907,
+      "m1_cpu_ms_per_frame": 8.54
+    },
+    {
+      "name": "temporal_cnn_lstm",
+      "architecture": "TemporalCNNLSTM",
+      "file": "temporal_cnn_lstm.pt",
+      "meta_file": "temporal_cnn_lstm.meta.json",
+      "sha256": "bb9da4c8f2394c59ea5929499f65702bb868d509e3c656908ff67d774f4339fd",
+      "dataset": "stefanogiannini/crema-d-video (6 classes, actor-disjoint n=450 test clips)",
+      "temperature": 1.5618,
+      "abstention_threshold": 0.35,
+      "top1_accuracy": 0.4978,
+      "balanced_accuracy": 0.4865,
+      "macro_f1": 0.4808
+    },
+    {
+      "name": "hand_posture_mobilenetv2",
+      "architecture": "MobileNetV2",
+      "file": "hand_posture_mobilenetv2.pt",
+      "meta_file": "hand_posture_mobilenetv2.meta.json",
+      "sha256": "a3c576e6d02957c83d163c951b5e7fbcee4a70279881eb1cd4ff72f3f124b6ea",
+      "dataset": "gti-upm/leapgestrecog (10 classes, subject-disjoint subjects 08-09)",
+      "temperature": 1.0,
+      "abstention_threshold": 0.40,
+      "top1_accuracy": 0.8944,
+      "balanced_accuracy": 0.8944,
+      "macro_f1": 0.8918
+    },
+    {
+      "name": "eye_emotion_cnn",
+      "architecture": "EyeEmotionCNN (Secondary Experimental)",
+      "file": "eye_emotion_cnn.pt",
+      "meta_file": "eye_emotion_cnn.meta.json",
+      "sha256": "64ffe94cc190b147f0fb4353f787fb0be9082564dad1838698ddd5f1cfdb777a",
+      "dataset": "mdnymurrahmanshuvo/eye-emotion-dataset-diu (6 classes, deduplicated n=62 test)",
+      "temperature": 1.0,
+      "abstention_threshold": 0.40,
+      "top1_accuracy": 0.5000,
+      "balanced_accuracy": 0.4996,
+      "macro_f1": 0.5053
+    }
+  ]
+}

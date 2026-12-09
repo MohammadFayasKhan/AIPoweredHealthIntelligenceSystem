@@ -304,3 +304,82 @@ test("zero Unicode em dashes in frontend assets and docs, unified SVG icons, and
     assert.ok(VOICE_STATE_META[key], `Missing VOICE_STATE_META.${key}`);
   }
 });
+
+test("Health Vision isolated UI assets have balanced braces, zero em dashes, and required DOM ids", () => {
+  const html = fs.readFileSync(htmlPath, "utf-8");
+  const visionCssPath = path.join(__dirname, "vision.css");
+  const visionJsPath = path.join(__dirname, "vision.js");
+  const visionDocPath = path.join(__dirname, "..", "docs", "VISION_AND_WELLNESS_SUBSYSTEM.md");
+
+  for (const fp of [visionCssPath, visionJsPath, visionDocPath]) {
+    const content = fs.readFileSync(fp, "utf-8");
+    assert.equal(content.includes("\u2014"), false, `Unexpected em dash in ${path.basename(fp)}`);
+  }
+
+  const vcss = fs.readFileSync(visionCssPath, "utf-8");
+  let depth = 0;
+  for (const ch of vcss) {
+    if (ch === "{") depth++;
+    else if (ch === "}") depth--;
+    assert.ok(depth >= 0, "Unexpected closing brace in vision.css");
+  }
+  assert.equal(depth, 0, "Unclosed CSS block in vision.css");
+
+  assert.equal(normalizeViewName("vision"), "vision");
+  for (const id of [
+    "view-vision",
+    "v-consent-camera",
+    "v-consent-facial",
+    "v-consent-temporal",
+    "v-consent-drowsy",
+    "btn-vision-pause",
+    "btn-vision-wipe",
+    "vision-esp32-img",
+    "vision-upload-preview",
+    "vision-webcam-video",
+    "vision-overlay-canvas",
+    "btn-vision-start-webcam",
+    "btn-vision-stop-webcam",
+    "btn-vision-capture-frame",
+    "btn-vision-analyze-upload",
+    "btn-vision-run-workflow",
+    "vision-recs-list",
+    "vision-trend-chart",
+    "vision-models-grid",
+    "btn-vision-pause-infer",
+    "v-ov-box",
+    "v-ov-eyes",
+    "v-ov-expr",
+    "v-ov-conf",
+    "v-ov-gradcam",
+    "v-ov-mirror",
+    "vision-telemetry-bar",
+    "v-analysis-select",
+    "v-gradcam-class-select",
+    "btn-vision-compute-gradcam",
+    "btn-vision-ask-assistant",
+    "v-gradcam-opacity",
+    "vision-artifacts-grid",
+    "vision-eye-inspector",
+    "vision-stages-list",
+    "vision-multimodal-panel",
+    "v-mm-briefing",
+    "v-mm-alerts-list",
+    "v-mm-suggestions-list",
+    "v-mm-rag-list",
+    "btn-vision-open-rag",
+    "btn-vision-ask-mm",
+    "onee-companion-panel",
+    "onee-avatar-stage",
+    "onee-avatar-mount",
+    "onee-status-pill",
+    "onee-chat-feed",
+    "onee-chat-form",
+    "onee-chat-input",
+    "btn-onee-mic",
+    "v-onee-proactive-voice",
+    "v-onee-quiet-mode",
+  ]) {
+    assert.ok(html.includes(`id="${id}"`), `Missing Health Vision DOM id="${id}"`);
+  }
+});

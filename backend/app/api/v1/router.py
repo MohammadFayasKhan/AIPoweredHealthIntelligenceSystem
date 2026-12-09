@@ -15,6 +15,7 @@ from backend.app.api.v1.endpoints import (
     voice,
     xiaozhi,
 )
+from backend.app.vision.router import router as vision_router
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["Health & Diagnostics"])
@@ -25,4 +26,5 @@ api_router.include_router(chat.router, prefix="/chat", tags=["Grounded RAG Chatb
 api_router.include_router(voice.router, prefix="/voice", tags=["Groq Speech Pipeline"])
 api_router.include_router(nlp_lab.router, prefix="/nlp", tags=["NLP & Retrieval Lab"])
 api_router.include_router(xiaozhi.router, prefix="/xiaozhi", tags=["XiaoZhi AI Assistant"])
+api_router.include_router(vision_router, prefix="/vision", tags=["Health Vision & Wellness Agents"])
 api_router.include_router(admin.router, tags=["Settings & Database Admin"])

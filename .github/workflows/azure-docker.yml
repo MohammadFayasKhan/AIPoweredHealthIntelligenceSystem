@@ -10,7 +10,26 @@ permissions:
   packages: write
 
 jobs:
+  verify-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify frontend syntax & tests
+        run: |
+          node --check frontend/app.js
+          node --check frontend/onee_companion.js
+          node --check frontend/vision.js
+          node --test frontend/test_frontend.js
+
   build-and-push:
+    needs: verify-frontend
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

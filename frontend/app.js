@@ -21,13 +21,13 @@ const DEFAULT_CLOUD_ORIGIN =
   "https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net";
 const API_BASE =
   typeof window !== "undefined" &&
-  window.location &&
-  window.location.protocol &&
-  window.location.protocol.startsWith("http")
+    window.location &&
+    window.location.protocol &&
+    window.location.protocol.startsWith("http")
     ? ""
     : DEFAULT_CLOUD_ORIGIN;
 
-const VIEW_ORDER = ["overview", "assistant", "knowledge"];
+const VIEW_ORDER = ["overview", "assistant", "knowledge", "vision"];
 const VALID_VIEWS = new Set(VIEW_ORDER);
 
 function normalizeViewName(viewName) {
@@ -453,13 +453,13 @@ function renderBackgroundTasks() {
   if (!list) return;
   list.innerHTML = items.length
     ? items
-        .map((t) => {
-          const pct = Math.max(0, Math.min(100, Number(t.pct ?? 0)));
-          const badgeCls =
-            t.status === "completed" ? "pill-ok" : t.status === "failed" ? "pill-crit" : "pill-caution";
-          const statusTxt =
-            t.status === "completed" ? "Done" : t.status === "failed" ? "Failed" : `${pct}%`;
-          return `
+      .map((t) => {
+        const pct = Math.max(0, Math.min(100, Number(t.pct ?? 0)));
+        const badgeCls =
+          t.status === "completed" ? "pill-ok" : t.status === "failed" ? "pill-crit" : "pill-caution";
+        const statusTxt =
+          t.status === "completed" ? "Done" : t.status === "failed" ? "Failed" : `${pct}%`;
+        return `
             <div class="bg-task-item">
               <div class="bg-task-row">
                 <strong>${escapeHTML(t.title || "Background Job")}</strong>
@@ -470,15 +470,14 @@ function renderBackgroundTasks() {
               </div>
               <div class="bg-task-row">
                 <span class="muted-sm">${escapeHTML(t.detail || "")}</span>
-                ${
-                  t.status !== "running"
-                    ? `<button type="button" class="btn btn-xs btn-surface" data-dismiss-bg="${escapeHTML(t.id)}">Dismiss</button>`
-                    : ""
-                }
+                ${t.status !== "running"
+            ? `<button type="button" class="btn btn-xs btn-surface" data-dismiss-bg="${escapeHTML(t.id)}">Dismiss</button>`
+            : ""
+          }
               </div>
             </div>`;
-        })
-        .join("")
+      })
+      .join("")
     : `<span class="muted-sm">No active background jobs.</span>`;
 
   list.querySelectorAll("[data-dismiss-bg]").forEach((btn) => {
@@ -634,6 +633,13 @@ function renderInlineMarkdown(escapedText) {
   return out;
 }
 
+function renderTableCellHtml(rawCell) {
+  return String(rawCell || "")
+    .split(/<br\s*\/?>/i)
+    .map((part) => renderInlineMarkdown(escapeHTML(part)))
+    .join("<br/>");
+}
+
 function renderMarkdown(rawText) {
   if (!rawText) return "";
   const normalized = String(rawText).replace(/\r\n/g, "\n");
@@ -730,13 +736,13 @@ function renderMarkdown(rawText) {
         inTable = true;
         tableHeaderParsed = false;
         htmlParts.push('<div class="md-table-wrap"><table><thead>');
-        htmlParts.push(`<tr>${rawCells.map((c) => `<th>${renderInlineMarkdown(escapeHTML(c))}</th>`).join("")}</tr>`);
+        htmlParts.push(`<tr>${rawCells.map((c) => `<th>${renderTableCellHtml(c)}</th>`).join("")}</tr>`);
       } else if (!tableHeaderParsed) {
         htmlParts.push("</thead><tbody>");
         tableHeaderParsed = true;
-        htmlParts.push(`<tr>${rawCells.map((c) => `<td>${renderInlineMarkdown(escapeHTML(c))}</td>`).join("")}</tr>`);
+        htmlParts.push(`<tr>${rawCells.map((c) => `<td>${renderTableCellHtml(c)}</td>`).join("")}</tr>`);
       } else {
-        htmlParts.push(`<tr>${rawCells.map((c) => `<td>${renderInlineMarkdown(escapeHTML(c))}</td>`).join("")}</tr>`);
+        htmlParts.push(`<tr>${rawCells.map((c) => `<td>${renderTableCellHtml(c)}</td>`).join("")}</tr>`);
       }
       continue;
     }
@@ -932,7 +938,7 @@ function applyTheme(mode, persist = true) {
   if (persist) {
     try {
       localStorage.setItem("hms_agri_theme", clean);
-    } catch (_) {}
+    } catch (_) { }
   }
   refreshChartsForTheme();
 }
@@ -940,15 +946,15 @@ function applyTheme(mode, persist = true) {
 function getThemeChartPalette() {
   const isDark = AppState.theme === "dark";
   return {
-    tick: isDark ? "#9bc2a8" : "#436152",
-    grid: isDark ? "rgba(82, 183, 136, 0.1)" : "rgba(15, 118, 82, 0.08)",
-    legend: isDark ? "#e8f5e9" : "#0f2419",
-    hr: isDark ? "#52b788" : "#0d7c57",
+    tick: isDark ? "#B6B09F" : "#B6B09F",
+    grid: isDark ? "rgba(182, 176, 159, 0.16)" : "rgba(182, 176, 159, 0.22)",
+    legend: isDark ? "#F2F2F2" : "#000000",
+    hr: isDark ? "#EAE4D5" : "#0d7c57",
     skin: isDark ? "#fbbf24" : "#d97706",
     amb: isDark ? "#94a3b8" : "#475569",
     hum: isDark ? "#38bdf8" : "#0284c7",
-    tooltipBg: isDark ? "#0d1910" : "#ffffff",
-    tooltipBorder: isDark ? "rgba(82, 183, 136, 0.25)" : "rgba(15, 118, 82, 0.2)",
+    tooltipBg: isDark ? "#000000" : "#ffffff",
+    tooltipBorder: isDark ? "rgba(182, 176, 159, 0.34)" : "rgba(182, 176, 159, 0.45)",
   };
 }
 
@@ -1020,14 +1026,36 @@ function switchView(viewName, { updateHash = true } = {}) {
   }
 
   if (target === "overview") {
+    if (typeof window.OneeCompanion?.onViewDeactivated === "function") {
+      window.OneeCompanion.onViewDeactivated();
+    }
+    stopActiveTTS();
+    if (AppState.isRecording && typeof stopVoiceRecording === "function") stopVoiceRecording(true);
     refreshOverview();
     loadAlertsAndThresholds();
   } else if (target === "assistant") {
+    if (typeof window.OneeCompanion?.onViewDeactivated === "function") {
+      window.OneeCompanion.onViewDeactivated();
+    }
     initAssistantView();
   } else if (target === "knowledge") {
+    if (typeof window.OneeCompanion?.onViewDeactivated === "function") {
+      window.OneeCompanion.onViewDeactivated();
+    }
+    stopActiveTTS();
+    if (AppState.isRecording && typeof stopVoiceRecording === "function") stopVoiceRecording(true);
     loadDocuments();
     loadEvaluationBenchmarks(false);
     loadProjection(AppState.projMethod);
+  } else if (target === "vision") {
+    stopActiveTTS();
+    if (AppState.isRecording && typeof stopVoiceRecording === "function") stopVoiceRecording(true);
+    if (typeof window !== "undefined" && typeof window.initHealthVisionView === "function") {
+      window.initHealthVisionView();
+    }
+    if (typeof window.OneeCompanion?.onViewActivated === "function") {
+      window.OneeCompanion.onViewActivated();
+    }
   }
 }
 
@@ -1044,7 +1072,7 @@ function initDraggableResizer() {
     if (Number.isFinite(savedW) && savedW >= 310 && savedW <= 540) {
       grid.style.setProperty("--left-panel-width", `${savedW}px`);
     }
-  } catch (_) {}
+  } catch (_) { }
 
   let dragging = false;
   const onMove = (e) => {
@@ -1065,7 +1093,7 @@ function initDraggableResizer() {
     if (Number.isFinite(cur)) {
       try {
         localStorage.setItem("hms_left_panel_width", String(cur));
-      } catch (_) {}
+      } catch (_) { }
     }
   };
 
@@ -1402,7 +1430,7 @@ function renderObservation(obs, analytics = AppState.latestAnalytics, flashChips
 
   try {
     localStorage.setItem("health_monitor_last_readings", JSON.stringify(cache));
-  } catch (_) {}
+  } catch (_) { }
 
   const hrStr = formatNum(hrM.value, 0);
   const skinStr = formatNum(skinM.value, 1);
@@ -1470,7 +1498,14 @@ function renderObservation(obs, analytics = AppState.latestAnalytics, flashChips
 
   const freshness = obs.freshness || (isManual ? "USER_ENTERED" : "LIVE");
   const ageSec = obs.age_seconds;
-  const ageLabel = ageSec !== null && ageSec !== undefined ? `${Math.round(ageSec)}s ago` : "just now";
+  let ageLabel = "just now";
+  if (ageSec !== null && ageSec !== undefined && Number.isFinite(Number(ageSec))) {
+    const s = Math.max(0, Math.round(Number(ageSec)));
+    if (s < 60) ageLabel = `${s}s ago`;
+    else if (s < 3600) ageLabel = `${Math.floor(s / 60)}m ${s % 60}s ago`;
+    else if (s < 86400) ageLabel = `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m ago`;
+    else ageLabel = `${Math.floor(s / 86400)}d ${Math.floor((s % 86400) / 3600)}h ago`;
+  }
 
   if (pill) {
     pill.textContent = isManual ? "MANUAL" : freshness;
@@ -1960,12 +1995,12 @@ function initLiveWebSocket() {
           }
           loadAlertsAndThresholds();
         }
-      } catch (_) {}
+      } catch (_) { }
     };
     ws.onclose = () => {
       setTimeout(initLiveWebSocket, 4000);
     };
-  } catch (_) {}
+  } catch (_) { }
 }
 
 // ---------------------------------------------------------------------------
@@ -2018,7 +2053,7 @@ async function unlockAudioContext() {
   if (ctx && ctx.state === "suspended") {
     try {
       await ctx.resume();
-    } catch (_) {}
+    } catch (_) { }
   }
   AppState.audioUnlocked = true;
   document.getElementById("btn-unlock-audio")?.classList.add("hidden");
@@ -2133,6 +2168,10 @@ class StreamingTTSQueue {
 
   enqueue(sentence) {
     if (this.cancelled || !sentence || this.enqueuedCount >= this.maxSentences) return;
+    if (AppState.activeView !== "assistant") {
+      this.cancel();
+      return;
+    }
     const trimmed = sentence.trim();
     if (trimmed.length < 3) return;
     this.enqueuedCount += 1;
@@ -2175,10 +2214,21 @@ class StreamingTTSQueue {
 
   async _drain() {
     if (this.isPlaying || this.cancelled) return;
+    if (AppState.activeView !== "assistant") {
+      this.cancel();
+      return;
+    }
+    if (typeof window.OneeCompanion?.stopSpeaking === "function") {
+      window.OneeCompanion.stopSpeaking();
+    }
     this.isPlaying = true;
     AppState.activeAudioMsgId = this.msgId;
 
     while (this.queue.length > 0 && !this.cancelled) {
+      if (AppState.activeView !== "assistant") {
+        this.cancel();
+        break;
+      }
       const item = this.queue.shift();
       const blobUrl = await item.fetchPromise;
       if (this.cancelled || !blobUrl) {
@@ -2242,17 +2292,17 @@ class StreamingTTSQueue {
   cancel() {
     this.cancelled = true;
     this.queue.forEach((q) => {
-      q.fetchPromise?.then((u) => u && URL.revokeObjectURL(u)).catch(() => {});
+      q.fetchPromise?.then((u) => u && URL.revokeObjectURL(u)).catch(() => { });
     });
     this.queue = [];
     try {
       this.abortController.abort();
-    } catch (_) {}
+    } catch (_) { }
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
         this.currentAudio.currentTime = 0;
-      } catch (_) {}
+      } catch (_) { }
       this.currentAudio = null;
     }
   }
@@ -2267,14 +2317,14 @@ function stopActiveTTS() {
   if (AppState.ttsAbort) {
     try {
       AppState.ttsAbort.abort();
-    } catch (_) {}
+    } catch (_) { }
     AppState.ttsAbort = null;
   }
   if (AppState.activeAudio) {
     try {
       AppState.activeAudio.pause();
       AppState.activeAudio.currentTime = 0;
-    } catch (_) {}
+    } catch (_) { }
     AppState.activeAudio = null;
   }
   AppState.isSpeaking = false;
@@ -2289,7 +2339,16 @@ function stopActiveTTS() {
   }
 }
 
+if (typeof window !== "undefined") {
+  window.stopActiveTTS = stopActiveTTS;
+  window.getActiveViewName = () => AppState.activeView;
+}
+
 async function speakAssistantMessage(msgId) {
+  if (AppState.activeView !== "assistant") return;
+  if (typeof window.OneeCompanion?.stopSpeaking === "function") {
+    window.OneeCompanion.stopSpeaking();
+  }
   const msg = AppState.messages.find((m) => m.id === msgId);
   if (!msg) return;
 
@@ -2391,12 +2450,12 @@ function buildMessagePartsHTML(m) {
     m.tool_calls && m.tool_calls.length
       ? `<div class="tool-steps-strip">
           ${m.tool_calls
-            .filter((tc) => tc.tool !== "get_device_diagnostics")
-            .map(
-              (tc) =>
-                `<span class="tool-step-chip">${escapeHTML(TOOL_LABELS[tc.tool] || tc.tool)}</span>`
-            )
-            .join("")}
+        .filter((tc) => tc.tool !== "get_device_diagnostics")
+        .map(
+          (tc) =>
+            `<span class="tool-step-chip">${escapeHTML(TOOL_LABELS[tc.tool] || tc.tool)}</span>`
+        )
+        .join("")}
         </div>`
       : "";
 
@@ -2409,14 +2468,14 @@ function buildMessagePartsHTML(m) {
       ? `<details class="citations-drawer">
           <summary>${m.citations.length} Clinical Guideline Citation${m.citations.length === 1 ? "" : "s"}</summary>
           ${m.citations
-            .map(
-              (c) => `
+        .map(
+          (c) => `
               <div class="citation-card" data-cite-marker="${escapeHTML(c.marker)}">
                 <strong>[${escapeHTML(c.marker)}] ${escapeHTML(c.title)} · ${escapeHTML(c.section_path)} (pp.${c.page_start}-${c.page_end})</strong>
                 <div class="citation-excerpt">${escapeHTML(c.excerpt)}</div>
               </div>`
-            )
-            .join("")}
+        )
+        .join("")}
         </details>`
       : "";
 
@@ -2431,13 +2490,12 @@ function buildMessagePartsHTML(m) {
     ? `<div class="msg-footer">
         <span>${escapeHTML(metaTxt)}</span>
         <div class="msg-actions">
-          ${
-            !m.isError
-              ? `<button type="button" class="msg-action-btn ${isPlayingThis ? "active" : ""}" data-speak-msg="${escapeHTML(m.id)}">
+          ${!m.isError
+      ? `<button type="button" class="msg-action-btn ${isPlayingThis ? "active" : ""}" data-speak-msg="${escapeHTML(m.id)}">
                   ${isPlayingThis ? `${iconSVG("stop", 13)} Stop` : `${iconSVG("speaker", 13)} Speak`}
                 </button>`
-              : ""
-          }
+      : ""
+    }
           <button type="button" class="msg-action-btn" data-copy-msg="${escapeHTML(m.id)}">${iconSVG("copy", 13)} Copy</button>
           <button type="button" class="msg-action-btn" data-regen-msg="${escapeHTML(m.id)}">${iconSVG("retry", 13)} Retry</button>
         </div>
@@ -2476,7 +2534,7 @@ function bindMessageActions(root) {
         setTimeout(() => {
           btn.innerHTML = `${iconSVG("copy", 13)} Copy`;
         }, 1500);
-      } catch (_) {}
+      } catch (_) { }
     });
   });
 
@@ -2670,7 +2728,7 @@ async function sendStreamingChat(queryText, options = {}) {
         if (errJson?.detail) {
           detail = typeof errJson.detail === "string" ? errJson.detail : JSON.stringify(errJson.detail).slice(0, 180);
         }
-      } catch (_) {}
+      } catch (_) { }
       throw new Error(`Streaming failed (${detail})`);
     }
 
@@ -2792,7 +2850,7 @@ function cleanupVoiceCapture() {
   if (AppState.vadCtx) {
     try {
       AppState.vadCtx.close();
-    } catch (_) {}
+    } catch (_) { }
     AppState.vadCtx = null;
   }
   if (AppState.mediaStream) {
@@ -2842,7 +2900,7 @@ function startVAD(stream) {
         stopVoiceRecording(false);
       }
     }, 90);
-  } catch (_) {}
+  } catch (_) { }
 }
 
 function stopVoiceRecording(cancelled = false) {
@@ -2854,7 +2912,7 @@ function stopVoiceRecording(cancelled = false) {
   if (AppState.mediaRecorder && AppState.mediaRecorder.state !== "inactive") {
     try {
       AppState.mediaRecorder.stop();
-    } catch (_) {}
+    } catch (_) { }
   } else {
     cleanupVoiceCapture();
   }
@@ -2880,6 +2938,9 @@ async function handleMicToggle() {
 
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    try {
+      localStorage.setItem("health_mic_permission_granted", "1");
+    } catch (_) { }
     AppState.mediaStream = stream;
     AppState.audioChunks = [];
     AppState.voiceCancelled = false;
@@ -3169,16 +3230,16 @@ async function runNlpEndpoint(path, body) {
                 <span class="pill pill-ok">${escapeHTML(m.predicted_intent || "--")} · ${confPct}</span>
               </div>
               ${probs
-                .map(([lbl, p]) => {
-                  const pct = Math.max(0, Math.min(100, Number(p) * 100));
-                  return `
+              .map(([lbl, p]) => {
+                const pct = Math.max(0, Math.min(100, Number(p) * 100));
+                return `
                     <div class="nlp-prob-row">
                       <span>${escapeHTML(lbl)}</span>
                       <span>${pct.toFixed(1)}%</span>
                       <div class="nlp-prob-bar"><div class="nlp-prob-fill" style="width:${pct.toFixed(1)}%"></div></div>
                     </div>`;
-                })
-                .join("")}
+              })
+              .join("")}
             </div>`;
         })
         .join("");
@@ -3226,15 +3287,15 @@ async function runNlpEndpoint(path, body) {
       out.innerHTML = `
         <div class="nlp-result-grid">
           ${strategies
-            .map(
-              (s) => `
+          .map(
+            (s) => `
               <div class="nlp-subcard">
                 <div class="nlp-subcard-head"><strong>${escapeHTML(s.strategy)}</strong><span class="pill pill-neutral">${Number(s.latency_ms ?? 0).toFixed(0)} ms</span></div>
                 <span>${escapeHTML((s.generated_text || "").trim() || "(empty)")}</span>
                 <span class="muted-sm">Distinct-2: ${s.distinct_2 ?? "--"}</span>
               </div>`
-            )
-            .join("")}
+          )
+          .join("")}
         </div>${jsonDetails}`;
     } else if (path.endsWith("/attention-inspect")) {
       const attn = res.attention || {};
@@ -3301,15 +3362,15 @@ async function loadEvaluationBenchmarks(showToastMsg = false) {
     box.innerHTML = `
       <div class="derived-grid">
         ${cards
-          .map(
-            ([lbl, val, sub]) => `
+        .map(
+          ([lbl, val, sub]) => `
             <div class="derived-stat">
               <span>${escapeHTML(lbl)}</span>
               <strong>${escapeHTML(val)}</strong>
               <small>${escapeHTML(sub)}</small>
             </div>`
-          )
-          .join("")}
+        )
+        .join("")}
       </div>`;
     AppState.benchmarksLoaded = true;
     if (showToastMsg) showToast("Benchmarks refreshed.", "info", 1800);
@@ -3326,7 +3387,7 @@ async function loadProjection(method = "pca") {
     if (!canvas || typeof Chart === "undefined") return;
 
     const p = getThemeChartPalette();
-    const palette = ["#0d7c57", "#0284c7", "#d97706", "#7c3aed", "#dc2626", "#059669"];
+    const palette = ["#0d7c57", "#0284c7", "#d97706", "#7c3aed", "#dc2626", "#000000"];
     const byLabel = {};
     (res.points || []).forEach((pt) => {
       if (!byLabel[pt.label]) byLabel[pt.label] = [];
@@ -3359,7 +3420,7 @@ async function loadProjection(method = "pca") {
         },
       },
     });
-  } catch (_) {}
+  } catch (_) { }
 }
 
 // ---------------------------------------------------------------------------
@@ -3717,8 +3778,8 @@ function initEventListeners() {
       if (box) {
         box.innerHTML = passages.length
           ? passages
-              .map(
-                (p) => `
+            .map(
+              (p) => `
                 <div class="record-row">
                   <div class="record-row-head">
                     <strong>[${escapeHTML(p.marker)}] ${escapeHTML(p.title)}</strong>
@@ -3727,8 +3788,8 @@ function initEventListeners() {
                   <span class="muted-sm">${escapeHTML(p.section_path)} (pp.${p.page_start}-${p.page_end})</span>
                   <p style="margin-top:4px;font-size:0.8rem;">${escapeHTML(p.text)}</p>
                 </div>`
-              )
-              .join("")
+            )
+            .join("")
           : `<div class="record-row"><span class="muted-sm">No matching clinical passages found.</span></div>`;
       }
     } catch (err) {

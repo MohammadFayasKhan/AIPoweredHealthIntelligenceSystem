@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
     CORS_ORIGINS: str = (
         "https://aipoweredhealthintelligencesystem-fmedfcdwajdnfmac.centralindia-01.azurewebsites.net,"
+        "http://localhost:8000,"
         "http://127.0.0.1:8000"
     )
 
@@ -99,6 +100,18 @@ class Settings(BaseSettings):
     XIAOZHI_MCP_TOKEN: str = ""
     XIAOZHI_RECONNECT_SECONDS: int = 5
 
+    # Isolated Facial Emotion Recognition & Wellness Vision Subsystem (additive; optional)
+    VISION_ENABLED: bool = True
+    VISION_CAMERA_ENABLED: bool = True
+    VISION_MODELS_PATH: str = "data/vision/models"
+    VISION_RETENTION_HOURS: int = Field(default=24, ge=1, le=720)
+    VISION_GATEWAY_URL: str = ""
+    VISION_ESP32_CAM_SECRET_KEY: str = ""
+    VISION_ESP32_HEARTBEAT_TIMEOUT_SECONDS: int = 30
+    VISION_ESP32_CAPTURE_TIMEOUT_SECONDS: int = 12
+    VISION_ALLOW_REMOTE_RPPG_EXPERIMENTAL: bool = False
+    VISION_DEFAULT_CONSENT_REQUIRED: bool = True
+
     @property
     def project_root(self) -> Path:
         return PROJECT_ROOT
@@ -130,6 +143,14 @@ class Settings(BaseSettings):
     @property
     def models_dir(self) -> Path:
         return PROJECT_ROOT / "data" / "models"
+
+    @property
+    def vision_models_dir(self) -> Path:
+        return self.resolve_path(self.VISION_MODELS_PATH)
+
+    @property
+    def vision_dir(self) -> Path:
+        return PROJECT_ROOT / "data" / "vision"
 
     @property
     def corpus_dir(self) -> Path:

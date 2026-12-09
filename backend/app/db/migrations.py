@@ -321,6 +321,133 @@ def _migration_006_enable_real_chat_history_tables(conn: sqlite3.Connection) -> 
     )
 
 
+def _migration_007_vision_wellness_tables(conn: sqlite3.Connection) -> None:
+    """
+    Additive isolated schema for the Facial Emotion Recognition & Wellness Vision subsystem.
+    Never modifies or touches existing telemetry, alert, document, or chat tables.
+    """
+    now = _utc_now()
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS vision_consent_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            camera_enabled INTEGER NOT NULL DEFAULT 0,
+            facial_analysis_consent INTEGER NOT NULL DEFAULT 0,
+            temporal_analysis_consent INTEGER NOT NULL DEFAULT 0,
+            posture_analysis_consent INTEGER NOT NULL DEFAULT 0,
+            drowsiness_alerts_consent INTEGER NOT NULL DEFAULT 0,
+            audio_alerts_consent INTEGER NOT NULL DEFAULT 0,
+            local_frame_retention_enabled INTEGER NOT NULL DEFAULT 0,
+            retention_hours INTEGER NOT NULL DEFAULT 24,
+            paused INTEGER NOT NULL DEFAULT 0,
+            purpose_disclosed INTEGER NOT NULL DEFAULT 1,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS vision_observations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            session_id TEXT NOT NULL,
+            source_type TEXT NOT NULL,
+            camera_device_id TEXT,
+            observed_at TEXT NOT NULL,
+            face_detected INTEGER NOT NULL DEFAULT 0,
+            face_count INTEGER NOT NULL DEFAULT 0,
+            quality_score REAL NOT NULL DEFAULT 0.0,
+            quality_flags_json TEXT NOT NULL DEFAULT '[]',
+            predicted_expression TEXT,
+            expression_probs_json TEXT NOT NULL DEFAULT '{}',
+            confidence REAL,
+            temporal_window_size INTEGER NOT NULL DEFAULT 0,
+            temporal_model_used TEXT,
+            temporal_expression TEXT,
+            temporal_confidence REAL,
+            ear_value REAL,
+            left_ear REAL,
+            right_ear REAL,
+            drowsiness_state TEXT NOT NULL DEFAULT 'unavailable',
+            drowsiness_duration_s REAL NOT NULL DEFAULT 0.0,
+            posture_cue TEXT,
+            posture_confidence REAL,
+            eye_region_cue TEXT,
+            model_versions_json TEXT NOT NULL DEFAULT '{}',
+            correlated_hr_bpm REAL,
+            correlated_skin_temp_c REAL,
+            correlated_ambient_temp_c REAL,
+            correlated_ambient_humidity_pct REAL,
+            sensor_sync_delta_s REAL,
+            processing_provenance TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_vision_obs_time
+            ON vision_observations(observed_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_vision_obs_expires
+            ON vision_observations(expires_at);
+
+        CREATE TABLE IF NOT EXISTS vision_checkins (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            session_id TEXT NOT NULL,
+            observed_at TEXT NOT NULL,
+            self_reported_mood TEXT NOT NULL,
+            self_reported_fatigue INTEGER NOT NULL,
+            self_reported_stress INTEGER NOT NULL,
+            notes TEXT,
+            linked_observation_id INTEGER,
+            expires_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS vision_recommendations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            workflow_run_id TEXT NOT NULL UNIQUE,
+            session_id TEXT NOT NULL,
+            observation_id INTEGER,
+            aggregated_expression TEXT,
+            expression_confidence REAL,
+            drowsiness_state TEXT,
+            posture_cue TEXT,
+            interruption_allowed INTEGER NOT NULL DEFAULT 0,
+            interruption_reason TEXT NOT NULL,
+            reasoning_summary TEXT NOT NULL,
+            recommendations_json TEXT NOT NULL DEFAULT '[]',
+            approved_action_type TEXT,
+            approved_action_status TEXT NOT NULL DEFAULT 'pending_approval',
+            user_feedback TEXT,
+            model_used TEXT,
+            rag_citations_json TEXT NOT NULL DEFAULT '[]',
+            expires_at TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_vision_rec_created
+            ON vision_recommendations(created_at DESC);
+
+        CREATE TABLE IF NOT EXISTS vision_workflow_events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            workflow_run_id TEXT NOT NULL,
+            node_name TEXT NOT NULL,
+            status TEXT NOT NULL,
+            details_json TEXT NOT NULL DEFAULT '{}',
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_vision_wf_run
+            ON vision_workflow_events(workflow_run_id, id);
+        """
+    )
+    conn.execute(
+        """
+        INSERT OR IGNORE INTO vision_consent_state
+        (id, camera_enabled, facial_analysis_consent, temporal_analysis_consent,
+         posture_analysis_consent, drowsiness_alerts_consent, audio_alerts_consent,
+         local_frame_retention_enabled, retention_hours, paused, purpose_disclosed, updated_at)
+        VALUES (1, 0, 0, 0, 0, 0, 0, 0, 24, 0, 1, ?)
+        """,
+        (now,),
+    )
+
+
 MIGRATIONS: List[Tuple[int, str, Callable[[sqlite3.Connection], None]]] = [
     (1, "initial_schema", _migration_001_initial_schema),
     (2, "seed_default_thresholds_and_settings", _migration_002_seed_defaults),
@@ -328,6 +455,7 @@ MIGRATIONS: List[Tuple[int, str, Callable[[sqlite3.Connection], None]]] = [
     (4, "seed_tts_provider_settings", _migration_004_seed_tts_provider_settings),
     (5, "remove_chat_history_and_mock_data", _migration_005_remove_chat_history_and_mock_data),
     (6, "enable_real_chat_history_tables", _migration_006_enable_real_chat_history_tables),
+    (7, "vision_wellness_tables", _migration_007_vision_wellness_tables),
 ]
 
 

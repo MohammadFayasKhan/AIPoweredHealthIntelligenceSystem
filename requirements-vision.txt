@@ -1,0 +1,11 @@
+# Optional Computer Vision, Pose/Landmark, and Multi-Agent Dependencies
+# Core FastAPI + ESP8266 Health Monitor + RAG + Voice works WITHOUT these installed.
+# Install separately on local workstations or vision gateways:
+#   pip install -r requirements-vision.txt
+
+ultralytics>=8.3.0
+opencv-python-headless>=4.10.0
+mediapipe>=0.10.14
+torchvision>=0.20.0
+langgraph>=0.2.0
+pyyaml>=6.0.1

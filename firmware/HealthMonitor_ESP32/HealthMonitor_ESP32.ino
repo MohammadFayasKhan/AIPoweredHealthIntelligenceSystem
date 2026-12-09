@@ -288,7 +288,7 @@ void readAmbientAndIrSensors() {
 }
 
 // ----------------------------------------------------------------------------
-// Update 0.96" SSD1306 OLED Carousel (4 pages, non-blocking)
+// Update 0.96" SSD1306 OLED Carousel (3 pages, non-blocking)
 // ----------------------------------------------------------------------------
 void updateOledDisplay() {
   if (!oledReady) return;

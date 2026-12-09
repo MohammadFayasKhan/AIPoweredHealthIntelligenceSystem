@@ -31,3 +31,8 @@ data/models/**/*.safetensors
 # OS files
 .DS_Store
 Thumbs.db
+
+# Kaggle upload staging, training run outputs & raw datasets
+runs/
+data/vision/datasets/raw/
+data/vision/datasets/prepared/

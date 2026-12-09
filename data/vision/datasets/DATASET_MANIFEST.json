@@ -1,0 +1,63 @@
+{
+  "paper_reference": {
+    "title": "Integrating Facial Emotion Recognition and Wellness Monitoring to Enhance Human Computer Interaction in Workflows",
+    "venue": "2025 IEEE 19th International Conference on Industrial and Information Systems (ICIIS)",
+    "doi": "10.1109/ICIIS69028.2026.11450734"
+  },
+  "target_9_classes": [
+    "angry",
+    "boring",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "stress",
+    "surprise"
+  ],
+  "datasets": [
+    {
+      "name": "FER-2013",
+      "role": "Core 48x48 facial expression classes (angry, disgust, fear, happy, neutral, sad, surprise)",
+      "license_note": "Verify Kaggle / research license before redistributing weights; datasets are NOT committed to git.",
+      "expected_local_dir": "data/vision/datasets/raw/fer2013"
+    },
+    {
+      "name": "AffectNet (Curated)",
+      "role": "In-the-wild high-res facial expressions",
+      "license_note": "Academic/non-commercial license required from University of Denver; do not redistribute raw images.",
+      "expected_local_dir": "data/vision/datasets/raw/affectnet"
+    },
+    {
+      "name": "Stress Faces / Workplace Stress Expression Subset",
+      "role": "Supplies 'stress' expression class complementing FER-2013",
+      "license_note": "Check upstream Kaggle/author terms before commercial use.",
+      "expected_local_dir": "data/vision/datasets/raw/stress_faces"
+    },
+    {
+      "name": "UTA-RLDD (Real-Life Drowsiness Dataset)",
+      "role": "Temporal alertness, early drowsiness, and 'boring'/drowsy sequence evaluation",
+      "license_note": "Academic research agreement required from UTA.",
+      "expected_local_dir": "data/vision/datasets/raw/uta_rldd"
+    },
+    {
+      "name": "L-SVD / Workplace Video Expression Sequences",
+      "role": "Temporal sequence training & evaluation for TemporalCNNLSTM",
+      "license_note": "Research use only.",
+      "expected_local_dir": "data/vision/datasets/raw/l_svd"
+    },
+    {
+      "name": "DIU Eye Emotion Dataset",
+      "role": "Secondary optional EyeEmotionCNN experiments only (mathematical EAR remains primary drowsiness signal)",
+      "license_note": "Research dataset; secondary experimental benchmark.",
+      "expected_local_dir": "data/vision/datasets/raw/diu_eye_emotion"
+    }
+  ],
+  "preprocessing_standards": {
+    "subject_independent_split": true,
+    "near_duplicate_sha256_dedup": true,
+    "augmentations": ["random_rotation_deg_pm20", "brightness_jitter_pm20pct"],
+    "resolutions": ["48x48", "128x128"],
+    "exclusion_rule": "Drop unreadable images, <48px frames, or frames with missing/occluded face detections."
+  }
+}

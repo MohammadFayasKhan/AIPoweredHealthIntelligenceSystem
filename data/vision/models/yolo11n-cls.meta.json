@@ -1,0 +1,156 @@
+{
+  "name": "fer_yolo11n_cls",
+  "architecture": "YOLO11n-cls",
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "imgsz": 128,
+  "input_size": "128x128 RGB",
+  "temperature": 1.2395,
+  "abstention_threshold": 0.4,
+  "metrics": {
+    "samples": 7092,
+    "temperature": 1.2395,
+    "top1_accuracy": 0.6589,
+    "balanced_accuracy": 0.6107,
+    "macro_precision": 0.6317,
+    "macro_recall": 0.6107,
+    "macro_f1": 0.6165,
+    "roc_auc_ovr": 0.9149,
+    "ece_before_cal": 0.0526,
+    "ece_after_cal": 0.0133,
+    "ms_per_image": 0.638,
+    "confusion_matrix": [
+      [
+        577,
+        11,
+        71,
+        41,
+        107,
+        122,
+        17
+      ],
+      [
+        43,
+        46,
+        5,
+        3,
+        2,
+        8,
+        2
+      ],
+      [
+        150,
+        8,
+        371,
+        34,
+        129,
+        224,
+        97
+      ],
+      [
+        40,
+        2,
+        18,
+        1550,
+        87,
+        34,
+        36
+      ],
+      [
+        66,
+        4,
+        42,
+        84,
+        840,
+        173,
+        16
+      ],
+      [
+        130,
+        6,
+        109,
+        44,
+        242,
+        688,
+        21
+      ],
+      [
+        32,
+        3,
+        76,
+        37,
+        22,
+        21,
+        601
+      ]
+    ],
+    "per_class": {
+      "angry": {
+        "precision": 0.5558766859344894,
+        "recall": 0.6099365750528541,
+        "f1-score": 0.5816532258064516,
+        "support": 946.0
+      },
+      "disgust": {
+        "precision": 0.575,
+        "recall": 0.42201834862385323,
+        "f1-score": 0.48677248677248675,
+        "support": 109.0
+      },
+      "fear": {
+        "precision": 0.5361271676300579,
+        "recall": 0.36623889437314905,
+        "f1-score": 0.4351906158357771,
+        "support": 1013.0
+      },
+      "happy": {
+        "precision": 0.8644729503625209,
+        "recall": 0.8771929824561403,
+        "f1-score": 0.8707865168539326,
+        "support": 1767.0
+      },
+      "neutral": {
+        "precision": 0.5878236529041287,
+        "recall": 0.6857142857142857,
+        "f1-score": 0.6330067822155238,
+        "support": 1225.0
+      },
+      "sad": {
+        "precision": 0.5417322834645669,
+        "recall": 0.5548387096774193,
+        "f1-score": 0.5482071713147411,
+        "support": 1240.0
+      },
+      "surprise": {
+        "precision": 0.760759493670886,
+        "recall": 0.7588383838383839,
+        "f1-score": 0.7597977243994943,
+        "support": 792.0
+      },
+      "accuracy": 0.6589114495205866,
+      "macro avg": {
+        "precision": 0.6316846048523785,
+        "recall": 0.6106825971051552,
+        "f1-score": 0.6164877890283439,
+        "support": 7092.0
+      },
+      "weighted avg": {
+        "precision": 0.656163056159731,
+        "recall": 0.6589114495205866,
+        "f1-score": 0.654230121286286,
+        "support": 7092.0
+      }
+    },
+    "train_time_s": 1116.0
+  },
+  "dataset": "msambare/fer2013",
+  "sha256": "31256962c45d004b66abfac47561f952edc2ff37fbeb42bc49e69d67d1798643",
+  "size_bytes": 3200770
+}

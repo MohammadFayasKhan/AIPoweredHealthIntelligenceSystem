@@ -1,0 +1,60 @@
+# Health Vision Reproducible Experiment Configuration
+project: ai_powered_health_intelligence_vision
+paper_doi: "10.1109/ICIIS69028.2026.11450734"
+
+taxonomy:
+  classes:
+    - angry
+    - boring
+    - disgust
+    - fear
+    - happy
+    - neutral
+    - sad
+    - stress
+    - surprise
+
+dataset:
+  raw_root: data/vision/datasets/raw
+  prepared_root: data/vision/datasets/prepared
+  splits:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  subject_independent: true
+  deduplicate_sha256: true
+  balance_strategy: weighted_sampler_and_cap
+  augmentation:
+    rotation_degrees: 20
+    brightness_delta: 0.20
+
+experiments:
+  resolutions: [48, 128]
+  fer_yolo11n_cls:
+    base_model: yolo11n-cls.pt
+    imgsz: 128
+    epochs: 50
+    batch: 64
+    lr0: 0.001
+  fer_yolov8n_cls:
+    base_model: yolov8n-cls.pt
+    imgsz: 128
+    epochs: 50
+    batch: 64
+    lr0: 0.001
+  fer_grayscale_cnn:
+    imgsz: 48
+    epochs: 40
+    batch: 64
+    lr: 0.001
+  temporal_cnn_lstm:
+    seq_len: 12
+    imgsz: 128
+    epochs: 35
+    batch: 16
+    lr: 0.0005
+
+drowsiness:
+  ear_threshold: 0.21
+  early_drowsy_seconds: 1.5
+  sustained_drowsy_seconds: 3.0

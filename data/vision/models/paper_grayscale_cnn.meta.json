@@ -1,0 +1,27 @@
+{
+  "name": "fer_grayscale_cnn",
+  "architecture": "PaperGrayscaleCNN",
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "imgsz": 48,
+  "input_size": "48x48 Grayscale",
+  "temperature": 0.6184,
+  "abstention_threshold": 0.35,
+  "sha256": "b240914a93def5db1f17073adbd9b698b1c368e39770908166fdd59f499a93a2",
+  "size_bytes": 1288332,
+  "dataset": "msambare/fer2013",
+  "metrics": {
+    "samples": 7178,
+    "temperature": 0.6184,
+    "top1_accuracy": 0.4493,
+    "balanced_accuracy": 0.4245,
+    "macro_f1": 0.3907
+  }
+}

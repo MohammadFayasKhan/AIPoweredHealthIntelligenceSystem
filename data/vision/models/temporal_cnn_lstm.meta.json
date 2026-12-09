@@ -1,0 +1,90 @@
+{
+  "name": "temporal_cnn_lstm",
+  "architecture": "TemporalCNNLSTM",
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad"
+  ],
+  "input_size": "8x128x128 RGB",
+  "temperature": 1.5618,
+  "abstention_threshold": 0.35,
+  "sha256": "bb9da4c8f2394c59ea5929499f65702bb868d509e3c656908ff67d774f4339fd",
+  "size_bytes": 978212,
+  "metrics": {
+    "dataset": "stefanogiannini/crema-d-video (actor-disjoint)",
+    "classes": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "samples": {
+      "train": 1800,
+      "val": 450,
+      "test": 450
+    },
+    "temperature": 1.5618,
+    "top1_accuracy": 0.4978,
+    "balanced_accuracy": 0.4865,
+    "macro_f1": 0.4808,
+    "single_frame_flip_rate": 0.4119,
+    "ms_per_sequence": 0.55,
+    "train_time_s": 79.6,
+    "confusion_matrix": [
+      [
+        30,
+        20,
+        7,
+        2,
+        9,
+        7
+      ],
+      [
+        8,
+        46,
+        3,
+        0,
+        1,
+        13
+      ],
+      [
+        15,
+        10,
+        27,
+        0,
+        9,
+        9
+      ],
+      [
+        1,
+        5,
+        6,
+        71,
+        5,
+        1
+      ],
+      [
+        7,
+        12,
+        5,
+        3,
+        36,
+        10
+      ],
+      [
+        9,
+        16,
+        14,
+        3,
+        16,
+        14
+      ]
+    ]
+  }
+}

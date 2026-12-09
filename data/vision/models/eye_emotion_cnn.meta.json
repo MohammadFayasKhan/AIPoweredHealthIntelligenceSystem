@@ -1,0 +1,36 @@
+{
+  "name": "eye_emotion_cnn",
+  "architecture": "EyeEmotionCNN",
+  "classes": [
+    "anger",
+    "disgust",
+    "fear",
+    "happy",
+    "sad",
+    "surprise"
+  ],
+  "input_size": "64x32 Eye Crop",
+  "temperature": 1.0,
+  "abstention_threshold": 0.4,
+  "sha256": "64ffe94cc190b147f0fb4353f787fb0be9082564dad1838698ddd5f1cfdb777a",
+  "size_bytes": 288317,
+  "metrics": {
+    "dataset": "mdnymurrahmanshuvo/eye-emotion-dataset-diu (deduplicated)",
+    "classes": [
+      "anger",
+      "disgust",
+      "fear",
+      "happy",
+      "sad",
+      "surprise"
+    ],
+    "samples": {
+      "train": 285,
+      "val": 61,
+      "test": 62
+    },
+    "top1_accuracy": 0.5,
+    "balanced_accuracy": 0.4996,
+    "macro_f1": 0.5053
+  }
+}

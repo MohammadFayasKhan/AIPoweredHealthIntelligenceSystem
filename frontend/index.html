@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +8,14 @@
   <title>AI Powered Health Intilligence System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="/static/style.css?v=20261208_final_v4" />
+  <link rel="stylesheet" href="/static/style.css?v=20261209_v19" />
+  <link rel="stylesheet" href="/static/vision.css?v=20261209_v19" />
 </head>
+
 <body>
   <a href="#main-workspace" class="skip-link">Skip to main content</a>
 
@@ -25,7 +30,8 @@
   <header class="header">
     <div class="header-left">
       <div class="logo-icon" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
         </svg>
       </div>
@@ -38,7 +44,8 @@
     <div class="header-right">
       <nav class="mode-switcher" aria-label="Primary Workspace">
         <button type="button" class="mode-btn nav-tab active" data-view="overview" aria-current="page">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
@@ -47,21 +54,32 @@
           <span>Dashboard</span>
         </button>
         <button type="button" class="mode-btn nav-tab" data-view="assistant" aria-current="false">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
           </svg>
           <span>NLP Chatbot</span>
         </button>
         <button type="button" class="mode-btn nav-tab" data-view="knowledge" aria-current="false">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
           <span>RAG</span>
         </button>
+        <button type="button" class="mode-btn nav-tab" data-view="vision" aria-current="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>Health Vision</span>
+        </button>
       </nav>
 
-      <button type="button" id="btn-bg-tasks" class="server-badge hidden" aria-expanded="false" data-tooltip="Background indexing jobs">
+      <button type="button" id="btn-bg-tasks" class="server-badge hidden" aria-expanded="false"
+        data-tooltip="Background indexing jobs">
         <span class="btn-spinner" aria-hidden="true"></span>
         <span id="bg-tasks-pill-label">Indexing</span>
       </button>
@@ -78,7 +96,8 @@
 
       <div class="theme-switch" role="group" aria-label="Color theme">
         <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true" data-tooltip="Light mode">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -92,7 +111,8 @@
           <span>Light</span>
         </button>
         <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false" data-tooltip="Dark mode">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
           <span>Dark</span>
@@ -135,8 +155,11 @@
         <aside class="panel sensor-panel" id="leftPanel">
           <div class="panel-header">
             <span class="panel-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z">
+                </path>
               </svg>
             </span>
             <h2 class="panel-title" id="heading-overview">Sensor Telemetry</h2>
@@ -158,7 +181,8 @@
               <div class="sensor-value-display">
                 <span id="val-hr">--</span><span class="sensor-unit">BPM</span>
               </div>
-              <input type="range" id="slider-hr" class="sensor-slider" min="40" max="180" step="1" value="74" aria-label="Manual Heart Rate BPM" />
+              <input type="range" id="slider-hr" class="sensor-slider" min="40" max="180" step="1" value="74"
+                aria-label="Manual Heart Rate BPM" />
               <div class="range-ticks"><span>40</span><span>110</span><span>180</span></div>
               <p class="sensor-hint" id="meta-hr">HW-227 Optical Pulse (A0)</p>
             </div>
@@ -172,7 +196,8 @@
               <div class="sensor-value-display">
                 <span id="val-skin-temp">--</span><span class="sensor-unit">&deg;C</span>
               </div>
-              <input type="range" id="slider-skin" class="sensor-slider" min="20" max="42" step="0.1" value="33.4" aria-label="Manual Skin Surface IR Celsius" />
+              <input type="range" id="slider-skin" class="sensor-slider" min="20" max="42" step="0.1" value="33.4"
+                aria-label="Manual Skin Surface IR Celsius" />
               <div class="range-ticks"><span>20&deg;</span><span>33&deg;</span><span>42&deg;</span></div>
               <p class="sensor-hint" id="meta-skin">MLX90614 Non-Contact IR</p>
             </div>
@@ -186,7 +211,8 @@
               <div class="sensor-value-display">
                 <span id="val-amb-temp">--</span><span class="sensor-unit">&deg;C</span>
               </div>
-              <input type="range" id="slider-amb-t" class="sensor-slider" min="10" max="45" step="0.5" value="24.5" aria-label="Manual Room Temperature Celsius" />
+              <input type="range" id="slider-amb-t" class="sensor-slider" min="10" max="45" step="0.5" value="24.5"
+                aria-label="Manual Room Temperature Celsius" />
               <div class="range-ticks"><span>10&deg;</span><span>25&deg;</span><span>45&deg;</span></div>
               <p class="sensor-hint">Ambient Thermal Context</p>
             </div>
@@ -200,7 +226,8 @@
               <div class="sensor-value-display">
                 <span id="val-amb-hum">--</span><span class="sensor-unit">%</span>
               </div>
-              <input type="range" id="slider-amb-h" class="sensor-slider" min="15" max="95" step="1" value="52" aria-label="Manual Room Humidity Percent" />
+              <input type="range" id="slider-amb-h" class="sensor-slider" min="15" max="95" step="1" value="52"
+                aria-label="Manual Room Humidity Percent" />
               <div class="range-ticks"><span>15%</span><span>55%</span><span>95%</span></div>
               <p class="sensor-hint">Ambient Relative Humidity</p>
             </div>
@@ -208,16 +235,19 @@
 
           <div class="manual-action-stack">
             <div class="slider-preview-bar" id="sliderPreviewBar">
-              <span>Slider Preset: <strong id="sliderPreviewText">74 BPM &middot; 33.4&deg;C Skin &middot; 24.5&deg;C &middot; 52% RH</strong></span>
+              <span>Slider Preset: <strong id="sliderPreviewText">74 BPM &middot; 33.4&deg;C Skin &middot; 24.5&deg;C
+                  &middot; 52% RH</strong></span>
             </div>
             <div class="manual-cta-row">
               <button type="button" class="predict-btn" id="btn-log-slider-reading">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                 </svg>
                 <span>Log Slider Reading</span>
               </button>
-              <button type="button" class="btn btn-surface" id="btn-open-manual-dialog" data-tooltip="Open exact numeric entry form">
+              <button type="button" class="btn btn-surface" id="btn-open-manual-dialog"
+                data-tooltip="Open exact numeric entry form">
                 + Form
               </button>
             </div>
@@ -252,7 +282,8 @@
           <article class="panel assessment-panel">
             <div class="panel-header">
               <span class="panel-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
                   <path d="M12 16v-4"></path>
                   <path d="M12 8h.01"></path>
@@ -271,7 +302,8 @@
                 <div class="ring-wrap" aria-hidden="true">
                   <svg class="ring-svg" viewBox="0 0 64 64">
                     <circle class="ring-track" cx="32" cy="32" r="26"></circle>
-                    <circle class="ring-progress ok" id="signal-ring-circle" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="0"></circle>
+                    <circle class="ring-progress ok" id="signal-ring-circle" cx="32" cy="32" r="26"
+                      stroke-dasharray="163.4" stroke-dashoffset="0"></circle>
                   </svg>
                   <span class="ring-center" id="val-quality-score">--</span>
                 </div>
@@ -292,7 +324,8 @@
                   </div>
                   <div class="explain-chip">
                     <strong>Skin Thermal Context</strong>
-                    <span id="explain-skin">Non-contact IR surface reading (GY-906); typically 2-4 &deg;C below core temperature.</span>
+                    <span id="explain-skin">Non-contact IR surface reading (GY-906); typically 2-4 &deg;C below core
+                      temperature.</span>
                   </div>
                   <div class="explain-chip">
                     <strong>Room Microclimate</strong>
@@ -316,7 +349,8 @@
           <article class="panel alerts-panel">
             <div class="panel-header">
               <span class="panel-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                   <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                 </svg>
@@ -329,7 +363,8 @@
                   <button type="button" class="seg-btn" data-alert-filter="all">All</button>
                 </div>
                 <button type="button" class="btn btn-sm btn-surface" id="btn-ack-all">Acknowledge All</button>
-                <button type="button" class="btn btn-sm btn-surface" id="btn-open-thresholds" data-tooltip="Configure physiological safety limits">Thresholds</button>
+                <button type="button" class="btn btn-sm btn-surface" id="btn-open-thresholds"
+                  data-tooltip="Configure physiological safety limits">Thresholds</button>
               </div>
             </div>
             <div id="alerts-list" class="alerts-feed"></div>
@@ -339,7 +374,8 @@
           <article class="panel">
             <div class="panel-header">
               <span class="panel-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <line x1="18" y1="20" x2="18" y2="10"></line>
                   <line x1="12" y1="20" x2="12" y2="4"></line>
                   <line x1="6" y1="20" x2="6" y2="14"></line>
@@ -356,7 +392,8 @@
             <div class="panel-header chart-header-wrap">
               <div class="chart-title-group">
                 <span class="panel-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
                     <polyline points="17 6 23 6 23 12"></polyline>
                   </svg>
@@ -414,7 +451,8 @@
               </div>
               <div>
                 <h2 class="onee-title" id="heading-assistant">Health &amp; Medical RAG Assistant</h2>
-                <p class="onee-subtitle">Live sentence-streaming voice &middot; Clinical guidelines &amp; personal vitals</p>
+                <p class="onee-subtitle">Live sentence-streaming voice &middot; Clinical guidelines &amp; personal
+                  vitals</p>
               </div>
             </div>
 
@@ -424,7 +462,8 @@
                 Enable Audio
               </button>
               <button type="button" id="btn-toggle-drawer" class="btn btn-sm btn-surface" aria-expanded="false">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10"></circle>
                   <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
@@ -443,8 +482,10 @@
               <strong>Saved Conversations</strong>
               <div class="conv-drawer-actions">
                 <button type="button" id="btn-drawer-new-chat" class="btn btn-xs btn-primary">+ New</button>
-                <button type="button" id="btn-clear-all-history" class="btn btn-xs btn-outline-danger">Clear All</button>
-                <button type="button" id="btn-close-drawer" class="icon-close-btn" aria-label="Close history">&times;</button>
+                <button type="button" id="btn-clear-all-history" class="btn btn-xs btn-outline-danger">Clear
+                  All</button>
+                <button type="button" id="btn-close-drawer" class="icon-close-btn"
+                  aria-label="Close history">&times;</button>
               </div>
             </div>
             <div id="sessions-list" class="sessions-list"></div>
@@ -461,7 +502,8 @@
               </div>
               <div class="onee-thinking-card">
                 <div class="onee-thinking-header">
-                  <span class="onee-thinking-label" id="thinking-phrase">Reviewing your vitals &amp; clinical guidelines...</span>
+                  <span class="onee-thinking-label" id="thinking-phrase">Reviewing your vitals &amp; clinical
+                    guidelines...</span>
                   <span class="onee-thinking-dots" aria-hidden="true">
                     <span></span><span></span><span></span>
                   </span>
@@ -474,7 +516,8 @@
           </div>
 
           <!-- Floating Jump to Latest Pill -->
-          <button type="button" id="btn-chat-jump-bottom" class="onee-jump-bottom hidden" aria-label="Scroll to latest message">
+          <button type="button" id="btn-chat-jump-bottom" class="onee-jump-bottom hidden"
+            aria-label="Scroll to latest message">
             &darr; Latest
           </button>
 
@@ -485,9 +528,11 @@
             </div>
             <div class="onee-rail-container">
               <div id="rail-fade-left" class="onee-rail-fade left" aria-hidden="true"></div>
-              <button type="button" id="btn-rail-left" class="onee-rail-arrow left hidden" aria-label="Scroll suggestions left">&lsaquo;</button>
+              <button type="button" id="btn-rail-left" class="onee-rail-arrow left hidden"
+                aria-label="Scroll suggestions left">&lsaquo;</button>
               <div id="suggestion-rail" class="onee-suggestion-rail"></div>
-              <button type="button" id="btn-rail-right" class="onee-rail-arrow right hidden" aria-label="Scroll suggestions right">&rsaquo;</button>
+              <button type="button" id="btn-rail-right" class="onee-rail-arrow right hidden"
+                aria-label="Scroll suggestions right">&rsaquo;</button>
               <div id="rail-fade-right" class="onee-rail-fade right" aria-hidden="true"></div>
             </div>
           </div>
@@ -504,31 +549,26 @@
             </div>
 
             <form id="chat-form" class="onee-composer">
-              <textarea
-                id="chat-input"
-                class="onee-textarea"
-                rows="1"
+              <textarea id="chat-input" class="onee-textarea" rows="1"
                 placeholder="Ask about your heart rate, temperature, health alerts, or medical guidelines..."
-                aria-label="Ask health assistant"
-              ></textarea>
+                aria-label="Ask health assistant"></textarea>
 
-              <button
-                type="button"
-                id="btn-record-voice"
-                class="onee-mic-btn"
-                aria-label="Voice input"
-                data-tooltip="Speak with voice assistant (click while speaking to interrupt)"
-              >
-                <svg class="mic-icon-idle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button type="button" id="btn-record-voice" class="onee-mic-btn" aria-label="Voice input"
+                data-tooltip="Speak with voice assistant (click while speaking to interrupt)">
+                <svg class="mic-icon-idle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="2" width="6" height="11" rx="3"></rect>
                   <path d="M5 10a7 7 0 0 0 14 0"></path>
                   <line x1="12" y1="17" x2="12" y2="21"></line>
                   <line x1="8" y1="21" x2="16" y2="21"></line>
                 </svg>
-                <svg class="mic-icon-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg class="mic-icon-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
                   <rect x="6" y="6" width="12" height="12" rx="2"></rect>
                 </svg>
-                <svg class="mic-icon-speaking" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="mic-icon-speaking" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                   <line x1="23" y1="9" x2="17" y2="15"></line>
                   <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -537,7 +577,8 @@
 
               <button type="submit" id="btn-send-chat" class="onee-send-btn" aria-label="Send message">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
               </button>
 
@@ -564,7 +605,8 @@
           <article class="panel">
             <div class="panel-header">
               <span class="panel-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
@@ -572,25 +614,23 @@
               <h2 class="panel-title" id="heading-knowledge">Hybrid RAG Retrieval (BM25 + FAISS RRF)</h2>
               <div class="panel-header-actions">
                 <button type="button" class="btn btn-sm btn-surface" id="btn-reindex-rag">Rebuild Index</button>
-                <button type="button" class="btn btn-sm btn-primary" id="btn-open-upload-dialog">+ Upload Document</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-open-upload-dialog">+ Upload
+                  Document</button>
               </div>
             </div>
 
             <form id="rag-search-form" class="rag-search-bar" novalidate>
-              <input
-                type="search"
-                id="rag-search-input"
-                class="input-control"
+              <input type="search" id="rag-search-input" class="input-control"
                 placeholder="Search indexed WHO / AHA / clinical guidelines (e.g., resting tachycardia, ambient heat stress)..."
-                aria-label="Search RAG knowledge base"
-              />
+                aria-label="Search RAG knowledge base" />
               <button type="submit" id="btn-rag-search" class="btn btn-primary">Search Passages</button>
             </form>
             <p id="rag-search-error" class="field-error hidden" role="alert"></p>
 
             <div id="rag-search-results" class="rag-results-list">
               <div class="record-row">
-                <span class="muted-sm">Enter a medical or physiological topic above to inspect hybrid dense + lexical RRF retrieval chunks and reranker scores.</span>
+                <span class="muted-sm">Enter a medical or physiological topic above to inspect hybrid dense + lexical
+                  RRF retrieval chunks and reranker scores.</span>
               </div>
             </div>
           </article>
@@ -599,7 +639,8 @@
           <article class="panel">
             <div class="panel-header">
               <span class="panel-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                   <polyline points="14 2 14 8 20 8"></polyline>
                 </svg>
@@ -631,7 +672,8 @@
           <article class="panel">
             <div class="panel-header">
               <span class="panel-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
@@ -641,10 +683,12 @@
             </div>
 
             <label for="nlp-input-text" class="field-label">Clinical Query / Symptom Utterance</label>
-            <textarea id="nlp-input-text" class="input-control nlp-textarea" rows="2">My resting heart rate rose to 114 BPM with warm room temperature at 31 C, no chest pain or dizziness.</textarea>
+            <textarea id="nlp-input-text" class="input-control nlp-textarea"
+              rows="2">My resting heart rate rose to 114 BPM with warm room temperature at 31 C, no chest pain or dizziness.</textarea>
 
             <div class="nlp-actions-row">
-              <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-preprocess">Preprocess &amp; TF-IDF</button>
+              <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-preprocess">Preprocess &amp;
+                TF-IDF</button>
               <button type="button" class="btn btn-sm btn-primary" id="btn-nlp-classify">Intent Classifiers</button>
               <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-ner">Clinical NER</button>
               <button type="button" class="btn btn-sm btn-surface" id="btn-nlp-attention">Self-Attention</button>
@@ -653,7 +697,8 @@
             </div>
 
             <div id="nlp-output" class="nlp-output-box">
-              <span class="muted-sm">Select an NLP pipeline stage above to inspect tokenization, negation-aware clinical NER, BiLSTM vs. DistilBERT intent probabilities, or transformer self-attention weights.</span>
+              <span class="muted-sm">Select an NLP pipeline stage above to inspect tokenization, negation-aware clinical
+                NER, BiLSTM vs. DistilBERT intent probabilities, or transformer self-attention weights.</span>
             </div>
           </article>
 
@@ -661,7 +706,8 @@
           <article class="panel">
             <div class="panel-header">
               <span class="panel-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="18" cy="5" r="3"></circle>
                   <circle cx="6" cy="12" r="3"></circle>
                   <circle cx="18" cy="19" r="3"></circle>
@@ -690,6 +736,458 @@
       </div>
     </section>
 
+    <!-- ===================================================================
+         VIEW 4: HEALTH VISION & WELLNESS AGENTS (#view-vision)
+         =================================================================== -->
+    <section id="view-vision" class="view-panel" hidden aria-labelledby="heading-vision">
+      <div class="vision-page-wrap">
+
+        <div class="vision-privacy-banner">
+          <div class="vision-banner-copy">
+            <span class="vision-banner-title" id="heading-vision">Facial Expression, Drowsiness &amp; Wellness
+              Monitoring (Opt-In Only)</span>
+            <span class="vision-banner-sub" id="v-status-explanation">
+              Camera video is processed in memory with 24-hour auto-expiry for summaries only. Estimated facial
+              expression cues cannot establish psychological or medical diagnoses.
+            </span>
+          </div>
+          <div class="vision-banner-actions">
+            <span id="vision-global-pill" class="pill pill-neutral">Consent Required</span>
+            <button type="button" id="btn-vision-pause" class="btn btn-sm btn-surface" data-paused="false">Pause
+              Vision</button>
+            <button type="button" id="btn-vision-wipe" class="btn btn-sm btn-surface">Wipe 24h Data</button>
+          </div>
+        </div>
+
+        <div class="vision-grid">
+          <!-- Left Sticky Camera + Overlay & Privacy Sliders -->
+          <div class="vision-left-col">
+            <article class="panel vision-cam-panel">
+              <div class="panel-header vision-cam-header">
+                <h3 class="panel-title">Visual Capture</h3>
+                <div class="vision-header-pills">
+                  <span id="vision-cam-live-pill" class="pill pill-neutral vision-fixed-pill">Idle</span>
+                  <span id="vision-esp32-pill" class="pill pill-neutral">ESP32 Off</span>
+                </div>
+              </div>
+
+              <div class="vision-source-tabs" role="group" aria-label="Vision capture source">
+                <button type="button" class="vision-source-tab active" data-source="webcam">Browser Webcam</button>
+                <button type="button" class="vision-source-tab" data-source="upload">Upload Image</button>
+                <button type="button" class="vision-source-tab" data-source="esp32">ESP32-CAM</button>
+              </div>
+
+              <div class="vision-viewport" style="margin-top:10px;">
+                <img id="vision-esp32-img" class="hidden" alt="ESP32-CAM live preview" />
+                <img id="vision-upload-preview" class="hidden" alt="Selected image preview" />
+                <video id="vision-webcam-video" class="hidden" autoplay playsinline muted></video>
+                <canvas id="vision-overlay-canvas" class="vision-overlay-canvas" aria-hidden="true"></canvas>
+                <div id="vision-viewport-ph" class="vision-viewport-placeholder">
+                  Click Start Webcam to enable opt-in live CV overlays, Grad-CAM attribution, and EAR eye tracking.
+                </div>
+              </div>
+
+              <div class="vision-cam-controls">
+                <button type="button" id="btn-vision-start-webcam" class="btn btn-sm btn-primary">Start Webcam</button>
+                <button type="button" id="btn-vision-stop-webcam" class="btn btn-sm btn-surface hidden">Stop
+                  Webcam</button>
+                <button type="button" id="btn-vision-pause-infer" class="btn btn-sm btn-surface hidden"
+                  data-infer-paused="false">Pause Inference</button>
+                <button type="button" id="btn-vision-capture-frame" class="btn btn-sm btn-surface" disabled>Capture
+                  Frame</button>
+                <label id="lbl-vision-choose-file" class="btn btn-sm btn-surface hidden" style="cursor:pointer;">
+                  Select Photo
+                  <input type="file" id="v-frame-upload" accept="image/jpeg,image/png,image/webp"
+                    style="display:none;" />
+                </label>
+                <button type="button" id="btn-vision-analyze-upload" class="btn btn-sm btn-primary hidden"
+                  disabled>Analyze Photo</button>
+                <button type="button" id="btn-vision-esp32-capture" class="btn btn-sm btn-surface hidden" disabled
+                  title="Connect a physical ESP32-CAM device first">Capture ESP32-CAM</button>
+              </div>
+
+              <div class="vision-overlay-grid" role="group" aria-label="Live overlay layer controls">
+                <label class="vision-slider-row"><span>Face Box</span><input type="checkbox" id="v-ov-box"
+                    class="toggle-switch toggle-sm" role="switch" checked /></label>
+                <label class="vision-slider-row"><span>Eye Landmarks</span><input type="checkbox" id="v-ov-eyes"
+                    class="toggle-switch toggle-sm" role="switch" checked /></label>
+                <label class="vision-slider-row"><span>Expression</span><input type="checkbox" id="v-ov-expr"
+                    class="toggle-switch toggle-sm" role="switch" checked /></label>
+                <label class="vision-slider-row"><span>Confidence</span><input type="checkbox" id="v-ov-conf"
+                    class="toggle-switch toggle-sm" role="switch" checked /></label>
+                <label class="vision-slider-row"><span>Grad-CAM</span><input type="checkbox" id="v-ov-gradcam"
+                    class="toggle-switch toggle-sm" role="switch" /></label>
+                <label class="vision-slider-row"><span>Mirror Feed</span><input type="checkbox" id="v-ov-mirror"
+                    class="toggle-switch toggle-sm" role="switch" /></label>
+              </div>
+
+              <div id="vision-telemetry-bar" class="vision-telemetry-bar" aria-live="polite">
+                <div class="v-tel-cell"><span>Cap FPS</span><strong id="v-tel-cap-fps">--</strong></div>
+                <div class="v-tel-cell"><span>Inf FPS</span><strong id="v-tel-inf-fps">--</strong></div>
+                <div class="v-tel-cell"><span>Latency</span><strong id="v-tel-latency">-- ms</strong></div>
+                <div class="v-tel-cell"><span>Track / Drop</span><strong><span id="v-tel-track">--</span> / <span
+                      id="v-tel-dropped">0</span></strong></div>
+              </div>
+
+              <p id="vision-feedback-msg" class="vision-feedback-note" role="status"></p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Privacy &amp; Consent Controls</h3>
+              </div>
+              <div class="vision-consent-list">
+                <label class="vision-consent-row">
+                  <span>Camera Access Enabled</span>
+                  <input type="checkbox" id="v-consent-camera" class="toggle-switch" role="switch" />
+                </label>
+                <label class="vision-consent-row">
+                  <span>Facial Expression Cues</span>
+                  <input type="checkbox" id="v-consent-facial" class="toggle-switch" role="switch" />
+                </label>
+                <label class="vision-consent-row">
+                  <span>Temporal CNN+LSTM Tracking</span>
+                  <input type="checkbox" id="v-consent-temporal" class="toggle-switch" role="switch" />
+                </label>
+                <label class="vision-consent-row">
+                  <span>EAR Drowsiness Alerts</span>
+                  <input type="checkbox" id="v-consent-drowsy" class="toggle-switch" role="switch" />
+                </label>
+                <label class="vision-consent-row">
+                  <span>Hand &amp; Posture Cues</span>
+                  <input type="checkbox" id="v-consent-posture" class="toggle-switch" role="switch" />
+                </label>
+                <label class="vision-consent-row">
+                  <span>Audio Wellness Reminders</span>
+                  <input type="checkbox" id="v-consent-audio" class="toggle-switch" role="switch" />
+                </label>
+              </div>
+            </article>
+
+            <details class="panel vision-collapsible">
+              <summary class="panel-header vision-collapsible-head">
+                <h3 class="panel-title">Optional Self-Report Check-In</h3>
+                <span class="muted-sm">Expand</span>
+              </summary>
+              <form id="vision-checkin-form" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+                <div>
+                  <label for="v-checkin-mood" class="field-label">Current Self-Reported State</label>
+                  <select id="v-checkin-mood" class="input-control">
+                    <option value="neutral">Neutral / Calm</option>
+                    <option value="focused">Focused</option>
+                    <option value="happy">Energized / Positive</option>
+                    <option value="fatigued">Tired / Eye Strain</option>
+                    <option value="stressed">Overwhelmed / Tense</option>
+                  </select>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div>
+                    <label for="v-checkin-fatigue" class="field-label">Fatigue (1-5)</label>
+                    <input type="number" id="v-checkin-fatigue" class="input-control" min="1" max="5" value="2" />
+                  </div>
+                  <div>
+                    <label for="v-checkin-stress" class="field-label">Stress (1-5)</label>
+                    <input type="number" id="v-checkin-stress" class="input-control" min="1" max="5" value="2" />
+                  </div>
+                </div>
+                <input type="text" id="v-checkin-notes" class="input-control" placeholder="Optional context note..."
+                  maxlength="300" />
+                <button type="submit" class="btn btn-sm btn-primary">Save Check-In</button>
+              </form>
+            </details>
+          </div>
+
+          <!-- Right Scrollable AI Wellness Companion, Plain-English Cues & Optional Technical Details -->
+          <div class="vision-right-col">
+            <!-- Flagship Split-Layout Onee AI Wellness Companion (40% Live Avatar / 60% Voice & Chat) -->
+            <article class="panel onee-companion-panel" id="onee-companion-panel">
+              <div class="panel-header onee-companion-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <h3 class="panel-title">Onee &middot; Wellness Companion</h3>
+                  <span id="onee-status-pill" class="pill pill-neutral">Ready</span>
+                </div>
+                <div class="onee-companion-toggles">
+                  <label class="vision-busy-switch">
+                    <span>Proactive Voice</span>
+                    <input type="checkbox" id="v-onee-proactive-voice" class="toggle-switch toggle-sm" role="switch" checked />
+                  </label>
+                  <label class="vision-busy-switch">
+                    <span>Quiet</span>
+                    <input type="checkbox" id="v-onee-quiet-mode" class="toggle-switch toggle-sm" role="switch" />
+                  </label>
+                  <button type="button" id="btn-onee-pause" class="btn btn-xs btn-surface">Pause</button>
+                  <button type="button" id="btn-onee-stop-speak" class="btn btn-xs btn-surface hidden">Stop</button>
+                  <button type="button" id="btn-onee-unlock-audio" class="btn btn-xs btn-primary hidden">Enable Audio</button>
+                </div>
+              </div>
+
+              <div class="onee-companion-split">
+                <!-- Left 40%: Prominent Live Procedural 3D SVG Onee Avatar -->
+                <div class="onee-avatar-pane">
+                  <div id="onee-avatar-stage" class="onee-avatar-stage" data-state="idle">
+                    <div class="onee-avatar-ring" aria-hidden="true"></div>
+                    <div id="onee-avatar-mount" class="onee-avatar-mount"></div>
+                  </div>
+                  <div class="onee-avatar-caption">
+                    <strong>Onee</strong>
+                    <span id="onee-avatar-substate" class="muted-sm">Idle &middot; Ready to talk</span>
+                  </div>
+                </div>
+
+                <!-- Right 60%: Independent Scrollable Conversation & Voice Controls -->
+                <div class="onee-chat-pane">
+                  <div id="onee-chat-feed" class="onee-chat-feed" role="log" aria-live="polite">
+                    <div class="onee-comp-msg is-assistant">
+                      <div class="onee-comp-msg-head">
+                        <strong>Onee</strong>
+                        <span class="muted-sm">Companion</span>
+                      </div>
+                      <div class="onee-comp-msg-body">
+                        Welcome back. I can check your current wellness observations, guide a short breathing break, or answer questions using your indexed health guides.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="onee-quick-row" class="onee-quick-row">
+                    <button type="button" class="btn btn-xs btn-surface onee-quick-chip" data-prompt="How do my current wellness observations and vitals look?">Check my observations</button>
+                    <button type="button" class="btn btn-xs btn-surface onee-quick-chip" data-prompt="Let's try a calm 2-minute box breathing exercise.">Let's try breathing</button>
+                    <button type="button" class="btn btn-xs btn-surface onee-quick-chip" data-prompt="What wellness suggestions or breaks fit me right now?">Wellness suggestions</button>
+                  </div>
+
+                  <div class="onee-comp-composer-wrap">
+                    <div id="onee-comp-voice-bar" class="onee-voice-bar" aria-live="polite">
+                      <div class="onee-voice-wave" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                      </div>
+                      <span id="onee-comp-voice-text" class="onee-voice-text">Voice Ready</span>
+                      <button type="button" id="btn-onee-cancel-voice" class="onee-voice-cancel">Stop</button>
+                    </div>
+
+                    <form id="onee-chat-form" class="onee-chat-composer">
+                    <input type="text" id="onee-chat-input" class="input-control" placeholder="Talk to Onee..." autocomplete="off" aria-label="Message Onee Wellness Companion" />
+                    <button type="button" id="btn-onee-mic" class="onee-mic-btn" aria-label="Speak to Onee" title="Tap to speak (auto-sends when you pause)">
+                      <svg class="mic-icon-idle" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                        <path d="M5 10a7 7 0 0 0 14 0"></path>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                      </svg>
+                      <svg class="mic-icon-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                      </svg>
+                      <svg class="mic-icon-speaking" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                      </svg>
+                    </button>
+                    <button type="submit" id="btn-onee-send" class="btn btn-sm btn-primary">Send</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Live Visual Cues &amp; Sensor Sync</h3>
+              </div>
+              <div class="vision-kpi-grid">
+                <div class="vision-kpi-card">
+                  <span class="vision-kpi-label">Expression Cue</span>
+                  <span class="vision-kpi-val" id="v-kpi-expression">--</span>
+                  <span class="vision-kpi-sub" id="v-kpi-expression-sub">Awaiting frame</span>
+                </div>
+                <div class="vision-kpi-card">
+                  <span class="vision-kpi-label">EAR Drowsiness</span>
+                  <span class="vision-kpi-val" id="v-kpi-ear">--</span>
+                  <span class="vision-kpi-sub" id="v-kpi-ear-sub">EAR tracker idle</span>
+                </div>
+                <div class="vision-kpi-card">
+                  <span class="vision-kpi-label">Temporal Sequence</span>
+                  <span class="vision-kpi-val" id="v-kpi-temporal">--</span>
+                  <span class="vision-kpi-sub" id="v-kpi-temporal-sub">Window 0 frames</span>
+                </div>
+                <div class="vision-kpi-card">
+                  <span class="vision-kpi-label">Synced IoT Vitals</span>
+                  <span class="vision-kpi-val" id="v-kpi-correlated">--</span>
+                  <span class="vision-kpi-sub" id="v-kpi-correlated-sub">HW-227 + GY-906 separate</span>
+                </div>
+              </div>
+
+              <div id="v-probs-grid" class="vision-probs-grid" style="margin-top:12px;"></div>
+            </article>
+
+            <article class="panel vision-multimodal-hub" id="vision-multimodal-panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Multimodal Intelligence Hub (CV + IoT + Alerts + RAG &amp; NLP)</h3>
+                  <span class="muted-sm">Plain-English synthesis connecting camera cues, hardware sensors, safety
+                    alerts, and cited guidelines</span>
+                </div>
+                <div class="vision-hub-actions">
+                  <button type="button" id="btn-vision-refresh-mm" class="btn btn-xs btn-surface">Refresh Sync</button>
+                  <button type="button" id="btn-vision-open-dashboard" class="btn btn-xs btn-surface">Vitals
+                    Dashboard</button>
+                  <button type="button" id="btn-vision-open-rag" class="btn btn-xs btn-surface">Open in RAG</button>
+                  <button type="button" id="btn-vision-ask-mm" class="btn btn-xs btn-primary">Ask NLP Chatbot</button>
+                </div>
+              </div>
+
+              <div id="v-mm-briefing" class="vision-mm-briefing">
+                Loading plain-English multimodal briefing across Computer Vision, IoT vitals, active alerts, and Hybrid
+                RAG...
+              </div>
+
+              <div class="vision-mm-grid">
+                <div class="vision-mm-col">
+                  <div class="vision-mm-subhead">
+                    <strong>Wellness &amp; CV Alerts</strong>
+                    <span id="v-mm-alert-count" class="pill pill-neutral">All clear</span>
+                  </div>
+                  <div id="v-mm-alerts-list" class="vision-mm-list"></div>
+
+                  <div class="vision-mm-subhead" style="margin-top:10px;">
+                    <strong>Contextual Wellness Suggestions</strong>
+                    <span class="muted-sm">Non-diagnostic</span>
+                  </div>
+                  <div id="v-mm-suggestions-list" class="vision-mm-list"></div>
+                </div>
+
+                <div class="vision-mm-col">
+                  <div class="vision-mm-subhead">
+                    <strong>Live Hybrid RAG Evidence (BM25 + FAISS)</strong>
+                    <span id="v-mm-rag-count" class="pill pill-neutral">0 citations</span>
+                  </div>
+                  <div id="v-mm-nlp-tags" class="vision-nlp-tags"></div>
+                  <div id="v-mm-rag-list" class="vision-mm-list"></div>
+                </div>
+              </div>
+            </article>
+
+            <details class="panel vision-collapsible" id="vision-explain-panel">
+              <summary class="panel-header vision-collapsible-head">
+                <h3 class="panel-title">Technical Details &middot; Grad-CAM &amp; Eye Inspector</h3>
+                <span class="muted-sm">How this observation was produced</span>
+              </summary>
+              <div style="margin-top:10px;">
+              <div class="vision-explain-controls" style="margin-bottom:8px;">
+                <select id="v-analysis-select" class="input-control input-xs"
+                  aria-label="Select recent session analysis">
+                  <option value="">Latest session analysis</option>
+                </select>
+                <select id="v-gradcam-class-select" class="input-control input-xs" aria-label="Grad-CAM target class">
+                  <option value="">Predicted class</option>
+                </select>
+                <button type="button" id="btn-vision-compute-gradcam" class="btn btn-xs btn-primary" disabled>Compute
+                  Grad-CAM</button>
+                <button type="button" id="btn-vision-ask-assistant" class="btn btn-xs btn-surface">Ask
+                  Assistant</button>
+              </div>
+
+              <div class="vision-gradcam-bar">
+                <label class="vision-opacity-label" for="v-gradcam-opacity">
+                  Heatmap Blend: <strong id="v-gradcam-opacity-val">45%</strong>
+                  <input type="range" id="v-gradcam-opacity" min="15" max="85" step="5" value="45" />
+                </label>
+                <span id="v-gradcam-meta" class="muted-sm">Analyze a face frame, then compute genuine PyTorch Grad-CAM
+                  on demand.</span>
+              </div>
+
+              <div id="vision-artifacts-grid" class="vision-artifacts-grid">
+                <div class="vision-artifact-card">
+                  <span class="vision-artifact-label">1. Extracted Face Crop</span>
+                  <div class="vision-artifact-frame" id="v-art-crop"><span class="muted-sm">Awaiting frame</span></div>
+                </div>
+                <div class="vision-artifact-card">
+                  <span class="vision-artifact-label">2. Normalized Model Input</span>
+                  <div class="vision-artifact-frame" id="v-art-norm"><span class="muted-sm">128x128 RGB</span></div>
+                </div>
+                <div class="vision-artifact-card">
+                  <span class="vision-artifact-label">3. Grad-CAM Saliency</span>
+                  <div class="vision-artifact-frame" id="v-art-heatmap"><span class="muted-sm">Click Compute
+                      Grad-CAM</span></div>
+                </div>
+                <div class="vision-artifact-card">
+                  <span class="vision-artifact-label">4. Blended Attribution</span>
+                  <div class="vision-artifact-frame" id="v-art-blended"><span class="muted-sm">Model attention
+                      only</span></div>
+                </div>
+              </div>
+
+              <div id="vision-eye-inspector" class="vision-eye-inspector hidden">
+                <div class="vision-eye-thumb" id="v-art-eye"></div>
+                <div class="vision-eye-metrics" id="v-eye-formula-box"></div>
+              </div>
+              <p class="vision-disclaimer-note" id="v-gradcam-disclaimer">
+                Grad-CAM shows which pixels most influenced the classifier logit for the selected class. It explains
+                model behavior only and never establishes psychological emotion or medical diagnosis.
+              </p>
+              </div>
+            </details>
+
+            <details class="panel vision-collapsible" id="vision-stages-panel">
+              <summary class="panel-header vision-collapsible-head">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <h3 class="panel-title">Multi-Stage CV Pipeline Breakdown</h3>
+                  <span id="v-stages-total-pill" class="pill pill-neutral">Idle</span>
+                </div>
+                <span class="muted-sm">Inspect stages</span>
+              </summary>
+              <div id="vision-stages-list" class="vision-stages-list" style="margin-top:10px;">
+                <p class="muted-sm">Run a webcam frame or upload an image to inspect every CV stage, duration, and
+                  skip/abstention reason.</p>
+              </div>
+            </details>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <h3 class="panel-title">6-Agent Wellness Orchestration</h3>
+                  <span id="v-wf-auto-pill" class="pill pill-neutral">Auto: Waiting</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <label class="vision-busy-switch">
+                    <span>Focus / Busy Mode</span>
+                    <input type="checkbox" id="v-user-busy" class="toggle-switch toggle-sm" role="switch" />
+                  </label>
+                  <button type="button" id="btn-vision-run-workflow" class="btn btn-sm btn-surface">Re-Evaluate
+                    Now</button>
+                </div>
+              </div>
+
+              <div id="vision-active-timer" class="vision-timer-banner hidden" style="margin-bottom:10px;">
+                <strong id="vision-timer-label">Active timer...</strong>
+                <button type="button" id="btn-vision-timer-stop" class="btn btn-xs btn-surface">Stop Timer</button>
+              </div>
+
+              <div id="vision-recs-list" class="vision-agent-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Observed Expression &amp; EAR Timeline</h3>
+              </div>
+              <div class="vision-chart-wrap">
+                <canvas id="vision-trend-chart" aria-label="Health Vision temporal trend"></canvas>
+                <div id="vision-chart-empty" class="chart-empty-overlay hidden">
+                  <span>No vision observations recorded in this session yet.</span>
+                </div>
+              </div>
+            </article>
+
+            <details class="panel vision-collapsible">
+              <summary class="panel-header vision-collapsible-head">
+                <h3 class="panel-title">Vision Model Readiness Registry</h3>
+                <span class="muted-sm">Inspect models</span>
+              </summary>
+              <div id="vision-models-grid" class="vision-models-grid" style="margin-top:10px;"></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- =====================================================================
@@ -698,7 +1196,8 @@
   <aside id="bg-tasks-dock" class="bg-tasks-dock hidden" aria-label="Background jobs">
     <div class="bg-tasks-head">
       <strong>Background Indexing</strong>
-      <button type="button" id="btn-close-bg-dock" class="icon-close-btn" aria-label="Close background jobs">&times;</button>
+      <button type="button" id="btn-close-bg-dock" class="icon-close-btn"
+        aria-label="Close background jobs">&times;</button>
     </div>
     <div id="bg-tasks-list" class="bg-tasks-list"></div>
   </aside>
@@ -721,24 +1220,29 @@
         <div class="form-grid-2">
           <div>
             <label for="manual-hr" class="field-label">Heart Rate (BPM)</label>
-            <input type="number" id="manual-hr" class="input-control" min="25" max="240" step="1" placeholder="e.g. 74" />
+            <input type="number" id="manual-hr" class="input-control" min="25" max="240" step="1"
+              placeholder="e.g. 74" />
           </div>
           <div>
             <label for="manual-skin" class="field-label">Skin Surface IR (&deg;C)</label>
-            <input type="number" id="manual-skin" class="input-control" min="15" max="45" step="0.1" placeholder="e.g. 33.4" />
+            <input type="number" id="manual-skin" class="input-control" min="15" max="45" step="0.1"
+              placeholder="e.g. 33.4" />
           </div>
           <div>
             <label for="manual-amb-t" class="field-label">Room Temperature (&deg;C)</label>
-            <input type="number" id="manual-amb-t" class="input-control" min="-10" max="60" step="0.1" placeholder="e.g. 24.5" />
+            <input type="number" id="manual-amb-t" class="input-control" min="-10" max="60" step="0.1"
+              placeholder="e.g. 24.5" />
           </div>
           <div>
             <label for="manual-amb-h" class="field-label">Room Humidity (% RH)</label>
-            <input type="number" id="manual-amb-h" class="input-control" min="0" max="100" step="1" placeholder="e.g. 52" />
+            <input type="number" id="manual-amb-h" class="input-control" min="0" max="100" step="1"
+              placeholder="e.g. 52" />
           </div>
         </div>
         <div>
           <label for="manual-notes" class="field-label">Observation Notes (Optional)</label>
-          <input type="text" id="manual-notes" class="input-control" maxlength="240" placeholder="e.g. Resting seated measurement" />
+          <input type="text" id="manual-notes" class="input-control" maxlength="240"
+            placeholder="e.g. Resting seated measurement" />
         </div>
         <p id="manual-form-error" class="field-error hidden" role="alert"></p>
       </div>
@@ -886,6 +1390,10 @@
     </div>
   </dialog>
 
-  <script src="/static/app.js?v=20261208_final_v4"></script>
+  <script src="/static/vendor/onee-avatar-web.bundle.js"></script>
+  <script src="/static/app.js?v=20261209_v19"></script>
+  <script src="/static/onee_companion.js?v=20261209_v19"></script>
+  <script src="/static/vision.js?v=20261209_v19"></script>
 </body>
+
 </html>
