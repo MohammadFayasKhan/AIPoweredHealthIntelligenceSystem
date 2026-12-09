@@ -1269,8 +1269,8 @@
       fd.append("include_gradcam", wantGradcam ? "true" : "false");
       const obs = await visionApi("/analyze-frame", { method: "POST", body: fd });
 
-      // Stale-frame guard: never render an older response over a newer frame
-      if (seqId < VisionState.lastRenderedSeqId) return;
+      // Stale-frame & source-switch guard: never draw over another input tab
+      if (seqId < VisionState.lastRenderedSeqId || VisionState.sourceMode !== "webcam") return;
       handleLiveObservation(obs, seqId, t0);
     } catch (err) {
       setFeedback(`Analysis error: ${err.message}`, true);
@@ -1361,7 +1361,7 @@
         `/esp32-cam/analyze-preview?frame_seq_id=${seqId}&include_gradcam=${wantGradcam ? "true" : "false"}`,
         { method: "POST" }
       );
-      if (seqId >= VisionState.lastRenderedSeqId) {
+      if (seqId >= VisionState.lastRenderedSeqId && VisionState.sourceMode === "esp32") {
         handleLiveObservation(obs, seqId, t0);
       }
     } catch (_) {

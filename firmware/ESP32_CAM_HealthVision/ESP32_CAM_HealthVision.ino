@@ -275,9 +275,12 @@ static bool initCameraHardware() {
     Serial.println(F("[CAM] HINT: Enable Tools -> PSRAM: 'Enabled' in Arduino IDE for VGA double-buffering."));
   }
 
-  camera_config_t config;
+  camera_config_t config = {};
+  memset(&config, 0, sizeof(config));
   config.ledc_channel = LEDC_CHANNEL_0;
   config.ledc_timer = LEDC_TIMER_0;
+  config.sccb_i2c_port = 0;
+  config.jpeg_buffer_size = 0; // 0 = auto size inside cam_hal (critical in esp32-camera 3.x)
   config.pin_d0 = Y2_GPIO_NUM;
   config.pin_d1 = Y3_GPIO_NUM;
   config.pin_d2 = Y4_GPIO_NUM;
